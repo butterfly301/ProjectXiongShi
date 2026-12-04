@@ -1,0 +1,371 @@
+.phone {
+    flex-grow: 1;
+    align-self: center;
+    width: 100%;
+    max-width: 500px;
+    background-color: #102a25;
+    color: #f5f7ed;
+    -unity-font-definition: url("CampusPhone-Regular.ttf");
+    font-size: 14px;
+}
+
+.desktop, .wallpaper, .wallpaper-shade, .app, .run-app-host {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+}
+
+.desktop {
+    overflow: hidden;
+}
+
+.wallpaper {
+    background-color: #23483e;
+    background-image: url("CampusWallpaper.png");
+    background-size: cover;
+    background-position: center;
+}
+
+.wallpaper-shade {
+    background-image: url("WallpaperShade.png");
+    background-size: 100% 100%;
+}
+
+.safe-area {
+    flex-grow: 1;
+    padding: 12px 22px 0;
+}
+
+.status {
+    flex-direction: row;
+    align-items: center;
+    min-height: 35px;
+    margin-left: 4px;
+    margin-right: 4px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    margin-right: 8px;
+    border-radius: 4px;
+    background-color: #c9f0a3;
+}
+
+.status-name {
+    flex-grow: 1;
+    color: #eff7e9;
+    font-size: 12px;
+    -unity-font-definition: url("CampusPhone-Bold.ttf");
+}
+
+.status-icons, .signal {
+    flex-direction: row;
+    align-items: flex-end;
+}
+
+.signal {
+    margin-right: 7px;
+}
+
+.signal-bar {
+    width: 3px;
+    margin-right: 2px;
+    border-radius: 1px;
+    background-color: #f5f7ed;
+}
+
+.signal-bar--one { height: 4px; }
+.signal-bar--two { height: 7px; }
+.signal-bar--three { height: 10px; }
+.signal-bar--four { height: 13px; }
+
+.battery {
+    width: 21px;
+    height: 11px;
+    margin-bottom: 1px;
+    padding: 1px;
+    border-width: 1px;
+    border-color: #e4eddf;
+    border-radius: 3px;
+}
+
+.battery-charge {
+    width: 13px;
+    flex-grow: 1;
+    border-radius: 1px;
+    background-color: #f5f7ed;
+}
+
+.battery-tip {
+    width: 2px;
+    height: 5px;
+    margin-left: 1px;
+    margin-bottom: 4px;
+    border-radius: 1px;
+    background-color: #e4eddf;
+}
+
+.clock {
+    margin: 0 0 0 1px;
+    height: 100px;
+    color: #f9faee;
+    font-size: 83px;
+    letter-spacing: -4px;
+    -unity-font-definition: url("CampusPhone-Bold.ttf");
+    -unity-text-align: middle-left;
+}
+
+.date {
+    margin: 0 0 0 5px;
+    color: #e3efe1;
+    font-size: 16px;
+}
+
+.weather {
+    flex-direction: row;
+    align-items: center;
+    width: 182px;
+    height: 62px;
+    margin-top: 16px;
+    margin-left: 3px;
+    padding: 7px 11px;
+    border-width: 1px;
+    border-color: rgba(204, 239, 212, 0.25);
+    border-radius: 18px;
+    background-color: rgba(18, 48, 41, 0.91);
+}
+
+.weather-icon {
+    width: 29px;
+    height: 29px;
+    margin: 0 9px 0 0;
+    background-image: url("Weather.png");
+}
+
+.weather-reading { flex-grow: 1; }
+
+.temperature {
+    margin: 0;
+    font-size: 25px;
+    -unity-font-definition: url("CampusPhone-Bold.ttf");
+}
+
+.weather-description {
+    margin: 0;
+    font-size: 11px;
+    color: #d7e8da;
+}
+
+.weather-location {
+    align-self: flex-start;
+    margin-top: 7px;
+    color: #c9f0a3;
+    font-size: 11px;
+}
+
+.desktop-spacer { flex-grow: 1; }
+
+.campus-caption {
+    flex-direction: row;
+    align-items: center;
+    margin: 0 0 8px 4px;
+    color: #f4f6ed;
+    font-size: 11px;
+}
+
+.caption-line {
+    width: 16px;
+    height: 2px;
+    margin-right: 5px;
+    background-color: #c9f0a3;
+}
+
+.news {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 112px;
+    margin: 0;
+    padding: 10px 10px 10px 15px;
+    border-width: 0;
+    border-radius: 20px;
+    background-color: #eff5e9;
+    color: #213b30;
+}
+
+.news:hover, .news:focus {
+    background-color: #e1f0dd;
+}
+
+.news-copy {
+    flex-grow: 1;
+    align-items: flex-start;
+}
+
+.news-kicker, .page-kicker {
+    color: #386c50;
+    font-size: 11px;
+    -unity-font-definition: url("CampusPhone-Bold.ttf");
+}
+
+.news-title {
+    margin-top: 5px;
+    margin-bottom: 4px;
+    color: #20372e;
+    font-size: 19px;
+    -unity-font-definition: url("CampusPhone-Bold.ttf");
+}
+
+.news-source {
+    color: #506857;
+    font-size: 11px;
+}
+
+.news-photo {
+    flex-shrink: 0;
+    width: 88px;
+    height: 88px;
+    border-radius: 12px;
+    background-color: #5e7e64;
+    background-image: url("CampusNews.png");
+    background-size: cover;
+    background-position: center;
+}
+
+.dock {
+    flex-direction: row;
+    min-height: 100px;
+    margin-top: 12px;
+    padding: 5px 5px 4px;
+    border-width: 1px;
+    border-color: rgba(221, 242, 219, 0.30);
+    border-radius: 24px;
+    background-color: rgba(19, 51, 43, 0.91);
+}
+
+.dock-app {
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 3px 0;
+    border-width: 0;
+    border-radius: 16px;
+    background-color: rgba(255, 255, 255, 0);
+    color: #f5f7ed;
+    font-size: 12px;
+    -unity-font-definition: url("CampusPhone-Bold.ttf");
+}
+
+.dock-app:hover, .dock-app:focus {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.app-tile {
+    width: 51px;
+    height: 51px;
+    margin-bottom: 4px;
+    border-radius: 15px;
+    background-size: 33px 33px;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.app-tile--run {
+    background-color: #cbefa9;
+    background-image: url("Run.png");
+}
+
+.app-tile--chat {
+    background-color: #bde6f2;
+    background-image: url("Chat.png");
+}
+
+.app-tile--profile {
+    background-color: #f6d6a8;
+    background-image: url("Profile.png");
+}
+
+.home-indicator {
+    align-self: center;
+    width: 116px;
+    height: 4px;
+    margin: 15px 0 10px;
+    border-radius: 3px;
+    background-color: #eff5e9;
+}
+
+.app {
+    background-color: #edf2e8;
+    color: #213b30;
+}
+
+.app-header {
+    flex-direction: row;
+    align-items: center;
+    min-height: 62px;
+    padding: 0 13px;
+    background-color: #f9fbf6;
+}
+
+.back-home {
+    width: 73px;
+    height: 42px;
+    margin-right: 8px;
+    border-width: 0;
+    border-radius: 12px;
+    background-color: #e1eee0;
+    color: #2b5944;
+}
+
+.app-title {
+    font-size: 18px;
+    -unity-font-definition: url("CampusPhone-Bold.ttf");
+}
+
+.app-content { flex-grow: 1; }
+
+.app-page {
+    padding: 24px 22px;
+}
+
+.page-title {
+    margin: 6px 0 18px;
+    font-size: 28px;
+    -unity-font-definition: url("CampusPhone-Bold.ttf");
+}
+
+.detail-card {
+    margin-bottom: 10px;
+    padding: 12px 14px;
+    border-radius: 15px;
+    background-color: #fbfdf8;
+}
+
+.detail-title, .page-metric {
+    color: #204c3a;
+    -unity-font-definition: url("CampusPhone-Bold.ttf");
+}
+
+.detail-title { font-size: 17px; }
+.page-metric { font-size: 29px; }
+
+.page-copy {
+    color: #415d4d;
+    white-space: normal;
+}
+
+.article-photo {
+    height: 176px;
+    margin-bottom: 16px;
+    border-radius: 14px;
+    background-color: #5e7e64;
+    background-image: url("CampusNews.png");
+    background-size: cover;
+    background-position: center;
+}
+
+.is-hidden { display: none; }

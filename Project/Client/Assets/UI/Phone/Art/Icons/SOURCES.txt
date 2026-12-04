@@ -1,0 +1,31 @@
+Tabler Icons 3.51.0
+https://github.com/tabler/tabler-icons/tree/main/packages/icons-png
+License: MIT
+PNG RGB values are white for Unity Image tinting. Source alpha is preserved.
+
+back.png: https://cdn.jsdelivr.net/npm/@tabler/icons-png@3.51.0/icons/outline/chevron-left.png
+run.png: https://cdn.jsdelivr.net/npm/@tabler/icons-png@3.51.0/icons/outline/run.png
+chat.png: https://cdn.jsdelivr.net/npm/@tabler/icons-png@3.51.0/icons/outline/message-circle.png
+leaf.png: https://cdn.jsdelivr.net/npm/@tabler/icons-png@3.51.0/icons/outline/leaf.png
+bell.png: https://cdn.jsdelivr.net/npm/@tabler/icons-png@3.51.0/icons/outline/bell.png
+more.png: https://cdn.jsdelivr.net/npm/@tabler/icons-png@3.51.0/icons/outline/dots.png
+map-pin.png: https://cdn.jsdelivr.net/npm/@tabler/icons-png@3.51.0/icons/outline/map-pin.png
+badge-check.png: https://cdn.jsdelivr.net/npm/@tabler/icons-png@3.51.0/icons/outline/rosette-discount-check.png
+chevron.png: https://cdn.jsdelivr.net/npm/@tabler/icons-png@3.51.0/icons/outline/chevron-right.png
+record.png: https://cdn.jsdelivr.net/npm/@tabler/icons-png@3.51.0/icons/outline/clipboard-list.png
+chart-no-axes-combined.png: https://cdn.jsdelivr.net/npm/@tabler/icons-png@3.51.0/icons/outline/chart-line.png
+calendar-check.png: https://cdn.jsdelivr.net/npm/@tabler/icons-png@3.51.0/icons/outline/calendar-check.png
+bell-ring.png: https://cdn.jsdelivr.net/npm/@tabler/icons-png@3.51.0/icons/outline/bell-ringing.png
+flag-triangle-right.png: https://cdn.jsdelivr.net/npm/@tabler/icons-png@3.51.0/icons/outline/pennant.png
+person-standing.png: https://cdn.jsdelivr.net/npm/@tabler/icons-png@3.51.0/icons/outline/man.png
+circle-question-mark.png: https://cdn.jsdelivr.net/npm/@tabler/icons-png@3.51.0/icons/outline/help-circle.png
+status-signal.png: https://cdn.jsdelivr.net/npm/@tabler/icons-png@3.51.0/icons/outline/antenna-bars-5.png
+status-wifi.png: https://cdn.jsdelivr.net/npm/@tabler/icons-png@3.51.0/icons/outline/wifi.png
+status-battery.png: https://cdn.jsdelivr.net/npm/@tabler/icons-png@3.51.0/icons/outline/battery-4.png
+nav-footprints.png: https://cdn.jsdelivr.net/npm/@tabler/icons-png@3.51.0/icons/outline/footsteps.png
+nav-messages.png: https://cdn.jsdelivr.net/npm/@tabler/icons-png@3.51.0/icons/outline/messages.png
+nav-user.png: https://cdn.jsdelivr.net/npm/@tabler/icons-png@3.51.0/icons/outline/user.png
+nav-dot.png: https://cdn.jsdelivr.net/npm/@tabler/icons-png@3.51.0/icons/filled/circle.png
+chat-bag.png: https://cdn.jsdelivr.net/npm/@tabler/icons-png@3.51.0/icons/outline/shopping-bag.png
+
+Status and badge icons trim transparent outer padding.

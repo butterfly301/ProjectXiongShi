@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f1f6ed">
+<meta name="color-scheme" content="light">
+<title>青跑</title>
+<style>
+:root{--green:#17834d;--deep:#10623a;--soft:#eaf4ed;--ink:#202923;--muted:#69766d;--line:#e8ede8;--paper:#fff;--bg:#f5f7f5;--red:#b74539;--amber:#946622;--font:"Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",sans-serif}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.5}body{background:#e8ede9}button,input,textarea,select{font:inherit}button,a,select{-webkit-tap-highlight-color:transparent;touch-action:manipulation}button{border:0;background:none;color:inherit;cursor:pointer}button:disabled{cursor:default}button:active:not(:disabled),a:active{opacity:.75}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #39835a;outline-offset:3px}h1,h2,h3,p{margin:0}svg{display:block;flex-shrink:0}button>svg{pointer-events:none}img{display:block;max-width:100%}[hidden]{display:none!important}.num{font-variant-numeric:tabular-nums}.muted{color:var(--muted)}.green{color:var(--green)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.small-icon{width:17px;height:17px}.arrow{width:17px;height:17px;color:#879289}.dot{width:6px;height:6px;background:var(--green);border-radius:50%;display:inline-block}.badge{position:absolute;right:9px;top:8px;width:7px;height:7px;background:var(--red);border:2px solid white;border-radius:50%}
+.preview-tools{width:min(390px,100%);min-height:48px;margin:12px auto 8px;display:flex;align-items:center;gap:8px;color:#53665a;font-size:12px;padding:0 6px}.preview-tools>span{margin-right:auto}.preview-tools select{height:36px;max-width:132px;padding:0 26px 0 10px;background:#f4f7f4;border:1px solid #cdd8cf;border-radius:6px;color:#405b49}.preview-tools button{min-height:36px;padding:0 10px}.device{width:390px;max-width:100%;height:844px;max-height:calc(100dvh - 86px);min-height:540px;margin:0 auto 18px;display:flex;flex-direction:column;background:var(--bg);border:1px solid #bccac0;border-radius:24px;overflow:hidden;box-shadow:0 16px 50px #253d2c14}.statusbar{height:29px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:4px 21px 0;background:var(--paper);font-size:11px;font-weight:600}.system-icons{display:flex;align-items:center;gap:6px}.system-icons svg{height:13px;width:auto}.appbar{height:59px;flex:none;display:flex;align-items:center;padding:0 12px;gap:5px;background:var(--paper);z-index:2}.appbar h1{font-size:18px;font-weight:650;flex:1;min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.appbar .brand{font-size:23px;letter-spacing:-1px;padding-left:8px}.school{font-size:11px;color:var(--muted);margin-left:12px;letter-spacing:0;font-weight:400}.icon-button{height:48px;width:48px;display:grid;place-items:center;flex:none;position:relative;border-radius:10px}.bar-link{font-size:13px;min-height:48px;padding:0 12px;color:var(--green)}.content{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#cbd8ce transparent;outline:none}.content:focus-visible{outline:2px solid var(--green);outline-offset:-2px}.navbar{min-height:calc(68px + env(safe-area-inset-bottom,0px));padding:7px 16px calc(7px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(3,1fr);flex:none;background:var(--paper);border-top:1px solid var(--line)}.nav-item{min-height:53px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;font-size:11px;color:#758078;position:relative}.nav-item .icon{width:24px;height:24px}.nav-item[aria-current="page"]{color:var(--green);font-weight:650}.nav-item[aria-current="page"] .nav-icon{background:var(--soft)}.nav-icon{display:grid;place-items:center;border-radius:16px;min-width:48px;height:29px}.nav-item .badge{right:calc(50% - 20px);top:0}.pad{padding:20px}.section{background:var(--paper);margin:12px 16px;border-radius:12px;overflow:hidden}.section.flush{margin-left:0;margin-right:0;border-radius:0}.section-head{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 18px}.section-head h2{font-size:15px;font-weight:600}.section-head button{min-height:48px;color:var(--muted);font-size:12px}.primary{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:52px;border-radius:10px;background:var(--green);color:white;font-size:16px;font-weight:600;text-decoration:none}.secondary{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:10px 16px;border:1px solid #d5e2d8;background:white;border-radius:9px;color:var(--deep);font-size:14px}.button-row{display:flex;gap:10px}.button-row>*{flex:1}.inline-link{min-height:48px;padding:10px 0;color:var(--green);font-size:13px}.chevron-row{width:100%;min-height:62px;padding:14px 18px;display:flex;align-items:center;gap:12px;text-align:left;background:white}.chevron-row+.chevron-row{border-top:1px solid var(--line)}.chevron-row>.icon:first-child{color:#53705d;width:21px;height:21px}.row-copy{flex:1;min-width:0}.row-copy strong{display:block;font-size:14px;font-weight:500}.row-copy small{display:block;margin-top:4px;color:var(--muted);font-size:12px}.row-value{font-size:13px;color:var(--muted);white-space:nowrap}.hairline{height:1px;background:var(--line)}
+.run-home{background:white;padding:21px 24px 22px}.run-heading{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:5px}.run-state{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--green)}.distance{display:flex;align-items:baseline;gap:8px;margin:1px 0 17px}.distance strong{font-family:"DIN Alternate","Arial",sans-serif;font-size:72px;font-weight:600;line-height:1.15;letter-spacing:-4px;color:var(--deep)}.distance span{font-size:18px;color:#607567}.home-money{display:flex;align-items:center;justify-content:space-between;min-height:59px;border-top:1px solid var(--line);margin-bottom:21px}.home-money>span{font-size:13px;color:var(--muted)}.money-link{display:flex;align-items:center;gap:6px;min-height:48px;padding:0;font-size:23px;font-family:"Arial",var(--font);font-weight:600}.money-link .currency{font-size:15px;font-weight:400;margin-right:1px}.start-button{height:62px;border-radius:12px;font-size:19px;letter-spacing:1px}.start-button .play{width:25px;height:25px}.run-home .last-run{display:flex;justify-content:center;gap:9px;color:var(--muted);font-size:12px;margin:13px 0 0;min-height:19px}.order-summary{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:8px;padding:19px 18px;background:white}.summary-value{font-family:"Arial",var(--font);font-size:25px;line-height:1.2;font-weight:600}.summary-value small{font-family:var(--font);font-size:13px;color:var(--muted);font-weight:400;margin-left:3px}.summary-label{font-size:12px;color:var(--muted);margin-top:5px}.order-summary>button{display:flex;align-items:center;gap:2px;min-height:48px;padding:0 0 0 10px;font-size:13px;color:var(--green)}.equip-strip{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:0 18px;text-align:left;background:white;font-size:12px;color:#637168;border-top:1px solid var(--line)}.equip-strip span{display:flex;gap:7px;align-items:center}.equip-strip .icon{width:17px;height:17px}.recent-run{display:flex;width:100%;align-items:center;gap:12px;padding:16px 18px;text-align:left;min-height:76px}.recent-run>.icon{color:#5c7f65}.recent-run>span{flex:1}.recent-run strong{font-size:14px;font-weight:500;display:block}.recent-run small{font-size:12px;color:var(--muted);display:block;margin-top:4px}.recent-run>b{font-family:"Arial",var(--font);font-size:21px;font-weight:500}.recent-run>b small{font-size:11px;font-family:var(--font);display:inline;margin-left:4px}.campus-list{margin:22px 20px 26px}.campus-list>h2{font-size:13px;font-weight:500;color:var(--muted);margin-bottom:4px}.campus-row{display:flex;gap:13px;width:100%;align-items:center;padding:12px 0;text-align:left;min-height:96px}.campus-row+.campus-row{border-top:1px solid #e1e7e2}.campus-thumb{width:102px;height:68px;flex:none;object-fit:cover;border-radius:6px}.campus-row strong{font-size:14px;font-weight:500;display:block}.campus-row small{font-size:11px;color:var(--muted);display:block;margin-top:7px}.campus-row>span{flex:1;min-width:0}.running-content{background:white}.running-top{padding:22px 24px 12px}.running-top .distance{margin-top:12px;margin-bottom:22px}.running-top .distance strong{font-size:78px}.run-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid var(--line);padding-top:18px}.run-metrics strong{font-family:"Arial",var(--font);display:block;font-size:29px;font-weight:500}.run-metrics span{color:var(--muted);font-size:12px;display:block;margin-top:4px}.track-map{margin:16px 20px 4px;height:180px;border-radius:12px;background:#f0f5ef;overflow:hidden}.track-map svg{width:100%;height:100%}.run-footer-stats{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;padding:24px 12px}.run-footer-stats strong{display:block;font-family:"Arial",var(--font);font-size:22px;font-weight:500}.run-footer-stats span{font-size:11px;color:var(--muted);display:block;margin-top:6px}.running-return{padding:0 24px 24px}.running-return .secondary{width:100%}
+.filters{display:flex;gap:25px;padding:0 20px;background:white;border-bottom:1px solid var(--line)}.filter{position:relative;min-height:48px;padding:0 2px;color:var(--muted);font-size:14px;white-space:nowrap}.filter[aria-pressed="true"]{font-weight:600;color:var(--ink)}.filter[aria-pressed="true"]:after{content:"";position:absolute;left:calc(50% - 9px);bottom:0;width:18px;height:3px;background:var(--green);border-radius:2px}.searchbox{padding:0 18px 12px;background:white}.searchbox input{width:100%;height:42px;border:0;border-radius:8px;background:#f0f4f0;padding:0 13px;font-size:13px;color:var(--ink)}.forum-post{padding:18px 20px;background:white;margin-top:8px}.post-byline{display:flex;align-items:center;gap:9px;margin-bottom:11px}.avatar{width:34px;height:34px;flex:none;border-radius:50%;overflow:hidden}.avatar.large{width:57px;height:57px}.byline-copy{flex:1;min-width:0}.byline-copy strong{display:block;font-size:12px;font-weight:500}.byline-copy small{display:block;font-size:10px;color:var(--muted);margin-top:1px}.post-kind{font-size:10px;color:#708076;padding:3px 7px;background:#f0f4f0;border-radius:4px}.post-open{display:block;width:100%;padding:0;text-align:left}.post-open h2{font-size:16px;font-weight:600;line-height:1.6}.post-open p{font-size:13px;color:#68776d;line-height:1.8;margin-top:6px}.post-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;min-height:44px}.post-price{font-family:"Arial",var(--font);font-size:21px;font-weight:600;color:var(--green)}.post-price small{font-family:var(--font);font-size:11px;font-weight:400;color:var(--muted);margin-left:5px}.compact-button{display:flex;align-items:center;justify-content:center;min-width:88px;min-height:44px;padding:8px 17px;border-radius:7px;background:var(--soft);color:var(--deep);font-size:13px;font-weight:500}.compact-button:disabled{background:#f1f3f1;color:#7b897e;font-weight:400}.post-count{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px}.post-count .icon{width:15px;height:15px}.post-photo{width:100%;height:150px;object-fit:cover;border-radius:7px;margin-top:12px}.post-products{display:flex;gap:8px;margin-top:11px}.product-sample{flex:1;min-width:0;background:#f1f5ef;border-radius:6px;display:flex;align-items:center;justify-content:center;height:88px}.product-art{width:69px;height:69px}.detail-post{padding:20px;background:white}.detail-post h2{font-size:21px;line-height:1.6;font-weight:600;margin:14px 0 10px}.detail-post>.body-copy{font-size:14px;line-height:1.9;color:#46584a}.detail-post .post-photo{height:185px}.order-detail{background:#f3f8f3;border-radius:9px;margin-top:19px;padding:17px}.order-detail .price-line{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:13px}.order-detail .price-line>span{font-size:12px;color:var(--muted)}.order-detail .post-price{font-size:26px}.order-detail .compact-button{width:100%;background:var(--green);color:white;min-height:48px;font-size:15px}.order-detail .compact-button:disabled{background:#e5eee6;color:#526f5a}.order-state{font-size:12px;color:var(--deep);padding-top:11px}.reply-title{padding:18px 20px 8px;font-size:13px;color:var(--muted);font-weight:500}.reply{display:flex;gap:10px;padding:17px 20px;background:white;border-bottom:1px solid var(--line)}.reply-content{flex:1;min-width:0}.reply .reply-head{display:flex;align-items:center;justify-content:space-between;font-size:12px;margin:1px 0 7px}.reply-head strong{font-weight:500}.reply-head span{font-size:10px;color:var(--muted)}.reply p{font-size:13px;line-height:1.85}.composer{background:white;border-top:1px solid var(--line);padding:11px 16px;flex:none}.reply-shortcuts{display:flex;gap:7px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}.reply-shortcuts button{font-size:11px;white-space:nowrap;min-height:36px;padding:6px 10px;border-radius:6px;background:#f2f6f1;color:#56705d}.reply-form{display:flex;align-items:center;gap:8px}.reply-form input{min-width:0;flex:1;height:44px;padding:0 12px;border:1px solid #dbe5dc;border-radius:8px;background:#f8faf7;color:var(--ink);font-size:13px}.reply-form button{height:44px;padding:0 16px;background:var(--green);color:white;border-radius:8px;font-size:13px}.message-row{width:100%;display:flex;gap:13px;padding:17px 20px;text-align:left;background:white;border-bottom:1px solid var(--line)}.message-row .avatar{width:43px;height:43px;border-radius:10px}.message-row>span{flex:1;min-width:0}.message-row strong{font-size:14px;font-weight:500}.message-row p{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:5px}.message-row time{font-size:10px;color:var(--muted)}.conversation{padding:20px 16px;background:#f0f3ef;min-height:100%}.bubble-row{display:flex;gap:9px;margin-bottom:19px;align-items:flex-start}.bubble-row.self{flex-direction:row-reverse}.bubble-row .avatar{border-radius:8px}.bubble{max-width:76%;padding:11px 13px;background:white;border:1px solid #e4eae3;border-radius:3px 11px 11px 11px;font-size:13px;line-height:1.9}.bubble-row.self .bubble{background:#d9edce;border-color:#cde1c1;border-radius:11px 3px 11px 11px}
+.profile{padding:25px 22px 22px;background:white}.profile-name{display:flex;align-items:center;gap:14px}.profile-name h2{font-size:21px;font-weight:600}.profile-name p{font-size:12px;color:var(--muted);margin-top:5px}.profile-stats{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:26px;text-align:center}.profile-stats strong{font-family:"Arial",var(--font);font-size:22px;display:block;font-weight:500}.profile-stats span{font-size:11px;color:var(--muted);display:block;margin-top:6px}.term-progress{height:5px;background:#e9eeea;border-radius:4px;overflow:hidden;margin:11px 18px 8px}.term-progress>span{display:block;height:100%;background:var(--green);border-radius:4px}.term-label{font-size:12px;color:var(--muted);padding:0 18px 18px;display:flex;justify-content:space-between}.wallet-top{padding:25px 24px;background:white}.wallet-top>p{font-size:13px;color:var(--muted)}.wallet-amount{font-family:"Arial",var(--font);font-size:46px;font-weight:500;margin-top:8px;letter-spacing:-1px}.wallet-amount small{font-size:24px;margin-right:4px}.wallet-stats{display:grid;grid-template-columns:1fr 1fr;margin-top:22px;padding-top:19px;border-top:1px solid var(--line)}.wallet-stats strong{font-family:"Arial",var(--font);font-size:19px;display:block;font-weight:500}.wallet-stats span{font-size:11px;color:var(--muted);display:block;margin-top:4px}.ledger-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 18px;border-top:1px solid var(--line)}.ledger-row:first-child{border-top:0}.ledger-row h3{font-size:13px;font-weight:500}.ledger-row p{font-size:11px;color:var(--muted);margin-top:5px}.ledger-amount{font-family:"Arial",var(--font);font-size:18px;font-weight:500;white-space:nowrap}.ledger-amount.income{color:var(--green)}.equipment-card{padding:20px;display:flex;align-items:center;gap:17px;background:white;margin-top:9px}.equipment-card .product-art{width:77px;height:77px}.equipment-card h2{font-size:16px;font-weight:500}.equipment-card p{color:var(--muted);font-size:12px;margin-top:6px}.equipment-card .equipped{font-size:11px;color:var(--green);margin-top:10px;display:block}.product-hero{height:207px;display:grid;place-items:center;background:#eef4eb}.product-hero .product-art{width:158px;height:158px}.product-info{padding:22px;background:white}.product-info h2{font-size:21px;font-weight:600}.product-info .effect{font-size:14px;color:var(--green);margin-top:8px}.product-info .product-note{font-size:13px;color:var(--muted);line-height:1.9;margin-top:17px}.bill{margin-top:24px;border-top:1px solid var(--line);padding-top:12px}.bill-row{display:flex;justify-content:space-between;align-items:center;min-height:33px;font-size:13px;color:var(--muted)}.bill-row.total{color:var(--ink);font-size:15px;margin:4px 0 16px}.bill-row.total strong{font-family:"Arial",var(--font);font-size:22px}.purchase-note{font-size:12px;color:var(--deep);padding:12px 0 0}.purchase-error{font-size:12px;color:var(--red);margin-bottom:12px}.record-item{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;padding:18px 20px;background:white;border-bottom:1px solid var(--line)}.record-item h2{font-size:13px;font-weight:500}.record-item p{font-size:11px;color:var(--muted);margin-top:5px}.record-item strong{font-family:"Arial",var(--font);font-size:25px;font-weight:500;white-space:nowrap}.record-item strong small{font-family:var(--font);font-size:11px;color:var(--muted);margin-left:5px}.record-hero{background:white;padding:23px}.record-hero .distance strong{font-size:65px}.record-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px 20px;margin-top:22px}.record-grid strong{display:block;font-family:"Arial",var(--font);font-size:24px;font-weight:500}.record-grid span{display:block;font-size:11px;color:var(--muted);margin-top:5px}.article{background:white;min-height:100%;padding-bottom:25px}.article>img{width:100%;height:204px;object-fit:cover}.article-copy{padding:23px}.article h2{font-size:23px;font-weight:600;line-height:1.5}.article .source{font-size:11px;color:var(--muted);margin:12px 0 25px}.article h3{font-size:16px;font-weight:600;margin:25px 0 10px}.article p{font-size:14px;line-height:2;color:#46584a}.article p+p{margin-top:13px}.notice{background:white;padding:19px 20px;border-bottom:1px solid var(--line)}.notice h2{font-size:15px;font-weight:500;line-height:1.7}.notice time{display:block;font-size:11px;color:var(--muted);margin:7px 0 11px}.notice p{font-size:13px;line-height:1.95;color:#5b6e60}.empty{padding:60px 28px;text-align:center;color:var(--muted);font-size:13px}.empty .icon{width:37px;height:37px;margin:0 auto 16px;color:#90a393}.empty button{margin:20px auto 0;min-width:140px}.order-list-item{background:white;padding:18px 20px;margin-top:8px}.order-list-head{display:flex;align-items:center;gap:10px}.order-list-head>.avatar{width:36px;height:36px}.order-list-head>span{flex:1}.order-list-head strong{font-size:14px;font-weight:500}.order-list-head small{font-size:11px;color:var(--muted);display:block;margin-top:3px}.order-list-item>p{font-size:12px;line-height:1.9;color:var(--muted);margin:12px 0 0}.order-list-head>b{font-family:"Arial",var(--font);font-size:21px;font-weight:500;color:var(--green)}
+.award-content{background:#f0f2ee;padding:18px 18px 25px}.certificate{position:relative;background:#fffdf6;border:1px solid #d5bd85;padding:8px;color:#594631}.certificate-inner{border:1px solid #d5bd85;padding:24px 16px 21px;text-align:center;position:relative;overflow:hidden}.certificate-school{font-size:12px;letter-spacing:5px;color:#967c4b}.certificate h2{font-family:"Songti SC","SimSun",serif;font-size:51px;letter-spacing:17px;text-indent:17px;line-height:1.5;color:#aa4134;margin:13px 0 8px;font-weight:700}.certificate-name{font-size:14px;margin-top:4px}.certificate-title{font-family:"Songti SC","SimSun",serif;font-size:27px;letter-spacing:4px;color:#9c392d;margin:7px 0 23px}.award-distance{display:flex;justify-content:center;align-items:baseline;gap:7px}.award-distance strong{font-family:"Arial",var(--font);font-size:55px;line-height:1.1;letter-spacing:-2px;font-weight:500;color:#594631}.award-distance span{font-size:14px}.award-metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;padding:22px 0;margin-top:20px;border-top:1px solid #e1d6bb;border-bottom:1px solid #e1d6bb}.award-metrics strong{font-family:"Arial",var(--font);display:block;font-size:20px;font-weight:500}.award-metrics span{display:block;font-size:10px;color:#917b56;margin-top:5px}.award-quote{font-size:12px;line-height:1.9;color:#8b7350;margin:21px 0 22px}.award-sign{display:flex;justify-content:space-between;align-items:flex-end;text-align:left;font-size:10px;color:#907b56}.award-seal{height:62px;width:62px;border:2px solid #b34d41;border-radius:50%;display:flex;align-items:center;justify-content:center;transform:rotate(-12deg);color:#b34d41;font-size:11px;line-height:1.5;outline:1px solid #b34d41;outline-offset:-6px;letter-spacing:2px;text-align:center}.award-actions{padding-top:17px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.award-actions .primary,.award-actions .secondary{font-size:14px;min-height:49px}.award-back{display:block;width:100%;font-size:12px;color:var(--muted);min-height:46px;margin-top:4px}
+@media(min-width:481px) and (max-height:750px){.device{min-height:490px}.distance strong{font-size:62px}.run-home{padding-top:14px}.home-money{margin-bottom:14px}.run-home .last-run{margin-top:9px}}
+@media(max-width:480px){body{background:var(--bg)}.preview-tools{width:100%;height:39px;min-height:39px;margin:0;padding:0 12px;background:#e8ede9;font-size:10px}.preview-tools select{height:29px;font-size:10px;border-radius:4px;padding-left:8px;max-width:112px}.preview-tools button{min-height:32px;font-size:10px;padding:0 5px}.device{width:100%;height:calc(100dvh - 39px);max-height:none;min-height:0;margin:0;border:0;border-radius:0;box-shadow:none}.statusbar{height:calc(27px + env(safe-area-inset-top,0px));padding-top:calc(3px + env(safe-area-inset-top,0px))}}
+@media(max-width:345px){.run-home{padding-left:20px;padding-right:20px}.distance strong{font-size:64px}.school{margin-left:8px;font-size:10px}.order-summary{padding-left:15px;padding-right:15px}.summary-value{font-size:23px}.filters{gap:19px}.award-content{padding:12px}.certificate-inner{padding-left:12px;padding-right:12px}.award-metrics strong{font-size:18px}}
+/* 首页：累计里程、玩家形象与跑步操作 */
+.asset-icon{display:block;width:24px;height:24px;flex:none}
+.device.is-home{--runner-paper:#f1f6ed;--runner-ink:#253d31;--runner-muted:#617467;--runner-green:#216b4b}
+.device.is-home .statusbar,.device.is-home .appbar{background:var(--runner-paper)}
+.device.is-home .appbar{height:44px;padding:0 24px}
+.device.is-home .appbar h1{font-size:18px;font-weight:600;color:var(--runner-ink)}
+.device.is-home .navbar{background:#fcfef9;border-top-color:#e0e7dc}
+.device.is-home .nav-item[aria-current="page"] .nav-icon{background:transparent}
+.home-content{display:flex;flex-direction:column;overflow:hidden;background:var(--runner-paper);color:var(--runner-ink)}
+.runner-home{display:grid;grid-template-rows:auto minmax(0,1fr) auto;flex:1;min-height:0;gap:10px;padding:9px 24px 20px}
+.runner-total{text-align:center}
+.runner-total h2{font-size:13px;font-weight:400;color:var(--runner-muted);line-height:1.5}
+.runner-distance{display:flex;align-items:baseline;justify-content:center;gap:8px;margin-top:5px;line-height:1.1}
+.runner-distance strong{font-family:"DIN Alternate",Arial,sans-serif;font-size:64px;font-weight:550;letter-spacing:-2px}
+.runner-distance>span{font-family:Arial,sans-serif;font-size:18px;color:var(--runner-muted)}
+.runner-model{position:relative;display:block;width:100%;height:100%;min-height:0;padding:0;border-radius:18px}
+.runner-model img{position:absolute;top:0;left:0;width:100%;height:calc(100% - 30px);object-fit:contain}
+.runner-model-label{position:absolute;right:0;bottom:0;display:flex;align-items:center;gap:6px;min-height:30px;font-size:12px;color:var(--runner-muted)}
+.runner-model-label .icon{width:16px;height:16px}
+.runner-start{min-height:58px;gap:10px;border-radius:18px;background:var(--runner-green);font-size:18px;font-weight:600}
+.runner-start .icon{width:20px;height:20px}
+@media(max-width:345px){.runner-home{padding-left:20px;padding-right:20px}.runner-distance strong{font-size:56px}.device.is-home .appbar{padding-left:20px;padding-right:20px}}
+@media(max-height:720px){.runner-home{gap:5px;padding-top:2px;padding-bottom:12px}.runner-distance strong{font-size:49px}.runner-start{min-height:52px}.device.is-home .appbar{height:39px}}
+@media(max-height:530px){.runner-home{padding-top:0;gap:3px}.runner-total h2{font-size:12px}.runner-distance{margin-top:0}.runner-distance strong{font-size:36px}.runner-start{min-height:46px}.runner-model-label{font-size:11px}}
+@media(hover:hover){.runner-model:hover .runner-model-label{color:var(--runner-green)}.runner-start:hover{background:#18563b}}
+.loadout-intro{padding:18px 20px 14px;font-size:13px;line-height:1.8;color:#526956}
+.loadout-slot{margin:0 16px 12px;padding:16px 17px;background:white;border-radius:11px}
+.loadout-slot>label,.loadout-slot>h2{display:block;font-size:12px;font-weight:400;color:#69766d;margin-bottom:9px}
+.loadout-slot>select{width:100%;min-height:46px;padding:8px 32px 8px 11px;border:1px solid #d6e1d3;border-radius:7px;background:#fafcf8;color:#243e30;font-size:14px}
+.loadout-slot>p{font-size:12px;color:#69766d;margin-top:9px;line-height:1.7}
+.loadout-check{display:flex!important;align-items:center;gap:9px;min-height:44px;margin:0!important;font-size:14px!important;color:#243e30!important}
+.loadout-check input{width:20px;height:20px;accent-color:#226b47}
+.loadout-actions{padding:4px 16px 22px;display:grid;gap:10px}
+.nav-item .asset-icon{width:23px;height:23px;opacity:.62}
+.nav-item[aria-current="page"] .asset-icon{opacity:1}
+/* 聊天入口与群会话 */
+.chat-content,.group-content{background:#f0f3ef}
+.chat-group-row{display:flex;align-items:center;gap:13px;width:100%;padding:15px 19px;background:white;text-align:left;border-bottom:1px solid var(--line)}
+.chat-group-icon{width:46px;height:46px;display:grid;place-items:center;flex:none;border-radius:10px;background:#dcebdc;color:#305a3d}
+.chat-group-icon.market{background:#e6ece5}
+.chat-group-copy{flex:1;min-width:0}
+.chat-group-copy strong{display:block;font-size:15px;font-weight:550}
+.chat-group-copy small{display:block;font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}
+.chat-group-count{font-size:12px;color:var(--green);white-space:nowrap}
+.chat-people-label{font-size:12px;font-weight:400;color:var(--muted);padding:17px 19px 8px}
+.chat-content .message-row{padding-left:19px;padding-right:19px}
+.group-toolbar{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;min-height:58px;padding:7px 16px;border-bottom:1px solid #dce5db;background:#f8faf6;font-size:12px}
+.group-toolbar>span{flex:1;color:#526956}
+.group-toolbar>button{min-height:44px;color:var(--green);padding:0 4px}
+.group-intro{font-size:12px;color:#637168;line-height:1.7;padding:14px 18px 2px}
+.group-message{display:flex;align-items:flex-start;gap:9px;margin:17px 14px}
+.group-message>.avatar{width:32px;height:32px;border-radius:6px}
+.group-message-body{flex:1;min-width:0}
+.group-author{font-size:11px;color:#637168;margin-bottom:5px}
+.group-bubble{padding:13px 14px;border-radius:0 10px 10px 10px;background:white;font-size:13px;line-height:1.7}
+.group-bubble .post-footer{margin-top:12px;padding-top:10px;border-top:1px solid #e8ede8}
+.group-bubble .post-price{font-size:21px}
+.group-bubble .post-price small{font-size:11px}
+.group-bubble .compact-button{min-width:84px}
+.group-content .equipment-card{margin:12px 15px;width:calc(100% - 30px);padding:17px;border-radius:10px;text-align:left}
+.group-content .equipment-card .product-art{width:64px;height:64px}
+.group-content .equipment-card h2{font-size:15px}
+/* 操场仅用于表达收起手机后的去向 */
+.world-preview{position:relative;isolation:isolate;width:390px;max-width:100%;height:844px;max-height:calc(100dvh - 86px);min-height:540px;margin:0 auto 18px;border-radius:24px;overflow:hidden;background:#1d3829;color:white}
+.world-preview>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% center;z-index:-2}
+.world-preview:before{content:"";position:absolute;inset:0;background:linear-gradient(#183b2c99,transparent 42%,#123023dd);z-index:-1}
+.world-copy{padding:38px 24px}
+.world-copy>p{font-size:13px;color:#f0f6ee}
+.world-copy h2{font-size:29px;font-weight:600;line-height:1.4;margin:10px 0 8px}
+.world-actions{position:absolute;left:24px;right:24px;bottom:35px}
+.world-actions>p{font-size:13px;line-height:1.8;margin-bottom:14px}
+.world-actions .primary{min-height:55px;background:white;color:#174c33}
+@media(max-width:480px){.world-preview{width:100%;height:calc(100dvh - 39px);max-height:none;min-height:0;border-radius:0;margin:0}.world-copy{padding-top:calc(30px + env(safe-area-inset-top,0px))}.world-actions{bottom:calc(28px + env(safe-area-inset-bottom,0px))}}
+@media(hover:hover){.chat-group-row:hover{background:#f7faf4}.loadout-actions .secondary:hover{background:#f1f7ed}}
+</style>
+</head>
+<body>
+<aside class="preview-tools" aria-label="原型演示控制">
+  <span>青跑 · HTML 原型</span>
+  <label class="sr-only" for="preview-state">预览状态</label>
+  <select id="preview-state"><option value="ready">待开始</option><option value="running">正在跑步</option><option value="finished">跑步结束</option></select>
+  <button type="button" data-action="reset">重置</button>
+</aside>
+<div class="device">
+  <div class="statusbar" aria-hidden="true"><span>16:46</span><span class="system-icons"><svg viewBox="0 0 19 13"><path d="M1 12V9h3v3Zm5 0V6h3v6Zm5 0V3h3v9Zm5 0V0h3v12Z" fill="currentColor"/></svg><svg viewBox="0 0 18 13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 4q8-7 16 0M4 7q5-4 10 0m-7 3q2-2 4 0"/><circle cx="9" cy="12" r=".6" fill="currentColor"/></svg><svg viewBox="0 0 25 13"><rect x=".8" y="1.4" width="20" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="3" y="3.5" width="14" height="6" rx=".7" fill="currentColor"/><path d="M23 4v5" stroke="currentColor" stroke-width="2"/></svg></span></div>
+  <header id="appbar" class="appbar"></header>
+  <main id="content" class="content" tabindex="-1"></main>
+  <div id="composer" class="composer" hidden></div>
+  <nav id="navbar" class="navbar" aria-label="主导航"></nav>
+</div>
+<section id="world-preview" class="world-preview" aria-labelledby="world-title" hidden>
+ <img src="Assets/qing-campus-day.webp" width="1280" height="720" alt="校园操场示意">
+ <div class="world-copy"><p>临江大学田径场</p><h2 id="world-title">跑步已开始</h2><p>操场示意 · 手机已收起</p></div>
+ <div class="world-actions"><p>再次打开手机可查看青跑与消息。</p><button class="primary" data-action="open-phone">打开手机</button></div>
+</section>
+<script src="Assets/Vendor/purify.min.js"></script>
+<script>
+const icons={
+ run:'<path d="m14 5 3-2m-2 6-3-3-3 4 4 3-1 5m0-8 5 2 3-1M8 13l-3 5H2"/><circle cx="15" cy="3" r="2"/>',
+ forum:'<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l-2 2V11.5A8.5 8.5 0 0 1 10.5 3h2a8.5 8.5 0 0 1 8.5 8.5Z"/><path d="M7 9h9M7 13h6"/>',
+ user:'<circle cx="12" cy="7" r="4"/><path d="M4 22v-2a8 8 0 0 1 16 0v2"/>',
+ back:'<path d="m15 18-6-6 6-6"/>',
+ chevron:'<path d="m9 6 6 6-6 6"/>',
+ bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>',
+ message:'<path d="M21 15a3 3 0 0 1-3 3H8l-6 4V5a3 3 0 0 1 3-3h13a3 3 0 0 1 3 3Z"/><path d="M7 7h10M7 12h7"/>',
+ search:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
+ play:'<path d="m8 4 13 8-13 8Z" fill="currentColor" stroke="none"/>',
+ bag:'<path d="M6 7h12l2 14H4L6 7ZM8 7V5a4 4 0 0 1 8 0v2M8 12v5m4-5v5m4-5v5"/>',
+ shoe:'<path d="M3 5h6l1 7 10 4 2 5H2L3 5Z"/><path d="M3 17h17M10 10l4-2m-3 6 5-2"/>',
+ wallet:'<path d="M21 8V5a2 2 0 0 0-2-2H5a3 3 0 0 0 0 6h16v12H5a3 3 0 0 1-3-3V6m19 7h-6v4h6"/><path d="M17 15h.1"/>',
+ record:'<path d="M5 3h14v18H5Z M9 7h6M9 11h6M9 15h3"/>',
+ flag:'<path d="M4 22V3m0 0h15l-4 5 4 5H4"/>',
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18m-13 5 3 2 5-4"/>',
+ settings:'<path d="m9 3 1-2h4l1 2 3 2 2 .2 2 3-1 2v4l1 2-2 3-2 .2-3 2-1 2h-4l-1-2-3-2-2-.2-2-3 1-2v-4l-1-2 2-3L6 5Z"/><circle cx="12" cy="12" r="3"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 5m0 3h.01"/>',
+ trophy:'<path d="M8 2h8v7a4 4 0 0 1-8 0V2Zm4 11v6m-4 3h8M8 4H3v3a5 5 0 0 0 5 5m8-8h5v3a5 5 0 0 1-5 5"/>',
+ download:'<path d="M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>'
+};
+const people={
+ me:{name:'临江同学',bg:'#d4e6da',shirt:'#6b927b',skin:'#c88e6c',hair:'#383b32',long:false},
+ zhang:{name:'老张',bg:'#d8e6ec',shirt:'#6a8290',skin:'#d3a080',hair:'#403b34',long:false},
+ fei:{name:'阿飞',bg:'#e2dfcf',shirt:'#55765c',skin:'#c88e6c',hair:'#303a30',long:false},
+ sun:{name:'孙学姐',bg:'#e7ded9',shirt:'#b78078',skin:'#dfac8e',hair:'#4c3931',long:true},
+ guest:{name:'周同学',bg:'#dbe5d2',shirt:'#9a9472',skin:'#d7a17e',hair:'#443c34',long:false},
+ manager:{name:'二手区版主',bg:'#dce4d6',shirt:'#89916b',skin:'#cea082',hair:'#3e4132',long:false}
+};
+const products=[
+ {id:'bag6',name:'多格手机腰包',price:6800,effect:'容量提升至 6 部',slot:'capacity',rank:6,art:'bag',seller:'manager',note:'每格装一部。原来随身用的，毕业了用不上，拿去接着跑。'},
+ {id:'shoes',name:'轻量跑鞋',price:9800,effect:'移动速度 ×1.15',slot:'move',rank:1.15,art:'shoe',seller:'fei',note:'体测备赛时穿过，鞋底还好。鞋子和载具共用移动槽，用效果更好的那件。'},
+ {id:'bike',name:'校园通勤自行车',price:88000,effect:'移动速度 ×1.50',slot:'move',rank:1.5,art:'bike',seller:'fei',note:'毕业学长留下的。正常能骑，车筐不计入手机容量。'}
+];
+const initialOrders=[
+ {id:'a1',name:'老张',person:'zhang',price:300,status:'carrying',note:'老地方，手机已经给你了。'},
+ {id:'a2',name:'小林',person:'guest',price:400,status:'carrying',note:'白色手机壳，麻烦了。'},
+ {id:'a3',name:'周同学',person:'guest',price:400,status:'queued',note:'在外道等你，穿灰色卫衣。'},
+ {id:'a4',name:'小陈',person:'guest',price:600,status:'queued',note:'东侧弯道，黑色手机壳。'},
+ {id:'a5',name:'阿杰',person:'zhang',price:400,status:'queued',note:'先放队列，我在看台旁边等。'},
+ {id:'a6',name:'小周',person:'guest',price:600,status:'new',note:'复习走不开，今晚能帮跑一圈吗？手机在外道交给你。'},
+ {id:'a7',name:'小许',person:'zhang',price:400,status:'new',note:'刚下课，已经到操场外道了。'}
+];
+const posts=[
+ {id:'order-a6',category:'orders',person:'guest',author:'小周',time:'5 分钟前',title:'考研走不开，今晚帮跑一圈',body:'复习走不开，今晚能帮跑一圈吗？手机在外道交给你。',order:'a6'},
+ {id:'market',category:'market',person:'fei',author:'阿飞',time:'12 分钟前',title:'毕业学长留下的跑步装备，接龙出',body:'手机腰包、跑鞋，还有一辆自行车。需要的同学自己挑，版主按成交价收 5% 服务费。'},
+ {id:'order-a7',category:'orders',person:'zhang',author:'小许',time:'18 分钟前',title:'刚下课，找人帮跑',body:'已经到操场外道了，手机标好了名字。',order:'a7'},
+ {id:'night',category:'campus',person:'sun',author:'孙学姐',time:'半小时前',title:'今天的操场，晚霞不错',body:'弹药已经到门口了，谁下课了一起过来。',image:'Assets/qing-night-run.webp',alt:'傍晚亮灯的校园田径场，同学们结伴慢跑'},
+ {id:'campus-run',category:'campus',person:'manager',author:'青跑校园',time:'1 小时前',title:'周日下午，秋季校园健康跑',body:'11 月 15 日，校田径场。和舍友一起出门动一动。',image:'Assets/qing-campus-day.webp',alt:'两名大学生在校园红色跑道上并肩慢跑'}
+];
+const initialReplies={
+ 'order-a6':[{person:'zhang',name:'老张',text:'手机记得标名字，不然跑完认不出来。',time:'3 分钟前'}],
+ market:[{person:'manager',name:'二手区版主',text:'接龙价加 5% 服务费，结算时一起扣。',time:'10 分钟前'},{person:'fei',name:'阿飞',text:'先到先得，买完就是你的了。',time:'8 分钟前'}],
+ 'order-a7':[],
+ night:[{person:'zhang',name:'老张',text:'我也到了，刚从图书馆出来。',time:'20 分钟前'},{person:'sun',name:'孙学姐',text:'弹药还在门口认人，见谁都摇尾巴。',time:'15 分钟前'}],
+ 'campus-run':[]
+};
+const initialRecords=[
+ {id:'r1',date:'11月07日 17:08',distance:1.36,time:'07:12',pace:'5′18″',completed:3,income:1100},
+ {id:'r2',date:'11月07日 12:40',distance:1.16,time:'06:20',pace:'5′28″',completed:2,income:700},
+ {id:'r3',date:'11月06日 18:23',distance:.94,time:'05:08',pace:'5′28″',completed:2,income:700}
+];
+const articles={
+ sponsor:{title:'校园运动装备',image:'Assets/qing-shoe-ad.webp',alt:'校园商家的跑鞋展示',source:'广告 · 校内商家推广',sections:[['校园运动装备','本页展示校园运动商家的跑鞋信息。具体款式、尺码与库存以门店现场展示为准。']]},
+ autumn:{title:'秋季校园健康跑',image:'Assets/qing-campus-day.webp',alt:'大学生在校园跑道上慢跑',source:'临江大学体育教学中心 · 11月08日',sections:[['周日下午，操场见','11月15日 16:00—18:00，校田径场。和舍友、同班同学一起到场，在操场入口集合后进入跑道。'],['到场前','请穿着适合跑步的服装与运动鞋，随身物品妥善保管。活动安排以体育教学中心通知为准。']]},
+ stretch:{title:'跑完以后，做一组整理',image:'Assets/qing-stretch.webp',alt:'大学生在田径场旁做跑后整理运动',source:'临江大学体育教学中心 · 11月07日',sections:[['跟老师做跑后整理','这期运动课堂介绍跑后整理的常见动作、场地选择和动作要点，具体动作由现场教师示范。'],['参加课堂','到田径场开展活动时，可留意体育教学中心的课堂通知。练习时遵循教师指导。']]},
+ rules:{title:'校园跑记录说明',image:null,source:'青跑校园 · 11月01日',sections:[['本局数据','首页记录当前这一局的实际里程。结束后，本局里程、时长和收益保存在跑步记录中。'],['学期成绩','学期有效次数单独统计，与单局跑了多远分开查看。每天最多计入一次有效成绩。'],['委托','接单后进入待取队列。到跑道上领取手机后才占用携带容量，完成委托后佣金到账。']]},
+ faq:{title:'常见问题',image:null,source:'青跑校园',sections:[['为什么接了单，身上手机没有增加？','接单后，手机还在委托人手里。待取队列按接单顺序排列，实际领取才增加携带数量。'],['被抓后会失去以前的装备吗？','被抓结束当前这一局，已有余额和装备继续保留。'],['跑鞋和自行车可以叠加吗？','它们共用移动槽，同时使用效果更好的那件。']]}
+};
+let state;
+let tab='home';
+let route={name:'home'};
+let history=[];
+let forumFilter='all';
+let orderFilter='queued';
+let searchOpen=false;
+let query='';
+const content=document.getElementById('content');
+const appbar=document.getElementById('appbar');
+const navbar=document.getElementById('navbar');
+const composer=document.getElementById('composer');
+const replaceMarkup=(element,markup)=>element.replaceChildren(DOMPurify.sanitize(markup,{RETURN_DOM_FRAGMENT:true}));
+const money=cents=>(cents/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const icon=(name,extra='')=>`<svg class="icon ${extra}" viewBox="0 0 24 24" aria-hidden="true">${icons[name]}</svg>`;
+const assetIcon=(name)=>`<img class="asset-icon" src="Assets/Icons/${name}.svg" width="24" height="24" alt="" aria-hidden="true">`;
+const escapeHTML=text=>String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+const carrying=()=>state.orders.filter(order=>order.status==='carrying');
+const queued=()=>state.orders.filter(order=>order.status==='queued');
+const price=product=>Math.round(product.price*1.05);
+const categoryName={orders:'接单',market:'二手',campus:'校园'};
+const statusName={new:'接单',queued:'已接单',carrying:'进行中',done:'已完成'};
+function avatar(id,extra=''){
+ const person=people[id];
+ return `<svg class="avatar ${extra}" viewBox="0 0 64 64" role="img" aria-label="${person.name}头像"><rect width="64" height="64" rx="12" fill="${person.bg}"/>${person.long?`<path d="M14 47V22Q14 2 32 3Q51 4 51 26V48Z" fill="${person.hair}"/>`:''}<path d="M7 64q1-24 25-24t25 24" fill="${person.shirt}"/><path d="M27 35h10v13q-5 6-10 0Z" fill="${person.skin}"/><ellipse cx="32" cy="26" rx="14" ry="17" fill="${person.skin}"/><path d="M18 25Q14 7 29 6Q47 2 47 25L40 15L24 19Z" fill="${person.hair}"/><path d="M26 28h1m10 0h1" stroke="#473b31" stroke-width="2.2" stroke-linecap="round"/><path d="M29 35q3 2 6 0" fill="none" stroke="#96674e" stroke-width="1.4" stroke-linecap="round"/><path d="m23 45 9 6 9-6" fill="none" stroke="#ffffff70" stroke-width="2"/></svg>`;
+}
+function productArt(kind){
+ const shapes={
+ bag:'<path d="M18 18v-4q14-13 28 0v4" fill="none" stroke="#59745a" stroke-width="4"/><path d="M13 20h38l5 37H8Z" fill="#88a884" stroke="#5d7c5d" stroke-width="2"/><rect x="17" y="31" width="29" height="18" rx="4" fill="#63845f"/><path d="M24 33v14M34 33v14M43 33v14" stroke="#a8c1a0" stroke-width="2"/><path d="M17 23h30" stroke="#c5d6b7" stroke-width="2"/>',
+ shoe:'<path d="M13 14h13l4 18 21 9 5 12H8l5-39Z" fill="#e4e1d1" stroke="#758874" stroke-width="2"/><path d="M10 46h44l2 7H8Z" fill="#68866a"/><path d="m28 28 10-4m-8 11 11-4M14 17l10 1" stroke="#7f9c80" stroke-width="3"/><path d="m18 34 8 4-7 5" fill="none" stroke="#b1b5a1" stroke-width="2"/>',
+ bike:'<g fill="none" stroke="#58765d" stroke-width="2.5"><circle cx="15" cy="43" r="11"/><circle cx="51" cy="43" r="11"/><path d="m15 43 11-22 12 22H15l28-20 8 20M26 21h17l-3-9h8M21 18h11"/></g><path d="M39 11h9" stroke="#a48563" stroke-width="4" stroke-linecap="round"/>'
+ };
+ return `<svg class="product-art" viewBox="0 0 64 64" aria-hidden="true">${shapes[kind]}</svg>`;
+}
+function makeState(){
+ return {todayValid:false,loadout:{capacity:'bandolier',move:'scooter',dog:true,dogBag:true},cash:12860,totalDistance:46.82,completed:26,totalIncome:1800,totalSpent:17430,capacity:4,capacityName:'四格手机包',move:1,moveName:'日常跑鞋',moveArt:'shoe',valid:18,orders:structuredClone(initialOrders),purchased:[],replies:structuredClone(initialReplies),records:structuredClone(initialRecords),run:{status:'ready',distance:0,seconds:0,completed:0,income:0},ledger:[{title:'本圈佣金 · 2 单',meta:'今天 16:20',amount:700},{title:'购入多格手机腰包',meta:'今天 15:40 · 含服务费 ¥3.40',amount:-7140},{title:'本圈佣金 · 3 单',meta:'今天 15:02',amount:1100},{title:'购入轻量跑鞋',meta:'昨天 18:10 · 含服务费 ¥4.90',amount:-10290}],messages:{zhang:[{self:false,text:'兄弟，别光顾着替别人跑，你自己的次数也记着。'},{self:true,text:'记着呢。'},{self:false,text:'委托发接单区了，跑之前看一眼。'}],fei:[{self:false,text:'新到的装备我发二手区了，自己看。'},{self:false,text:'跑鞋和车共用一个槽，挑好的用就行。'}],sun:[{self:false,text:'弹药今天又在操场门口等人。'},{self:false,text:'它的驮包我会发二手区，别在接单区刷屏。'}]},unread:true,noticeUnread:true};
+}
+function duration(seconds){return `${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`;}
+function pace(){
+ if(state.run.distance===0)return '—';
+ const seconds=Math.round(state.run.seconds/state.run.distance);
+ return `${Math.floor(seconds/60)}′${String(seconds%60).padStart(2,'0')}″`;
+}
+function header(title,options={}){
+ appbar.replaceChildren(DOMPurify.sanitize(`${options.back?`<button class="icon-button" data-action="back" aria-label="返回上一页">${icon('back')}</button>`:''}<h1 class="${options.brand?'brand':''}">${title}${options.brand?'<span class="school">临江大学</span>':''}</h1>${options.right?options.right:''}`,{RETURN_DOM_FRAGMENT:true}));
+}
+function go(name,details={}){
+ history.push({...route,scroll:content.scrollTop});
+ route={name,...details};
+ render();
+}
+function back(){
+ route=history.pop();
+ render(route.scroll);
+}
+function selectTab(next){
+ tab=next;history=[];route={name:next};searchOpen=false;query='';render();
+}
+function row(symbol,title,action,value='',details=''){
+ return `<button class="chevron-row" data-action="${action}" ${details}>${icon(symbol)}<span class="row-copy"><strong>${title}</strong></span>${value?`<span class="row-value">${value}</span>`:''}${icon('chevron','arrow')}</button>`;
+}
+function render(scroll=0){
+ composer.hidden=true;composer.replaceChildren();
+ document.querySelector('.device').classList.toggle('is-home',route.name==='home');
+ navbar.hidden=route.name==='award';
+ content.className='content';
+ const pages={home:homePage,chat:chatPage,group:groupPage,run:runningPage,forum:forumPage,my:myPage,post:postPage,product:productPage,wallet:walletPage,equipment:equipmentPage,orders:ordersPage,records:recordsPage,record:recordPage,semester:semesterPage,article:articlePage,messages:messagesPage,conversation:conversationPage,notices:noticesPage,settings:settingsPage,award:awardPage};
+ replaceMarkup(content,pages[route.name]());
+ replaceMarkup(navbar,[['home','footprints','青跑'],['chat','messages-square','聊天'],['my','user','我的']].map(([id,symbol,label])=>`<button class="nav-item" data-action="tab" data-id="${id}" ${tab===id?'aria-current="page"':''}><span class="nav-icon">${id==='my'?icon(symbol):assetIcon(symbol)}</span><span>${label}</span>${id==='chat'&&state.unread?'<i class="badge" aria-label="有未读消息"></i>':''}</button>`).join(''));
+ content.scrollTop=scroll;
+}
+function homePage(){
+ header('青跑');
+ content.classList.add('home-content');
+ const total=(state.totalDistance+state.run.distance).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const label=state.run.status==='running'?'继续跑步':'开始跑步';
+ return `<section class="runner-home" aria-label="跑步首页">
+  <div class="runner-total"><h2>总公里数</h2><p class="runner-distance num"><strong>${total}</strong><span>km</span></p></div>
+  <button class="runner-model" data-action="equipment" aria-label="点击玩家形象，进入装备配置">
+   <img src="Assets/qing-player-model.webp" width="540" height="960" alt="等身比例的卡通学生玩家形象，全身站立，双手持手机并背着手机袋" fetchpriority="high" decoding="async">
+   <span class="runner-model-label">${icon('settings')}装备配置</span>
+  </button>
+  <button class="primary runner-start" data-action="start">${icon('play')}${label}</button>
+ </section>`;
+}
+function trackMap(){
+ return `<div class="track-map"><svg viewBox="0 0 340 180" role="img" aria-label="校田径场跑步路线"><rect width="340" height="180" fill="#eef3ed"/><path d="M0 28h340M0 151h340M38 0v180m264-180v180" stroke="#fff" stroke-width="10"/><path d="M0 28h340M0 151h340M38 0v180m264-180v180" stroke="#e2e9df" stroke-width="1"/><g fill="#dfe9d8"><rect x="49" y="3" width="39" height="15" rx="3"/><rect x="99" y="4" width="54" height="14" rx="3"/><rect x="252" y="156" width="39" height="19" rx="3"/><rect x="48" y="158" width="55" height="18" rx="3"/></g><rect x="72" y="46" width="198" height="88" rx="44" fill="#e5d3bd"/><rect x="92" y="64" width="158" height="52" rx="26" fill="#cadfbd"/><rect x="82" y="55" width="178" height="70" rx="35" fill="none" stroke="#fff9" stroke-width="1.4"/><path d="M116 126h109a36 36 0 0 0 0-72H116a36 36 0 0 0-36 36" fill="none" stroke="#17834d" stroke-width="4" stroke-linecap="round"/><circle cx="80" cy="90" r="7" fill="#17834d" stroke="white" stroke-width="3"/><circle cx="116" cy="126" r="5" fill="white" stroke="#17834d" stroke-width="2"/><path d="M158 66v49m-25-49v49m50-49v49m25-49v49m-96-25h116" stroke="#ffffff70" stroke-width="1"/></svg></div>`;
+}
+function runningPage(){
+ header('跑步中',{back:true});content.classList.add('running-content');
+ return `<section class="running-top"><span class="run-state"><i class="dot"></i>记录中</span><div class="distance num"><strong>${state.run.distance.toFixed(2)}</strong><span>km</span></div><div class="run-metrics"><div><strong class="num">${duration(state.run.seconds)}</strong><span>时长</span></div><div><strong class="num">${pace()}</strong><span>平均配速</span></div></div></section>${trackMap()}<div class="run-footer-stats"><div><strong class="num">${carrying().length}/${state.capacity}</strong><span>携带手机</span></div><div><strong class="num">${state.run.completed}</strong><span>完成委托</span></div><div><strong class="num">¥${money(state.run.income)}</strong><span>本局收入</span></div></div><div class="running-return"><button class="secondary" data-action="back">返回首页</button></div>`;
+}
+function byline(post){return `<div class="post-byline">${avatar(post.person)}<span class="byline-copy"><strong>${post.author}</strong><small>${post.time}</small></span><span class="post-kind">${categoryName[post.category]}</span></div>`;}
+function orderButton(order){return `<button class="compact-button" data-action="accept" data-id="${order.id}" ${order.status!=='new'?'disabled':''}>${statusName[order.status]}</button>`;}
+function chatPage(){
+ header('聊天');
+ content.classList.add('chat-content');
+ state.unread=false;
+ const available=state.orders.filter(order=>order.status==='new').length;
+ return `<button class="chat-group-row" data-action="group" data-id="orders"><span class="chat-group-icon">${assetIcon('messages-square')}</span><span class="chat-group-copy"><strong>跑步互助群</strong><small>${available} 条待接委托 · ${queued().length} 部手机待取</small></span><span class="chat-group-count">去接单</span>${icon('chevron','arrow')}</button>
+ <button class="chat-group-row" data-action="group" data-id="market"><span class="chat-group-icon market">${icon('bag')}</span><span class="chat-group-copy"><strong>临江大学二手群</strong><small>手机腰包、跑鞋和自行车，接龙购买</small></span>${icon('chevron','arrow')}</button>
+ <h2 class="chat-people-label">同学消息</h2>
+ ${['zhang','fei','sun'].map(id=>`<button class="message-row" data-action="conversation" data-id="${id}">${avatar(id)}<span><strong>${people[id].name}</strong><p>${escapeHTML(state.messages[id][state.messages[id].length-1].text)}</p></span><time>16:35</time></button>`).join('')}`;
+}
+function groupPage(){
+ content.classList.add('group-content');
+ if(route.id==='orders'){
+  header('跑步互助群',{back:true});
+  return `<div class="group-toolbar"><span>携带 ${carrying().length} / ${state.capacity} 部 · 待取 ${queued().length} 部</span><button data-action="orders">委托汇总</button></div>
+  <p class="group-intro">接单后先排队，到操场领取手机才占用容量。</p>
+  ${state.orders.filter(order=>order.status!=='done').map(order=>`<article class="group-message">${avatar(order.person)}<div class="group-message-body"><p class="group-author">${order.name}</p><div class="group-bubble"><p>${escapeHTML(order.note)}</p><div class="post-footer"><span class="post-price num">¥${money(order.price)}<small>/ 圈</small></span>${orderButton(order)}</div></div></div></article>`).join('')}`;
+ }
+ header('临江大学二手群',{back:true,right:'<button class="bar-link" data-action="equipment">我的装备</button>'});
+ showComposer('post','market',['我先看看。','收到，谢谢。']);
+ return `<p class="group-intro">商品价格另收 5% 服务费，合计金额在购买前列明。</p>
+ ${products.map(product=>`<button class="equipment-card" data-action="product" data-id="${product.id}">${productArt(product.art)}<span style="flex:1"><h2>${product.name}</h2><p>${product.effect}</p><span class="equipped">${state.purchased.includes(product.id)?'已购买':`¥${money(product.price)}`}</span></span>${icon('chevron','arrow')}</button>`).join('')}
+ ${state.replies.market.map(reply=>`<article class="group-message">${avatar(reply.person)}<div class="group-message-body"><p class="group-author">${reply.name}</p><div class="group-bubble">${escapeHTML(reply.text)}</div></div></article>`).join('')}`;
+}
+
+function forumPage(){
+ header('论坛',{right:`<button class="icon-button" data-action="search" aria-label="搜索帖子" aria-expanded="${searchOpen}">${icon('search')}</button><button class="icon-button" data-action="messages" aria-label="私信">${icon('message')}${state.unread?'<i class="badge"></i>':''}</button>`});
+ const filtered=posts.filter(post=>(forumFilter==='all'||post.category===forumFilter)&&`${post.title}${post.body}${post.author}`.includes(query));
+ return `${searchOpen?`<div class="searchbox"><label class="sr-only" for="forum-search">搜索帖子</label><input id="forum-search" type="search" placeholder="搜索帖子" value="${escapeHTML(query)}"></div>`:''}<div class="filters" aria-label="论坛分区">${[['all','全部'],['orders','接单'],['market','二手'],['campus','校园']].map(([id,label])=>`<button class="filter" data-action="forum-filter" data-id="${id}" aria-pressed="${forumFilter===id}">${label}</button>`).join('')}</div><div id="forum-posts">${forumPosts(filtered)}</div>`;
+}
+function forumPosts(filtered){
+ return filtered.length?filtered.map(post=>{
+ const order=post.order?state.orders.find(item=>item.id===post.order):null;
+ return `<article class="forum-post">${byline(post)}<button class="post-open" data-action="post" data-id="${post.id}"><h2>${post.title}</h2><p>${post.body}</p>${post.id==='market'?`<div class="post-products">${products.map(product=>`<span class="product-sample">${productArt(product.art)}</span>`).join('')}</div>`:''}${post.image?`<img class="post-photo" src="${post.image}" width="1280" height="720" alt="${post.alt}" loading="lazy">`:''}</button><div class="post-footer">${order?`<span class="post-price num">¥${money(order.price)}<small>/ 圈</small></span>${orderButton(order)}`:`<span class="post-count">${icon('message')}${state.replies[post.id].length} 条回复</span><button class="inline-link" data-action="post" data-id="${post.id}">${post.id==='market'?'查看装备':'查看帖子'}</button>`}</div></article>`;
+ }).join(''):`<div class="empty">${icon('search')}没有找到相关帖子</div>`;
+}
+function postPage(){
+ const post=posts.find(item=>item.id===route.id);
+ const order=post.order?state.orders.find(item=>item.id===post.order):null;
+ header(categoryName[post.category],{back:true});
+ showComposer('post',post.id,post.category==='orders'?['我到操场了。','手机记得标一下名字。']:['收到，谢谢。','我先看看。']);
+ return `<article class="detail-post">${byline(post)}<h2>${post.title}</h2><p class="body-copy">${post.body}</p>${post.image?`<img class="post-photo" src="${post.image}" width="1280" height="720" alt="${post.alt}">`:''}${order?`<div class="order-detail"><div class="price-line"><span>每圈佣金</span><span class="post-price num">¥${money(order.price)}</span></div>${orderButton(order)}${order.status==='queued'?`<p class="order-state">待取第 ${queued().findIndex(item=>item.id===order.id)+1} 位</p>`:''}</div>`:''}</article>${post.id==='market'?products.map(product=>`<button class="equipment-card" style="width:100%;text-align:left" data-action="product" data-id="${product.id}">${productArt(product.art)}<span style="flex:1"><h2>${product.name}</h2><p>${product.effect}</p><span class="equipped">${state.purchased.includes(product.id)?'已购买':`¥${money(product.price)}`}</span></span>${icon('chevron','arrow')}</button>`).join(''):''}<h3 class="reply-title">回复 ${state.replies[post.id].length}</h3>${state.replies[post.id].map((reply,index)=>`<div class="reply">${avatar(reply.person)}<div class="reply-content"><div class="reply-head"><strong>${reply.name}</strong><span>${index+1} 楼 · ${reply.time}</span></div><p>${escapeHTML(reply.text)}</p></div></div>`).join('')}`;
+}
+function showComposer(kind,id,phrases){
+ composer.hidden=false;
+ replaceMarkup(composer,`<div class="reply-shortcuts">${phrases.map(phrase=>`<button data-action="phrase" data-text="${escapeHTML(phrase)}">${phrase}</button>`).join('')}</div><form id="reply-form" class="reply-form" data-kind="${kind}" data-id="${id}"><label class="sr-only" for="reply-input">${kind==='post'?'回复帖子':'发送私信'}</label><input id="reply-input" placeholder="${kind==='post'?'写回复…':'发消息…'}" maxlength="160" required autocomplete="off"><button type="submit">发送</button></form>`);
+}
+function myPage(){
+ header('我的');
+ return `<section class="profile"><div class="profile-name">${avatar('me','large')}<div><h2>临江同学</h2><p>临江大学</p></div></div><div class="profile-stats"><div><strong class="num">${(state.totalDistance+state.run.distance).toFixed(2)}</strong><span>总里程 km</span></div><div><strong class="num">1.68</strong><span>最远单局 km</span></div><div><strong class="num">${state.completed+state.run.completed}</strong><span>完成委托</span></div></div></section><section class="section">${row('wallet','钱包','wallet',`¥${money(state.cash)}`)}${row('bag','装备配置','equipment')}${row('record','跑步记录','records')}${row('trophy','本局奖状','award',state.run.status==='finished'?'查看':'本局尚未结束')}</section><section class="section">${row('calendar','学期进度','semester',`${state.valid} / 30`)}<div class="term-progress"><span style="width:${state.valid/30*100}%"></span></div><div class="term-label"><span>2026—2027 上学期</span><span>有效次数</span></div></section><section class="section">${row('bell','系统通知','notices')}${row('help','常见问题','article','', 'data-id="faq"')}${row('settings','设置','settings')}</section>`;
+}
+function walletPage(){
+ header('钱包',{back:true});
+ return `<section class="wallet-top"><p>可用余额</p><div class="wallet-amount num"><small>¥</small>${money(state.cash)}</div><div class="wallet-stats"><div><strong class="num">¥${money(state.totalIncome)}</strong><span>累计收入</span></div><div><strong class="num">¥${money(state.totalSpent)}</strong><span>装备支出</span></div></div></section><section class="section"><div class="section-head"><h2>收支明细</h2></div>${state.ledger.map(entry=>`<div class="ledger-row"><div><h3>${entry.title}</h3><p>${entry.meta}</p></div><strong class="ledger-amount num ${entry.amount>0?'income':''}">${entry.amount>0?'+':'−'}${money(Math.abs(entry.amount))}</strong></div>`).join('')}</section>`;
+}
+function equipmentPage(){
+ header('装备配置',{back:true});
+ const outfit=state.loadout;
+ return `<p class="loadout-intro">选择容量装备、移动装备与跟随伙伴。</p>
+ <section class="loadout-slot"><label for="loadout-capacity">容量槽</label><select id="loadout-capacity" name="capacity" autocomplete="off" data-loadout="capacity"><option value="bandolier" ${outfit.capacity==='bandolier'?'selected':''}>手机子弹袋</option><option value="bag6" ${outfit.capacity==='bag6'?'selected':''} ${state.purchased.includes('bag6')?'':'disabled'}>多格手机腰包${state.purchased.includes('bag6')?'':' · 未拥有'}</option></select><p>手机袋的口袋用于收纳代跑手机。</p></section>
+ <section class="loadout-slot"><label for="loadout-move">移动槽</label><select id="loadout-move" name="movement" autocomplete="off" data-loadout="move"><option value="scooter" ${outfit.move==='scooter'?'selected':''}>校园电动车</option><option value="daily" ${outfit.move==='daily'?'selected':''}>日常跑鞋</option>${products.filter(item=>item.slot==='move').map(item=>`<option value="${item.id}" ${outfit.move===item.id?'selected':''} ${state.purchased.includes(item.id)?'':'disabled'}>${item.name}${state.purchased.includes(item.id)?'':' · 未拥有'}</option>`).join('')}</select><p>跑鞋与载具共用移动槽。</p></section>
+ <section class="loadout-slot"><h2>伙伴与携行装备</h2><label class="loadout-check"><input name="follow-dog" type="checkbox" data-loadout="dog" ${outfit.dog?'checked':''}>边牧弹药跟随</label><label class="loadout-check"><input name="dog-pouches" type="checkbox" data-loadout="dogBag" ${outfit.dogBag?'checked':''}>弹药背负手机驮包</label></section>
+ <div class="loadout-actions"><button class="primary" data-action="back">完成配置</button><button class="secondary" data-action="market">去二手群看看</button></div>`;
+}
+function productPage(){
+ const product=products.find(item=>item.id===route.id);
+ const purchased=state.purchased.includes(product.id);
+ const affordable=state.cash>=price(product);
+ header('装备详情',{back:true});
+ return `<div class="product-hero">${productArt(product.art)}</div><section class="product-info"><h2>${product.name}</h2><p class="effect">${product.effect}</p><p class="product-note">${product.note}</p><div class="bill"><div class="bill-row"><span>商品价格</span><span class="num">¥${money(product.price)}</span></div><div class="bill-row"><span>服务费 · 5%</span><span class="num">¥${money(price(product)-product.price)}</span></div><div class="bill-row total"><span>合计</span><strong class="num">¥${money(price(product))}</strong></div>${!purchased&&!affordable?`<p class="purchase-error">余额不足，还差 ¥${money(price(product)-state.cash)}</p>`:''}<button class="primary" data-action="buy" data-id="${product.id}" ${purchased||!affordable?'disabled style="background:#e5eee6;color:#526f5a"':''}>${purchased?'已购买':`接龙购买 ¥${money(price(product))}`}</button>${purchased?'<p class="purchase-note">已存入我的装备</p>':!affordable?'<button class="inline-link" data-action="find-orders">去接单</button>':''}</div></section>`;
+}
+function ordersPage(){
+ header('委托',{back:true,right:'<button class="bar-link" data-action="find-orders">去接单</button>'});
+ const list=state.orders.filter(order=>order.status===orderFilter);
+ const labels={queued:'待取',carrying:'携带中',done:'已完成'};
+ return `<div class="filters">${Object.entries(labels).map(([id,label])=>`<button class="filter" data-action="order-filter" data-id="${id}" aria-pressed="${orderFilter===id}">${label} ${state.orders.filter(order=>order.status===id).length}</button>`).join('')}</div>${list.length?list.map((order,index)=>`<article class="order-list-item"><div class="order-list-head">${avatar(order.person)}<span><strong>${order.name}</strong><small>${orderFilter==='queued'?`待取第 ${index+1} 位`:labels[order.status]}</small></span><b class="num">¥${money(order.price)}</b></div><p>${order.note}</p></article>`).join(''):`<div class="empty">${icon('record')}${orderFilter==='queued'?'还没有待取的手机':orderFilter==='carrying'?'还没有携带手机':'还没有完成的委托'}${orderFilter==='queued'?'<button class="secondary" data-action="find-orders">去接单</button>':''}</div>`}`;
+}
+function recordsPage(){
+ header('跑步记录',{back:true});
+ return state.records.map(record=>`<button class="record-item" data-action="record" data-id="${record.id}"><span><h2>${record.date}</h2><p>${record.time} · 完成 ${record.completed} 单</p></span><strong class="num">${record.distance.toFixed(2)}<small>km</small></strong>${icon('chevron','arrow')}</button>`).join('');
+}
+function recordPage(){
+ const record=state.records.find(item=>item.id===route.id);
+ header('跑步详情',{back:true});
+ return `<section class="record-hero"><p class="muted" style="font-size:12px">${record.date}</p><div class="distance num"><strong>${record.distance.toFixed(2)}</strong><span>km</span></div><div class="record-grid"><div><strong>${record.time}</strong><span>时长</span></div><div><strong>${record.pace}</strong><span>平均配速</span></div><div><strong>${record.completed}</strong><span>完成委托</span></div><div><strong>¥${money(record.income)}</strong><span>本局收入</span></div></div></section>${trackMap()}${record.id==='current'?'<div class="pad"><button class="secondary" style="width:100%" data-action="award">查看奖状</button></div>':''}`;
+}
+function semesterPage(){
+ header('学期进度',{back:true});
+ return `<section class="wallet-top"><p>2026—2027 上学期</p><div class="distance num" style="margin-top:15px"><strong>${state.valid}</strong><span>/ 30 次</span></div><div class="term-progress" style="margin:20px 0 11px"><span style="width:${state.valid/30*100}%"></span></div><p>已完成 ${Math.round(state.valid/30*100)}%</p></section><section class="section">${row('record','跑步记录','records')}${row('info','有效记录说明','article','','data-id="rules"')}</section>`;
+}
+function articlePage(){
+ const article=articles[route.id];header('校园',{back:true});
+ return `<article class="article">${article.image?`<img src="${article.image}" width="1280" height="720" alt="${article.alt}">`:''}<div class="article-copy"><h2>${article.title}</h2><p class="source">${article.source}</p>${article.sections.map(([title,text])=>`<h3>${title}</h3><p>${text}</p>`).join('')}</div></article>`;
+}
+function messagesPage(){
+ header('私信',{back:true});state.unread=false;
+ return ['zhang','fei','sun'].map(id=>`<button class="message-row" data-action="conversation" data-id="${id}">${avatar(id)}<span><strong>${people[id].name}</strong><p>${escapeHTML(state.messages[id][state.messages[id].length-1].text)}</p></span><time>16:35</time></button>`).join('');
+}
+function conversationPage(){
+ const id=route.id;header(people[id].name,{back:true});
+ showComposer('conversation',id,id==='zhang'?['记着呢，跑完给你发消息。','手机拿稳，我到外道找你。']:id==='fei'?['看到了，我去二手区看看。','先帮我留意容量装备。']:['替我摸摸弹药。','忙完这圈就过去。']);
+ return `<div class="conversation">${state.messages[id].map(message=>`<div class="bubble-row ${message.self?'self':''}">${avatar(message.self?'me':id)}<div class="bubble">${escapeHTML(message.text)}</div></div>`).join('')}</div>`;
+}
+function noticesPage(){
+ header('系统通知',{back:true});state.noticeUnread=false;
+ return `<article class="notice"><h2>关于本学期校园跑有效次数的提醒</h2><time>11月08日 15:00</time><p>请合理安排跑步时间，关注个人学期进度。每天最多计入一次有效成绩。</p></article><article class="notice"><h2>青跑建议您欣赏沿途风景</h2><time>11月07日 17:10</time><p>检测到您的配速过于稳定。您已经替同学们跑了很远，也请记得看看自己的学期进度。</p></article><article class="notice"><h2>请关注自己的膝盖</h2><time>11月06日 18:30</time><p>合理运动，量力而行。系统通知不能替您向保安解释。</p></article>`;
+}
+function settingsPage(){
+ header('设置',{back:true});
+ return `<section class="section"><div class="chevron-row"><span class="row-copy"><strong>学校</strong></span><span class="row-value">临江大学</span></div><div class="chevron-row"><span class="row-copy"><strong>账号</strong></span><span class="row-value">临江同学</span></div></section><section class="section">${row('help','常见问题','article','','data-id="faq"')}${row('info','校园跑记录说明','article','','data-id="rules"')}</section>`;
+}
+function awardPage(){
+ header('本局结束',{back:true});
+ if(state.run.status!=='finished')return `<div class="empty">${icon('trophy')}跑完这一局后，在这里查看奖状。<button class="secondary" data-action="home">回到跑步</button></div>`;
+ content.classList.add('award-content');
+ return `<article class="certificate"><div class="certificate-inner"><p class="certificate-school">临江大学</p><h2>奖状</h2><p class="certificate-name">临江同学</p><p class="certificate-title">操场劳模</p><div class="award-distance num"><strong>${state.run.distance.toFixed(2)}</strong><span>km</span></div><div class="award-metrics"><div><strong class="num">${duration(state.run.seconds)}</strong><span>坚持时长</span></div><div><strong class="num">${state.run.completed}</strong><span>完成委托</span></div><div><strong class="num">¥${money(state.run.income)}</strong><span>本局收入</span></div></div><p class="award-quote">替同学跑了很远。<br>这次没跑过保安。</p><div class="award-sign"><span>青跑<br>2026 年 11 月 8 日</span><span class="award-seal">跑步<br>留念</span></div></div></article><div class="award-actions"><button class="primary" data-action="save-award">${icon('download','small-icon')}保存奖状</button><button class="secondary" data-action="again">再跑一局</button></div><button class="award-back" data-action="home">返回首页</button>`;
+}
+function accept(id){
+ const order=state.orders.find(item=>item.id===id);
+ if(order.status!=='new')return;
+ order.status='queued';render(content.scrollTop);
+}
+function buy(id){
+ const product=products.find(item=>item.id===id);
+ if(state.purchased.includes(id)||state.cash<price(product))return;
+ const cost=price(product);state.cash-=cost;state.totalSpent+=cost;state.purchased.push(id);
+ state.ledger.unshift({title:`购入${product.name}`,meta:`刚刚 · 含服务费 ¥${money(cost-product.price)}`,amount:-cost});
+ if(product.slot==='capacity'&&product.rank>state.capacity){state.capacity=product.rank;state.capacityName=product.name;}
+ if(product.slot==='move'&&product.rank>state.move){state.move=product.rank;state.moveName=product.name;state.moveArt=product.art;}
+ render(content.scrollTop);
+}
+function startRun(){
+ const continuing=state.run.status==='running';
+ if(!continuing){
+  state.totalDistance+=state.run.distance;
+  state.completed+=state.run.completed;
+  state.run={status:'running',distance:0,seconds:0,completed:0,income:0};
+ }
+ tab='home';history=[];route={name:'home'};
+ document.getElementById('preview-state').value='running';render();
+ document.getElementById('world-title').textContent=continuing?'已回到跑道':'跑步已开始';
+ document.querySelector('.device').hidden=true;
+ document.getElementById('world-preview').hidden=false;
+ document.querySelector('[data-action="open-phone"]').focus();
+}
+function preview(kind){
+ document.querySelector('.device').hidden=false;document.getElementById('world-preview').hidden=true;
+ state=makeState();tab='home';history=[];forumFilter='all';orderFilter='queued';searchOpen=false;query='';
+ if(kind==='ready'){route={name:'home'};}
+ if(kind==='running'){state.run={status:'running',distance:.86,seconds:252,completed:2,income:700};state.cash+=700;state.totalIncome+=700;state.orders[0].status='done';state.orders[1].status='done';state.ledger.unshift({title:'本局佣金 · 2 单',meta:'今天 16:46',amount:700});route={name:'home'};}
+ if(kind==='finished'){
+  state.run={status:'finished',distance:1.28,seconds:402,completed:2,income:700};state.cash+=700;state.totalIncome+=700;state.orders[0].status='done';state.orders[1].status='done';state.ledger.unshift({title:'本局佣金 · 2 单',meta:'今天 16:46',amount:700});state.records.unshift({id:'current',date:'今天 16:46',distance:1.28,time:'06:42',pace:'5′14″',completed:2,income:700});state.todayValid=true;state.valid+=1;route={name:'home'};
+ }
+ document.getElementById('preview-state').value=kind;render();
+}
+function saveAward(){
+ const canvas=document.createElement('canvas');canvas.width=900;canvas.height=1280;
+ const ctx=canvas.getContext('2d');
+ ctx.fillStyle='#fffdf6';ctx.fillRect(0,0,900,1280);ctx.strokeStyle='#c6a768';ctx.lineWidth=3;ctx.strokeRect(27,27,846,1226);ctx.lineWidth=1.5;ctx.strokeRect(42,42,816,1196);
+ ctx.textAlign='center';ctx.fillStyle='#967c4b';ctx.font='27px "Microsoft YaHei UI",sans-serif';ctx.fillText('临 江 大 学',450,125);
+ ctx.fillStyle='#aa4134';ctx.font='bold 125px "SimSun","Songti SC",serif';ctx.fillText('奖 状',450,315);
+ ctx.fillStyle='#594631';ctx.font='31px "Microsoft YaHei UI",sans-serif';ctx.fillText('临江同学',450,410);
+ ctx.fillStyle='#9c392d';ctx.font='59px "SimSun","Songti SC",serif';ctx.fillText('操场劳模',450,515);
+ ctx.fillStyle='#594631';ctx.font='112px Arial,sans-serif';ctx.fillText(state.run.distance.toFixed(2),424,690);ctx.font='32px Arial,sans-serif';ctx.fillText('km',590,690);
+ ctx.strokeStyle='#e1d6bb';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(108,748);ctx.lineTo(792,748);ctx.moveTo(108,905);ctx.lineTo(792,905);ctx.stroke();
+ const values=[duration(state.run.seconds),String(state.run.completed),`¥${money(state.run.income)}`];const labels=['坚持时长','完成委托','本局收入'];
+ values.forEach((value,index)=>{const x=222+index*228;ctx.fillStyle='#594631';ctx.font='43px Arial,sans-serif';ctx.fillText(value,x,815);ctx.fillStyle='#917b56';ctx.font='23px "Microsoft YaHei UI",sans-serif';ctx.fillText(labels[index],x,862);});
+ ctx.fillStyle='#8b7350';ctx.font='27px "Microsoft YaHei UI",sans-serif';ctx.fillText('替同学跑了很远。',450,990);ctx.fillText('这次没跑过保安。',450,1035);
+ ctx.textAlign='left';ctx.font='23px "Microsoft YaHei UI",sans-serif';ctx.fillText('青跑',108,1141);ctx.fillText('2026 年 11 月 8 日',108,1180);
+ ctx.save();ctx.translate(723,1138);ctx.rotate(-.2);ctx.strokeStyle='#b34d41';ctx.fillStyle='#b34d41';ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,0,67,0,Math.PI*2);ctx.stroke();ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(0,0,57,0,Math.PI*2);ctx.stroke();ctx.textAlign='center';ctx.font='25px "Microsoft YaHei UI",sans-serif';ctx.fillText('跑步',0,-5);ctx.fillText('留念',0,27);ctx.restore();
+ const link=document.createElement('a');link.download='青跑-本局奖状.png';link.href=canvas.toDataURL('image/png');document.body.append(link);link.click();link.remove();
+}
+document.addEventListener('click',event=>{
+ const button=event.target.closest('[data-action]');if(!button)return;
+ const action=button.dataset.action;const id=button.dataset.id;
+ switch(action){
+  case 'tab':selectTab(id);break;
+  case 'back':back();break;
+  case 'home':selectTab('home');break;
+  case 'start':startRun();break;
+  case 'again':startRun();break;
+  case 'award':go('award');break;
+  case 'wallet':go('wallet');break;
+  case 'equipment':go('equipment');break;
+  case 'group':go('group',{id});break;
+  case 'open-phone':document.getElementById('world-preview').hidden=true;document.querySelector('.device').hidden=false;content.focus({preventScroll:true});break;
+  case 'orders':go('orders');break;
+  case 'records':go('records');break;
+  case 'record':go('record',{id});break;
+  case 'semester':go('semester');break;
+  case 'notices':go('notices');break;
+  case 'settings':go('settings');break;
+  case 'article':go('article',{id});break;
+  case 'post':go('post',{id});break;
+  case 'product':go('product',{id});break;
+  case 'messages':selectTab('chat');break;
+  case 'conversation':go('conversation',{id});content.scrollTop=content.scrollHeight;break;
+  case 'accept':accept(id);break;
+  case 'buy':buy(id);break;
+  case 'forum-filter':forumFilter=id;render();break;
+  case 'order-filter':orderFilter=id;render();break;
+  case 'find-orders':tab='chat';history=[{name:'chat',scroll:0}];route={name:'group',id:'orders'};render();break;
+  case 'market':tab='chat';history=[{name:'chat',scroll:0}];route={name:'group',id:'market'};render();break;
+  case 'search':searchOpen=!searchOpen;query='';render();if(searchOpen)document.getElementById('forum-search').focus();break;
+  case 'phrase':document.getElementById('reply-input').value=button.dataset.text;document.getElementById('reply-input').focus();break;
+  case 'save-award':saveAward();break;
+  case 'reset':preview('ready');break;
+ }
+});
+document.addEventListener('input',event=>{
+ if(event.target.id!=='forum-search')return;
+ query=event.target.value;
+ const filtered=posts.filter(post=>(forumFilter==='all'||post.category===forumFilter)&&`${post.title}${post.body}${post.author}`.includes(query));
+ replaceMarkup(document.getElementById('forum-posts'),forumPosts(filtered));
+});
+document.addEventListener('submit',event=>{
+ if(event.target.id!=='reply-form')return;
+ event.preventDefault();
+ const input=document.getElementById('reply-input');const text=input.value.trim();
+ if(!text){input.setCustomValidity('请输入回复内容');input.reportValidity();input.addEventListener('input',()=>input.setCustomValidity(''),{once:true});return;}
+ const form=event.target;
+ if(form.dataset.kind==='post')state.replies[form.dataset.id].push({person:'me',name:'临江同学',text,time:'刚刚'});
+ if(form.dataset.kind==='conversation')state.messages[form.dataset.id].push({self:true,text});
+ render();content.scrollTop=content.scrollHeight;document.getElementById('reply-input').focus();
+});
+document.addEventListener('change',event=>{
+ const field=event.target;
+ if(field.hasAttribute('data-loadout'))state.loadout[field.dataset.loadout]=field.type==='checkbox'?field.checked:field.value;
+});
+document.getElementById('preview-state').addEventListener('change',event=>preview(event.target.value));
+preview('ready');
+</script>
+</body>
+</html>

@@ -1,0 +1,635 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Default Local Group
+  m_EditorClassIdentifier: 
+  m_GroupName: Default Local Group
+  m_Data:
+    m_SerializedData: []
+  m_GUID: 436fe6503f2b4b349a269f4570393f3c
+  m_SerializeEntries:
+  - m_GUID: 00b0bc47b11b07e4480f04fb521bc4a0
+    m_Address: Assets/GameRes/RunTestTrack/ApronGray.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0597a6c4622edc5458fcaef757544818
+    m_Address: Assets/GameRes/Models/Obstacles/football.glb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 099d28a033acadf458730445c923e8f6
+    m_Address: Assets/GameRes/UI/Phone/Pages/Page_sun.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 09cadf86895683a4b969138f41ac3ecd
+    m_Address: Assets/GameRes/Prefabs/SportsField/Scoreboard.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0a21285577ada5f429274b5c7d757b60
+    m_Address: Assets/GameRes/Models/CampusBuildings/building-large-01.glb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0c8505d191096a84ba3be98175711900
+    m_Address: Assets/GameRes/Materials/ObstaclePlaceholders/LeafBrown.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 11af0c8bf428e7b4db6f1392e814ad0b
+    m_Address: Assets/GameRes/Models/CampusBuildings/building-big-01.glb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 12619262d72784246b69f8561f5cd1d6
+    m_Address: Assets/GameRes/Materials/Palette_0072.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 171844fae961eda40aefe122e2d4e1d1
+    m_Address: Assets/GameRes/Prefabs/SportsField/StairAisle.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 17a4ce9bbf5c77b4895403bf35a4cefa
+    m_Address: Assets/GameRes/Prefabs/SportsField/StandBay.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 17d8e1b258bde984b98beb5f5949d3a9
+    m_Address: Assets/GameRes/Models/SportsField/corner-flag.glb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 17e454a3a664e1f4697868046053d016
+    m_Address: Assets/GameRes/Models/Signage/park-info-board.glb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 19f09f1c8ea3cbe4bb0ee4310001c323
+    m_Address: Assets/GameRes/Models/SportsField/full-size-goal.glb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1a89cab6a7912fa46aaaa0275bbb44a5
+    m_Address: Assets/GameRes/RunTestTrack/Infield.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1c0d2a682279b8b4f9538320fcb8e9b2
+    m_Address: Assets/GameRes/Prefabs/SportsField/FenceCorner.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1e257df3dca4bb847a1f1ad4321337e8
+    m_Address: Assets/GameRes/Prefabs/Characters/WalkingCoupleObstacle.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2055523122eff5041b83602214945892
+    m_Address: Assets/GameRes/RunTestTrack/TrackEdges.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 23a68436fc262c447a8442644d3e464e
+    m_Address: Assets/GameRes/Models/SportsField/full-marked-pitch.glb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 23d3d55ccc0d57144ab1aaeaa1dfb0ba
+    m_Address: Assets/GameRes/Prefabs/SportsField/CornerFlag.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 240eda114f864d641b0c72e0d10e40e0
+    m_Address: Assets/GameRes/Animations/NpcMotion.controller
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2990f6cd153565d42bc28202f0e0f576
+    m_Address: Assets/GameRes/Prefabs/Characters/npc_couple_female_c.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2d5f2c7dea61a4a4eacac5a86d95f45f
+    m_Address: Assets/GameRes/Prefabs/SportsField/BackRailing.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2f3ee7a1da5bdef43b41d03d359aefb6
+    m_Address: Assets/GameRes/Models/SportsField/stand-roof-bay.glb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 34212592d2410aa41bd41f1fd13f307b
+    m_Address: Assets/GameRes/Materials/GuardBoot.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 34e0731e0f5704e4b89fc53f1a8d3f42
+    m_Address: Assets/GameRes/Prefabs/Characters/npc_running_student_b.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 39766f29bb980d24e8602891ad03d302
+    m_Address: Assets/GameRes/Prefabs/SportsField/Dugout.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3d4c66286f96ae845a15fc6698d9d437
+    m_Address: Assets/GameRes/2D/Poster/Environment_Poster_1.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3f1f34ffc200d0d46af7c4ec4397c3c5
+    m_Address: Assets/GameRes/Prefabs/Characters/ChasingEnemy.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3f202192c090cff42a6168743ee309ea
+    m_Address: Assets/GameRes/RunTestTrack/LaneWhite.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 449f2fc36ab81eb4693dca132c701295
+    m_Address: Assets/GameRes/Materials/Palette_-0278.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4ba2695db05fd064a9cb6a8c7dc24d23
+    m_Address: Assets/GameRes/Models/Signage/message-board.glb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4bdd058a4d073874cbb6b83ffad7ef13
+    m_Address: Assets/GameRes/Prefabs/Characters/RunningStudentObstacle.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4d288920ee5b15a4bb983ef2020950f8
+    m_Address: Assets/GameRes/RunTestTrack/LaneMarkings.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4efe8d836336ed3498a58866590915f5
+    m_Address: Assets/GameRes/UI/Phone/Pages/Page_orders-summary.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4f137e507d2ae044d9cfcf3cfd8c0bc3
+    m_Address: Assets/GameRes/UI/Phone/Pages/Page_fei.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4f46e91c4047ed64793142dbcff0682a
+    m_Address: Assets/GameRes/Materials/ObstaclePlaceholders/FootballWhite.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5205790d219d74a48ac1e362ab81a9e0
+    m_Address: Assets/GameRes/Materials/ObstaclePlaceholders/FootballWarningRed.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5233dfc2fba359f4e9f3a782ba3ac8e4
+    m_Address: Assets/GameRes/Models/SportsField/stand-stair-aisle.glb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5661d2056ba30b74fbd45d2de6560540
+    m_Address: Assets/GameRes/Models/ATTRIBUTION.md
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 567af59562573e14cad62e275992a06c
+    m_Address: Assets/GameRes/Materials/ObstaclePlaceholders/FootballWarningRing.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 56a164c1dc7af404f9c2044b2bb20876
+    m_Address: Assets/GameRes/Prefabs/Created/PosterBoard.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 579d9099851d97d47841e8c00978fffa
+    m_Address: Assets/GameRes/Materials/PosterBoardFrame.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 58819d45b8fffd74cada84f39fce89ce
+    m_Address: Assets/GameRes/Materials/Palette_0102.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 59f4e6d6b51e4094e81561c6802e3b8a
+    m_Address: Assets/GameRes/Materials/Obstacles/LeafPile_Rust.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5b6cfc347869f4f44acf6d590e9e66f8
+    m_Address: Assets/GameRes/Materials/ObstaclePlaceholders/LeafOrange.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5d54e8408ff038f478b1611cda9286b7
+    m_Address: Assets/GameRes/Materials/PhoneBody.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6164dc86494aa7048bdb72cac8aa3207
+    m_Address: Assets/GameRes/Prefabs/Created/FallenLeavesObstacle.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6200b65d02d30c04396ff7c6d7bd129e
+    m_Address: Assets/GameRes/Prefabs/Characters/npc_phone_student_b.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 626c60a6157609b46ab9fa847c9c98af
+    m_Address: Assets/GameRes/Prefabs/SportsField/Goal.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 63234550a98a0a94a920276fe18268db
+    m_Address: Assets/GameRes/Materials/PhoneScreen.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6a20036f89eb3d544a5b60b57c2b449b
+    m_Address: Assets/GameRes/Prefabs/SportsField/FloodlightMast.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6a2975236ae1ff94792436796976bc65
+    m_Address: Assets/GameRes/UI/img_placeholder.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6d679031a39f7ef4b8b7faca8f0841af
+    m_Address: Assets/GameRes/Prefabs/Characters/npc_security_guard.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 713d3b2b6b7ec344f97995c84cc25065
+    m_Address: Assets/GameRes/Materials/PosterBoardBacking.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7242c3ff0a48fbe4ba1debde32ef9ef3
+    m_Address: Assets/GameRes/Materials/Palette_-0309.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 730d9b5ef81d99a488cae49b2ce1fd5d
+    m_Address: Assets/GameRes/Models/Signage/ad-board.glb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7347a9b9616b4b64da8f78d4a9b8787b
+    m_Address: Assets/GameRes/RunTestTrack/TrackRed.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 74e8e95065dae374abb4994a0b39c515
+    m_Address: Assets/GameRes/Prefabs/Characters/npc_couple_male_b.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 74fddb9e0fcee654e9de06701354a7ca
+    m_Address: Assets/GameRes/Models/Obstacles/banana-peel.glb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 75178a93156452840891c2b0734ec9e8
+    m_Address: Assets/GameRes/Models/Signage/banner-wall.glb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7649da520c1b02c4182fe87feccfa9b2
+    m_Address: Assets/GameRes/Materials/ObstaclePlaceholders/FootballBlack.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 776acea3c9e0ad44980cab8d7fc1213e
+    m_Address: Assets/GameRes/Prefabs/Characters/npc_phone_student_c.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7829e4e9c33c64d41807718ccd0a0ec4
+    m_Address: Assets/GameRes/Materials/GuardNavy.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7a359c2f58e5ed446a51ae70e8cdca5a
+    m_Address: Assets/GameRes/RunTestTrack/EdgeGray.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7c8476f974a70754c801c666061d09af
+    m_Address: Assets/GameRes/UI/Phone/Pages/Page_market.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7d261260f9b01bf42b2e0db8f5a46b33
+    m_Address: Assets/GameRes/Materials/Obstacles/LeafPile_Bright.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 80c5eefde2c34334db4e05994f04a270
+    m_Address: Assets/GameRes/Models/SportsField/stand-rear-railing.glb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8645aeff06ed888489b275131648422a
+    m_Address: Assets/GameRes/Models/SportsField/perimeter-corner.glb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8c26c3d9813826645ae1f9e30f6e3feb
+    m_Address: Assets/GameRes/Prefabs/Characters/npc_couple_male.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8d7c2fd5596c23147be9b5fff19b2270
+    m_Address: Assets/GameRes/Materials/Palette_-0072.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8fdd532013b5a2643b16d5a72e040f76
+    m_Address: Assets/GameRes/Prefabs/Characters/npc_running_student.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 907501287f04ab340a65a0c80bff9baa
+    m_Address: Assets/GameRes/Models/SportsField/seated-stand-bay.glb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 98dd071d679e60946b01f652b082b22a
+    m_Address: Assets/GameRes/UI/Phone.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9a3e5be83d63a7c46a92fc3b816a1399
+    m_Address: Assets/GameRes/UI/Phone/Pages/Page_zhang.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9c70e94671296c749b19b91016484795
+    m_Address: Assets/GameRes/Models/CampusBuildings/building-large-02.glb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9f7f4567bf0100041b6354735ada15d2
+    m_Address: Assets/GameRes/UI/Phone/MainMenuChatRow.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2d087903945b88440be3ec34d106ac4f
+    m_Address: Assets/GameRes/UI/Phone/MainMenuChatTextBubble.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2028ac7173d1daf4baccafb23a0c7f02
+    m_Address: Assets/GameRes/UI/Phone/MainMenuChatCardBubble.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a06d67b66d29abd42968ef2b8cfc4260
+    m_Address: Assets/GameRes/UI/Phone/Pages/Page_orders.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a1727363a9f91f24ba4a4c8643ade77a
+    m_Address: Assets/GameRes/Models/SportsField/perimeter-rail.glb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a1cd4da058763d84bb506e70b380d331
+    m_Address: Assets/GameRes/Models/SportsField/terrace-tier.glb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a389508576b661a4c8ec3cd06a6bc739
+    m_Address: Assets/GameRes/Models/Signage/rollup-banner.glb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: abf998e19eb79304db14439295b6bfe8
+    m_Address: Assets/GameRes/RunTestTrack/RunningSurface.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: af511ee9b633b4e48bacd63d81333690
+    m_Address: Assets/GameRes/Models/SportsField/dugout-shelter.glb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b04e55a13ee4c234b81328cfbb751d62
+    m_Address: Assets/GameRes/Materials/GuardPants.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b0781fe10ac0e5744b7926ac2aec2b65
+    m_Address: Assets/GameRes/Animations/PhoneStudent_Idle_b.controller
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b5ef6477aea672d41be7eede7b499eda
+    m_Address: Assets/GameRes/UI/Game UI.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b6315f52eb2728a47b956e2f74b9fbfa
+    m_Address: Assets/GameRes/Models/Hairstyle_Long_001.fbx
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b9759fbec5a61e94ba51c47622ce4849
+    m_Address: Assets/GameRes/RunTestTrack/PlayerCapsule.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b987c032777b905499d1932307e4a686
+    m_Address: Assets/GameRes/Models/SportsField/scoreboard.glb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bb1e2856911ffbe40bc74f09db7f7dc2
+    m_Address: Assets/GameRes/Models/Signage/bulletin-board.glb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bcb7b838668f56945b1c2a49112258f2
+    m_Address: Assets/GameRes/Models/Characters/PhoneStudent.fbx
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bcb81f278d3d22a41bdd1265a6e2095d
+    m_Address: Assets/GameRes/Prefabs/Characters/npc_couple_male_c.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bd441448dce306e4fb34097b98e1694c
+    m_Address: Assets/GameRes/Materials/Palette_0172.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bf502df7db77ca24d88d2122bdc6dc2e
+    m_Address: Assets/GameRes/Materials/Obstacles/LeafPile_Amber.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c8e3315ce28b1af4f8bee2ac22328c62
+    m_Address: Assets/GameRes/RunTestTrack/SurroundGreen.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ca3f30d8e8e95874f9420b3879443ea9
+    m_Address: Assets/GameRes/Models/Obstacles/leaf-pile.glb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ce29952b040f7904dace089c4459a6bd
+    m_Address: Assets/GameRes/Models/SportsField/mesh-fence-panel.glb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ced6268e1611ddd428aa3e25db971c5a
+    m_Address: Assets/GameRes/RunTestTrack/TrackRedAlternate.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d123fdce3d569734bbf706aad12c07c4
+    m_Address: Assets/GameRes/RunTestTrack/InfieldGreen.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d29e2fbb11a76fe4595058f6f2f4dfa5
+    m_Address: Assets/GameRes/Prefabs/Environments/ConfigurableTrack.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d3497edfb911dae4399d49781aa372d9
+    m_Address: Assets/GameRes/UI/Phone/Pages/Page_home.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d3993dbb1f63a1149a9e9a3f01f215ed
+    m_Address: Assets/GameRes/Prefabs/Created/StrayFootballObstacle.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d643aab57e26ac446bb8aa0374939c90
+    m_Address: Assets/GameRes/Models/SportsField/floodlight-mast.glb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d9856e022ce545242bf5943fcc0f2682
+    m_Address: Assets/GameRes/RunTestTrack/OuterApron.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: da1c8a2e0e9d1464da23f4471c5966d7
+    m_Address: Assets/GameRes/Prefabs/Characters/npc_running_student_c.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dc7b9e6d0f14a374ca2554db7a5ca3f6
+    m_Address: Assets/GameRes/Animations/PhoneStudent_Idle.controller
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dd07078fa598ac447aacdf89c8df90d3
+    m_Address: Assets/GameRes/Prefabs/Models/campus_male_student.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: deeb0f84edbc98c4ebda226a0d1afe9a
+    m_Address: Assets/GameRes/Models/SportsField/pedestrian-gate.glb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: df3ccb2e096d0814ebf3da7d01d1bcfe
+    m_Address: Assets/GameRes/Animations/PhoneStudent_Idle_c.controller
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: df538fb83dd276c4d9b3cdb988effcaa
+    m_Address: Assets/GameRes/Materials/PosterBoardPoster.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e28cdeac47df9c34ea16393e32663cb1
+    m_Address: Assets/GameRes/Prefabs/Characters/npc_couple_female_b.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e2f70026bfc58b64aa70a3a4833cec7c
+    m_Address: Assets/GameRes/Prefabs/Characters/Player.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e42bd8c7887df424db65e3bb001acc22
+    m_Address: Assets/GameRes/UI/Phone/Pages/Page_chats.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ea2bb2043066c004086a3abe9e4deb62
+    m_Address: Assets/GameRes/Prefabs/SportsField/FenceRail.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: eb97722a99bd4074f8df782e75cadfa3
+    m_Address: Assets/GameRes/Prefabs/Characters/npc_phone_student.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f4828ba29abceab4a99361d28f0f2c8c
+    m_Address: Assets/GameRes/Models/Characters/PhoneStudent_B.fbx
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f68a628adb6b3924d81986be0e395ef0
+    m_Address: Assets/GameRes/Prefabs/SportsField/PedestrianGate.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f6ff51c0d269eb847b6b93070403cb93
+    m_Address: Assets/GameRes/Prefabs/Characters/npc_couple_female.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f8d48759beb72ed4a89e4a72c7d3e578
+    m_Address: Assets/GameRes/Input/Player.inputactions
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fcc2977ff5daa5741afc7a8e2acf310e
+    m_Address: Assets/GameRes/Materials/Palette_0419.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ff769abe50720974599db9e966e98386
+    m_Address: Assets/GameRes/Models/Characters/PhoneStudent_C.fbx
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: f28dbc1bd90d11e4f8efc6c7492e6c7d, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 65e35177213b77e498224a019a777415, type: 2}
+    - {fileID: 11400000, guid: d603b6ee6fbb31f4db9c0b3f451ccf82, type: 2}
