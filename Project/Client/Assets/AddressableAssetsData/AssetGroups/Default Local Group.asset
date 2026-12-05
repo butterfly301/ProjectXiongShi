@@ -337,11 +337,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 98dd071d679e60946b01f652b082b22a
-    m_Address: Assets/GameRes/UI/Phone.prefab
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9c70e94671296c749b19b91016484795
     m_Address: Assets/GameRes/Models/CampusBuildings/building-large-02.glb
     m_ReadOnly: 0

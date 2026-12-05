@@ -10,7 +10,6 @@ public class RunTestBootstrap : MonoBehaviour
     [SerializeField] private GameUI _gameUI;
     [SerializeField, Min(0f)] private float _startDistance = 19.5f;
     [SerializeField, Min(0)] private int _startLane = 2;
-    [SerializeField, InspectorName("递手机同学")] private NormalStudentSpawner _students;
     private EnemySpawner _enemies;
 
     private void Awake() => _gameUI.gameObject.SetActive(false);
@@ -39,15 +38,11 @@ public class RunTestBootstrap : MonoBehaviour
             _enemies = new EnemySpawner(_track, _player, _camera.GetComponent<Camera>(), _trackSettings.MaxEnemies, OnPlayerCaught);
             _enemies.Start();
         }
-
-        _students.Init(_track);
-        if(spawner != null) spawner.BindStudents(_students);
     }
 
     private void LateUpdate()
     {
         _enemies?.Tick();
-        _students.Tick(_player);
     }
 
     private void OnDisable() => _enemies?.ReleaseAll();

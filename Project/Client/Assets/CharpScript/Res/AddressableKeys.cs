@@ -102,5 +102,4 @@ public static class AddressableKeys
     public const string TrackRedAlternate_Mat = "Assets/GameRes/RunTestTrack/TrackRedAlternate.mat";
     public const string Game_UI_Prefab = "Assets/GameRes/UI/Game UI.prefab";
     public const string img_placeholder_Png = "Assets/GameRes/UI/img_placeholder.png";
-    public const string Phone_Prefab = "Assets/GameRes/UI/Phone.prefab";
 }

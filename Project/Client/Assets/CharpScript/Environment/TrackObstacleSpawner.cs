@@ -24,7 +24,6 @@ public sealed class TrackObstacleSpawner : MonoBehaviour
     private System.Random _random;
     private ObstacleModeScheduler _scheduler;
     private ObstacleSpawnSafety _safety;
-    private NormalStudentSpawner _students;
     private Transform _container;
     private readonly List<Spawned> _spawned = new List<Spawned>(32);
     private Obstacle[] _templates;
@@ -103,8 +102,6 @@ public sealed class TrackObstacleSpawner : MonoBehaviour
         if(_poolKeys == null || index < 0 || index >= _poolKeys.Length || _poolKeys[index] == null) return 0;
         return PoolMgr.Instance.TryGetCounts(_poolKeys[index], out _, out int idle) ? idle : 0;
     }
-
-    internal void BindStudents(NormalStudentSpawner students) => _students = students;
 
     public void Init(Player player, Camera viewCamera = null)
     {
@@ -190,8 +187,7 @@ public sealed class TrackObstacleSpawner : MonoBehaviour
                 placement = new MovementPathPosition(distance, _track.GetLaneOffset(lane));
             }
 
-            if((_students != null && _students.BlocksObstacle(placement.Distance, shape.HalfLength))
-                || !_safety.CanSpawn(prefab, placement, playerPosition, _reactionTime, _player.LaneChangeSpeed, _player.ForwardSpeedLimit))
+            if(!_safety.CanSpawn(prefab, placement, playerPosition, _reactionTime, _player.LaneChangeSpeed, _player.ForwardSpeedLimit))
             {
                 if(prefab is StrayFootballObstacle) break;
                 continue;
