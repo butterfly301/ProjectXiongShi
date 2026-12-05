@@ -116,6 +116,7 @@ public class Player : MonoBehaviour, IHurt
 
         float previousDistance = _move.DistanceMeters;
         _move.SpeedMultiplier = SpeedMultiplier;
+        _input.PollPointer();
         if(IsPaused)
             _move.Hold();
         else
