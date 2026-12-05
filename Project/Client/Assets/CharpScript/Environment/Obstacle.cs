@@ -141,6 +141,8 @@ public class Obstacle : MonoBehaviour, IPool
     protected virtual void OnInitialized() { }
     protected virtual void Step(float deltaTime) { }
     protected virtual bool CanHit(RunnerEffects runner) => true;
+
+    protected virtual bool DamagesRunner => true;
     protected virtual void OnRunnerContact(RunnerEffects runner) { }
 
     protected void PlaceOnTrack(float offset)
@@ -192,6 +194,7 @@ public class Obstacle : MonoBehaviour, IPool
         if(runner == null || !runner.isActiveAndEnabled || !CanHit(runner)) return;
 
         if(ConsumeTriggerOnHit) _trigger.enabled = false;
+        if(DamagesRunner && runner.GetComponentInParent<Player>() != null) GameState.Instance.TryDamage();
         OnRunnerContact(runner);
     }
 

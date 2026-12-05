@@ -12,6 +12,7 @@ public sealed class FallenLeavesObstacle : Obstacle
     private readonly HashSet<RunnerEffects> _affectedRunners = new HashSet<RunnerEffects>();
 
     protected override bool ConsumeTriggerOnHit => false;
+    protected override bool DamagesRunner => false;
     public override bool IsThreatTo(RunnerEffects runner) => base.IsThreatTo(runner) && !_affectedRunners.Contains(runner);
 
     public override ObstacleSpawnShape GetSpawnShape(TrackPath track) => new ObstacleSpawnShape(1, 0f, Mathf.Max(0.1f, track.LaneWidth - 0.1f) * 0.5f, _patchLength * 0.5f, 0f);

@@ -56,6 +56,7 @@ public sealed class GameState : BaseInstance<GameState>
         if(Health > 0) return true;
 
         _running = false;
+        _player.Hold();
         RunEnded?.Invoke();
         return true;
     }

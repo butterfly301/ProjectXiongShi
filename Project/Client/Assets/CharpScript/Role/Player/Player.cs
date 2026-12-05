@@ -27,7 +27,7 @@ public class Player : MonoBehaviour, IHurt
     private PlayerInput _input;
     private bool _initialized;
     private bool _inputRegistered;
-    private bool _waitingToStart;
+    private bool _held;
 
     internal event Action<float> DistanceChanged;
 
@@ -72,9 +72,9 @@ public class Player : MonoBehaviour, IHurt
         _mechine.ChangeState<PlayerHurtState>();
     }
 
-    internal void HoldForStart() => _waitingToStart = true;
+    internal void Hold() => _held = true;
 
-    internal void ReleaseStart() => _waitingToStart = false;
+    internal void Release() => _held = false;
 
     public bool TryPredictMovement(float seconds, out MovementPathPosition position, out Vector3 ground, out Vector3 forward)
     {
@@ -106,7 +106,7 @@ public class Player : MonoBehaviour, IHurt
         if(!_initialized)
             return;
 
-        if(_waitingToStart)
+        if(_held)
         {
             _move.Hold();
             _input.ClearFrameInput();
@@ -138,7 +138,7 @@ public class Player : MonoBehaviour, IHurt
         _animation.SetFloat("Vert", Mathf.Clamp(forward, -1f, 1f));
         _animation.SetFloat("Hor", Mathf.Clamp(lateral, -1f, 1f));
         _animation.SetBool("IsJump", !_controller.isGrounded);
-        _animation.SetBool("Running", !_waitingToStart);
+        _animation.SetBool("Running", !_held);
     }
 
     private void OnDisable()

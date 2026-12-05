@@ -4,13 +4,13 @@ public class GameMgr : BaseInstance<GameMgr>
     {
         player.Init(track);
         camera.Init(player.transform);
-        player.HoldForStart();
+        player.Hold();
         CampusArchitecture.Interface.SendCommand<UnityEngine.GameObject>(new OpenUICommand(gameUI.gameObject));
     }
 
     public static void StartRunning(Player player)
     {
         GameState.Instance.StartRun(player);
-        player.ReleaseStart();
+        player.Release();
     }
 }
