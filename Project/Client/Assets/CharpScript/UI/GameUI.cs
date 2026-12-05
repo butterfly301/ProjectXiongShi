@@ -24,6 +24,7 @@ public class GameUI : MonoBehaviour
     [SerializeField] private GameObject _resultPanel;
     [SerializeField] private TMP_Text _resultBody;
     [SerializeField] private Button _retryButton;
+    [SerializeField] private AudioSource _cheerSource;
 
     private GameState _state;
     private Tween _startBreath;
@@ -108,6 +109,7 @@ public class GameUI : MonoBehaviour
             + "在福建师范大学操场校园跑整治行动中，累计奔跑 <b>" + Mathf.FloorToInt(_state.Meters)
             + "</b> 米，果断清理违规自行车 <b>" + _state.ThrowCount + "</b> 辆，特发此状，以资鼓励！";
         SetThrowVisible(false);
+        _cheerSource.Play();
         _resultPanel.SetActive(true);
     }
 
