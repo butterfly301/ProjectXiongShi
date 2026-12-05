@@ -97,6 +97,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2028ac7173d1daf4baccafb23a0c7f02
+    m_Address: Assets/GameRes/UI/Phone/MainMenuChatCardBubble.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2055523122eff5041b83602214945892
     m_Address: Assets/GameRes/RunTestTrack/TrackEdges.asset
     m_ReadOnly: 0
@@ -119,6 +124,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2990f6cd153565d42bc28202f0e0f576
     m_Address: Assets/GameRes/Prefabs/Characters/npc_couple_female_c.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2d087903945b88440be3ec34d106ac4f
+    m_Address: Assets/GameRes/UI/Phone/MainMenuChatTextBubble.prefab
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -394,16 +404,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9f7f4567bf0100041b6354735ada15d2
     m_Address: Assets/GameRes/UI/Phone/MainMenuChatRow.prefab
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 2d087903945b88440be3ec34d106ac4f
-    m_Address: Assets/GameRes/UI/Phone/MainMenuChatTextBubble.prefab
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 2028ac7173d1daf4baccafb23a0c7f02
-    m_Address: Assets/GameRes/UI/Phone/MainMenuChatCardBubble.prefab
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
