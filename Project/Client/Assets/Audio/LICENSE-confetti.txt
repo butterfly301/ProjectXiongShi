@@ -1,0 +1,4 @@
+Confetti Pop
+Source: creatorassets.com/audio/confetti-pop
+License: CC0 1.0 public domain
+Edit: trimmed to 3.5 seconds from the first pop, with a short fade out
