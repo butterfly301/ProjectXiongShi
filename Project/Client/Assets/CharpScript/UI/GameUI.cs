@@ -16,7 +16,10 @@ public class GameUI : MonoBehaviour
     [SerializeField] private CanvasGroup _throwButtonGroup;
     [SerializeField] private GameObject _topBar;
     [SerializeField] private GameObject _startOverlay;
+    [SerializeField] private GameObject _page1;
+    [SerializeField] private GameObject _page2;
     [SerializeField] private Button _startButton;
+    [SerializeField] private Button _page2Button;
 
     private GameState _state;
     private Tween _startBreath;
@@ -28,6 +31,7 @@ public class GameUI : MonoBehaviour
     {
         _throwButton.onClick.AddListener(OnThrowButtonClicked);
         _startButton.onClick.AddListener(OnStartButtonClicked);
+        _page2Button.onClick.AddListener(OnPage2Clicked);
     }
 
     private void OnEnable()
@@ -40,6 +44,8 @@ public class GameUI : MonoBehaviour
         OnThrowCountChanged(_state.ThrowCount);
         OnHealthChanged(_state.Health);
         _startOverlay.SetActive(true);
+        _page1.SetActive(true);
+        _page2.SetActive(false);
         _topBar.SetActive(false);
         _throwButton.gameObject.SetActive(false);
         SetThrowAvailable(false);
@@ -50,12 +56,12 @@ public class GameUI : MonoBehaviour
 
     private void OnDisable()
     {
-        _startBreath?.Kill();
-        _startBreath = null;
-        _startButton.transform.localScale = Vector3.one;
         _state.MetersChanged -= OnMetersChanged;
         _state.ThrowCountChanged -= OnThrowCountChanged;
         _state.HealthChanged -= OnHealthChanged;
+        _startBreath?.Kill();
+        _startBreath = null;
+        _startButton.transform.localScale = Vector3.one;
     }
 
     internal void SetThrowAvailable(bool available)
@@ -69,6 +75,12 @@ public class GameUI : MonoBehaviour
         _startBreath?.Kill();
         _startBreath = null;
         _startButton.transform.localScale = Vector3.one;
+        _page1.SetActive(false);
+        _page2.SetActive(true);
+    }
+
+    private void OnPage2Clicked()
+    {
         _startOverlay.SetActive(false);
         _topBar.SetActive(true);
         _throwButton.gameObject.SetActive(true);
