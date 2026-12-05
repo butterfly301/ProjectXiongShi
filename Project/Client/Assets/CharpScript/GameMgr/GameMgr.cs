@@ -13,4 +13,10 @@ public class GameMgr : BaseInstance<GameMgr>
         GameState.Instance.StartRun(player);
         player.Release();
     }
+
+    public static void Restart(Player player)
+    {
+        GameState.Instance.StartRun(player);
+        player.Release();
+    }
 }

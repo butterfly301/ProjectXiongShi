@@ -33,6 +33,7 @@ public class RunTestBootstrap : MonoBehaviour
         var canvas = UIMgr.GetCanvas(gameObject.scene);
         if(!canvas.TryGetComponent<UIMgr>(out _)) canvas.gameObject.AddComponent<UIMgr>();
         _gameUI.StartRequested += OnStartRequested;
+        _gameUI.RestartRequested += OnRestartRequested;
         GameMgr.StartRun(_player, _track, _camera, _gameUI);
         if(_trackSettings.EnemyTestEnabled)
         {
@@ -50,9 +51,12 @@ public class RunTestBootstrap : MonoBehaviour
 
     private void OnStartRequested() => GameMgr.StartRunning(_player);
 
+    private void OnRestartRequested() => GameMgr.Restart(_player);
+
     private void OnDestroy()
     {
         _gameUI.StartRequested -= OnStartRequested;
+        _gameUI.RestartRequested -= OnRestartRequested;
         GameState.Instance.EndRun(_player);
     }
 

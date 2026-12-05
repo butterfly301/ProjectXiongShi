@@ -14,24 +14,30 @@ public class GameUI : MonoBehaviour
     [SerializeField] private TMP_Text _throwCountText;
     [SerializeField] private Button _throwButton;
     [SerializeField] private CanvasGroup _throwButtonGroup;
+    [SerializeField] private GameObject _throwShadow;
     [SerializeField] private GameObject _topBar;
     [SerializeField] private GameObject _startOverlay;
     [SerializeField] private GameObject _page1;
     [SerializeField] private GameObject _page2;
     [SerializeField] private Button _startButton;
     [SerializeField] private Button _page2Button;
+    [SerializeField] private GameObject _resultPanel;
+    [SerializeField] private TMP_Text _resultBody;
+    [SerializeField] private Button _retryButton;
 
     private GameState _state;
     private Tween _startBreath;
 
     internal event Action ThrowRequested;
     internal event Action StartRequested;
+    internal event Action RestartRequested;
 
     private void Awake()
     {
         _throwButton.onClick.AddListener(OnThrowButtonClicked);
         _startButton.onClick.AddListener(OnStartButtonClicked);
         _page2Button.onClick.AddListener(OnPage2Clicked);
+        _retryButton.onClick.AddListener(OnRetryButtonClicked);
     }
 
     private void OnEnable()
@@ -40,14 +46,16 @@ public class GameUI : MonoBehaviour
         _state.MetersChanged += OnMetersChanged;
         _state.ThrowCountChanged += OnThrowCountChanged;
         _state.HealthChanged += OnHealthChanged;
+        _state.RunEnded += OnRunEnded;
         OnMetersChanged(_state.Meters);
         OnThrowCountChanged(_state.ThrowCount);
         OnHealthChanged(_state.Health);
+        _resultPanel.SetActive(false);
         _startOverlay.SetActive(true);
         _page1.SetActive(true);
         _page2.SetActive(false);
         _topBar.SetActive(false);
-        _throwButton.gameObject.SetActive(false);
+        SetThrowVisible(false);
         SetThrowAvailable(false);
         _startButton.transform.localScale = Vector3.one;
         _startBreath?.Kill();
@@ -59,9 +67,16 @@ public class GameUI : MonoBehaviour
         _state.MetersChanged -= OnMetersChanged;
         _state.ThrowCountChanged -= OnThrowCountChanged;
         _state.HealthChanged -= OnHealthChanged;
+        _state.RunEnded -= OnRunEnded;
         _startBreath?.Kill();
         _startBreath = null;
         _startButton.transform.localScale = Vector3.one;
+    }
+
+    private void SetThrowVisible(bool visible)
+    {
+        _throwButton.gameObject.SetActive(visible);
+        _throwShadow.SetActive(visible);
     }
 
     internal void SetThrowAvailable(bool available)
@@ -83,8 +98,23 @@ public class GameUI : MonoBehaviour
     {
         _startOverlay.SetActive(false);
         _topBar.SetActive(true);
-        _throwButton.gameObject.SetActive(true);
+        SetThrowVisible(true);
         StartRequested?.Invoke();
+    }
+
+    private void OnRunEnded()
+    {
+        _resultBody.text = "兹授予 <b>雄狮哥</b> 同学：" + System.Environment.NewLine
+            + "在福建师范大学操场校园跑整治行动中，累计奔跑 <b>" + Mathf.FloorToInt(_state.Meters)
+            + "</b> 米，果断清理违规自行车 <b>" + _state.ThrowCount + "</b> 辆，特发此状，以资鼓励！";
+        SetThrowVisible(false);
+        _resultPanel.SetActive(true);
+    }
+
+    private void OnRetryButtonClicked()
+    {
+        _resultPanel.SetActive(false);
+        RestartRequested?.Invoke();
     }
 
     private void OnThrowButtonClicked() => ThrowRequested?.Invoke();
