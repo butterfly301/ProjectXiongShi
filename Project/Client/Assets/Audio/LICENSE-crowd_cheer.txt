@@ -1,0 +1,4 @@
+Crowd cheer for the certificate screen.
+
+Source: bilibili video BV1c44y1v7Zx, "观众 掌声欢呼 多人 开心 兴奋 颁奖典礼 音效 (HQ)" by 8号披萨PizzaNo8.
+Edit: took the 2 to 8 second window, fading in over 0.12 s and out over 0.8 s, loudness +5 dB.
