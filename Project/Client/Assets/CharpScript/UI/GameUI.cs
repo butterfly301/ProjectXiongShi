@@ -13,12 +13,20 @@ public class GameUI : MonoBehaviour
     [SerializeField] private TMP_Text _throwCountText;
     [SerializeField] private Button _throwButton;
     [SerializeField] private CanvasGroup _throwButtonGroup;
+    [SerializeField] private GameObject _topBar;
+    [SerializeField] private GameObject _startOverlay;
+    [SerializeField] private Button _startButton;
 
     private GameState _state;
 
     internal event Action ThrowRequested;
+    internal event Action StartRequested;
 
-    private void Awake() => _throwButton.onClick.AddListener(OnThrowButtonClicked);
+    private void Awake()
+    {
+        _throwButton.onClick.AddListener(OnThrowButtonClicked);
+        _startButton.onClick.AddListener(OnStartButtonClicked);
+    }
 
     private void OnEnable()
     {
@@ -29,6 +37,9 @@ public class GameUI : MonoBehaviour
         OnMetersChanged(_state.Meters);
         OnThrowCountChanged(_state.ThrowCount);
         OnHealthChanged(_state.Health);
+        _startOverlay.SetActive(true);
+        _topBar.SetActive(false);
+        _throwButton.gameObject.SetActive(false);
         SetThrowAvailable(false);
     }
 
@@ -43,6 +54,14 @@ public class GameUI : MonoBehaviour
     {
         _throwButton.interactable = available;
         _throwButtonGroup.alpha = available ? 1f : 0.45f;
+    }
+
+    private void OnStartButtonClicked()
+    {
+        _startOverlay.SetActive(false);
+        _topBar.SetActive(true);
+        _throwButton.gameObject.SetActive(true);
+        StartRequested?.Invoke();
     }
 
     private void OnThrowButtonClicked() => ThrowRequested?.Invoke();

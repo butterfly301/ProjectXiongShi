@@ -27,6 +27,7 @@ public class Player : MonoBehaviour, IHurt
     private PlayerInput _input;
     private bool _initialized;
     private bool _inputRegistered;
+    private bool _waitingToStart;
 
     internal event Action<float> DistanceChanged;
 
@@ -71,6 +72,10 @@ public class Player : MonoBehaviour, IHurt
         _mechine.ChangeState<PlayerHurtState>();
     }
 
+    internal void HoldForStart() => _waitingToStart = true;
+
+    internal void ReleaseStart() => _waitingToStart = false;
+
     public bool TryPredictMovement(float seconds, out MovementPathPosition position, out Vector3 ground, out Vector3 forward)
     {
         position = default; ground = default; forward = default;
@@ -100,6 +105,14 @@ public class Player : MonoBehaviour, IHurt
     {
         if(!_initialized)
             return;
+
+        if(_waitingToStart)
+        {
+            _move.Hold();
+            _input.ClearFrameInput();
+            UpdateAnimation();
+            return;
+        }
 
         float previousDistance = _move.DistanceMeters;
         _move.SpeedMultiplier = SpeedMultiplier;

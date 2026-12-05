@@ -32,6 +32,7 @@ public class RunTestBootstrap : MonoBehaviour
         controller.enabled = enabled;
         var canvas = UIMgr.GetCanvas(gameObject.scene);
         if(!canvas.TryGetComponent<UIMgr>(out _)) canvas.gameObject.AddComponent<UIMgr>();
+        _gameUI.StartRequested += OnStartRequested;
         GameMgr.StartRun(_player, _track, _camera, _gameUI);
         if(_trackSettings.EnemyTestEnabled)
         {
@@ -47,7 +48,13 @@ public class RunTestBootstrap : MonoBehaviour
 
     private void OnDisable() => _enemies?.ReleaseAll();
 
-    private void OnDestroy() => GameState.Instance.EndRun(_player);
+    private void OnStartRequested() => GameMgr.StartRunning(_player);
+
+    private void OnDestroy()
+    {
+        _gameUI.StartRequested -= OnStartRequested;
+        GameState.Instance.EndRun(_player);
+    }
 
     private static void OnPlayerCaught(Player player)
     {

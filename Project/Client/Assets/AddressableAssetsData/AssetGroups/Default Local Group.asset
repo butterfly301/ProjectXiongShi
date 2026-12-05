@@ -27,6 +27,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 08fb41ce8efcd6e428a1cefaf23ae0a8
+    m_Address: Assets/GameRes/Models/Characters/CyclistTextures/bicycle_body_normal.jpg
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 09cadf86895683a4b969138f41ac3ecd
     m_Address: Assets/GameRes/Prefabs/SportsField/Scoreboard.prefab
     m_ReadOnly: 0
@@ -192,6 +197,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 549d94458d22a0744af8c48b8c7586c3
+    m_Address: Assets/GameRes/Models/Characters/Cyclist_LICENSE.txt
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5661d2056ba30b74fbd45d2de6560540
     m_Address: Assets/GameRes/Models/ATTRIBUTION.md
     m_ReadOnly: 0
@@ -227,6 +237,16 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5f1c4c654a2f46b4eb9236217d425469
+    m_Address: Assets/GameRes/Animations/Cyclist.controller
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 611d5e9bfa13cc149b16bb0ff4988928
+    m_Address: Assets/GameRes/Prefabs/Characters/npc_cyclist.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6164dc86494aa7048bdb72cac8aa3207
     m_Address: Assets/GameRes/Prefabs/Created/FallenLeavesObstacle.prefab
     m_ReadOnly: 0
@@ -249,6 +269,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6d679031a39f7ef4b8b7faca8f0841af
     m_Address: Assets/GameRes/Prefabs/Characters/npc_security_guard.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 70d1a71c778a8f84882657874aea2db6
+    m_Address: Assets/GameRes/Models/Characters/CyclistTextures/bicycle_body_roughness.jpg
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -339,6 +364,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9c70e94671296c749b19b91016484795
     m_Address: Assets/GameRes/Models/CampusBuildings/building-large-02.glb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9d9280d710a1d574e86e9162a1c1ff4e
+    m_Address: Assets/GameRes/Models/Characters/CyclistTextures/bicycle_body_metallic.jpg
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -447,6 +477,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d3a0bf0fb7fb71147a1468d52cbc00ab
+    m_Address: Assets/GameRes/Models/Characters/CyclistTextures/bicycle_body_basecolor.jpg
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d643aab57e26ac446bb8aa0374939c90
     m_Address: Assets/GameRes/Models/SportsField/floodlight-mast.glb
     m_ReadOnly: 0
@@ -489,6 +524,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ea2bb2043066c004086a3abe9e4deb62
     m_Address: Assets/GameRes/Prefabs/SportsField/FenceRail.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f47ad6b06ba2d1e409984e98b4845b33
+    m_Address: Assets/GameRes/Models/Characters/Cyclist.fbx
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
