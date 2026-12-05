@@ -5,9 +5,6 @@ public static class AddressableKeys
 {
     public const string Environment_Poster_1_Png = "Assets/GameRes/2D/Poster/Environment_Poster_1.png";
     public const string NpcMotion_Controller = "Assets/GameRes/Animations/NpcMotion.controller";
-    public const string PhoneStudent_Idle_Controller = "Assets/GameRes/Animations/PhoneStudent_Idle.controller";
-    public const string PhoneStudent_Idle_b_Controller = "Assets/GameRes/Animations/PhoneStudent_Idle_b.controller";
-    public const string PhoneStudent_Idle_c_Controller = "Assets/GameRes/Animations/PhoneStudent_Idle_c.controller";
     public const string Player_Inputactions = "Assets/GameRes/Input/Player.inputactions";
     public const string GuardBoot_Mat = "Assets/GameRes/Materials/GuardBoot.mat";
     public const string GuardNavy_Mat = "Assets/GameRes/Materials/GuardNavy.mat";
@@ -28,8 +25,6 @@ public static class AddressableKeys
     public const string Palette__0278_Mat = "Assets/GameRes/Materials/Palette_-0278.mat";
     public const string Palette__0309_Mat = "Assets/GameRes/Materials/Palette_-0309.mat";
     public const string Palette_0419_Mat = "Assets/GameRes/Materials/Palette_0419.mat";
-    public const string PhoneBody_Mat = "Assets/GameRes/Materials/PhoneBody.mat";
-    public const string PhoneScreen_Mat = "Assets/GameRes/Materials/PhoneScreen.mat";
     public const string PosterBoardBacking_Mat = "Assets/GameRes/Materials/PosterBoardBacking.mat";
     public const string PosterBoardFrame_Mat = "Assets/GameRes/Materials/PosterBoardFrame.mat";
     public const string PosterBoardPoster_Mat = "Assets/GameRes/Materials/PosterBoardPoster.mat";
@@ -37,9 +32,6 @@ public static class AddressableKeys
     public const string building_big_01_Glb = "Assets/GameRes/Models/CampusBuildings/building-big-01.glb";
     public const string building_large_01_Glb = "Assets/GameRes/Models/CampusBuildings/building-large-01.glb";
     public const string building_large_02_Glb = "Assets/GameRes/Models/CampusBuildings/building-large-02.glb";
-    public const string PhoneStudent_Fbx = "Assets/GameRes/Models/Characters/PhoneStudent.fbx";
-    public const string PhoneStudent_B_Fbx = "Assets/GameRes/Models/Characters/PhoneStudent_B.fbx";
-    public const string PhoneStudent_C_Fbx = "Assets/GameRes/Models/Characters/PhoneStudent_C.fbx";
     public const string Hairstyle_Long_001_Fbx = "Assets/GameRes/Models/Hairstyle_Long_001.fbx";
     public const string banana_peel_Glb = "Assets/GameRes/Models/Obstacles/banana-peel.glb";
     public const string football_Glb = "Assets/GameRes/Models/Obstacles/football.glb";
@@ -72,9 +64,6 @@ public static class AddressableKeys
     public const string npc_couple_male_Prefab = "Assets/GameRes/Prefabs/Characters/npc_couple_male.prefab";
     public const string npc_couple_male_b_Prefab = "Assets/GameRes/Prefabs/Characters/npc_couple_male_b.prefab";
     public const string npc_couple_male_c_Prefab = "Assets/GameRes/Prefabs/Characters/npc_couple_male_c.prefab";
-    public const string npc_phone_student_Prefab = "Assets/GameRes/Prefabs/Characters/npc_phone_student.prefab";
-    public const string npc_phone_student_b_Prefab = "Assets/GameRes/Prefabs/Characters/npc_phone_student_b.prefab";
-    public const string npc_phone_student_c_Prefab = "Assets/GameRes/Prefabs/Characters/npc_phone_student_c.prefab";
     public const string npc_running_student_Prefab = "Assets/GameRes/Prefabs/Characters/npc_running_student.prefab";
     public const string npc_running_student_b_Prefab = "Assets/GameRes/Prefabs/Characters/npc_running_student_b.prefab";
     public const string npc_running_student_c_Prefab = "Assets/GameRes/Prefabs/Characters/npc_running_student_c.prefab";
@@ -114,15 +103,4 @@ public static class AddressableKeys
     public const string Game_UI_Prefab = "Assets/GameRes/UI/Game UI.prefab";
     public const string img_placeholder_Png = "Assets/GameRes/UI/img_placeholder.png";
     public const string Phone_Prefab = "Assets/GameRes/UI/Phone.prefab";
-    public const string MainMenuChatCardBubble_Prefab = "Assets/GameRes/UI/Phone/MainMenuChatCardBubble.prefab";
-    public const string MainMenuChatRow_Prefab = "Assets/GameRes/UI/Phone/MainMenuChatRow.prefab";
-    public const string MainMenuChatTextBubble_Prefab = "Assets/GameRes/UI/Phone/MainMenuChatTextBubble.prefab";
-    public const string Page_chats_Prefab = "Assets/GameRes/UI/Phone/Pages/Page_chats.prefab";
-    public const string Page_fei_Prefab = "Assets/GameRes/UI/Phone/Pages/Page_fei.prefab";
-    public const string Page_home_Prefab = "Assets/GameRes/UI/Phone/Pages/Page_home.prefab";
-    public const string Page_market_Prefab = "Assets/GameRes/UI/Phone/Pages/Page_market.prefab";
-    public const string Page_orders_Prefab = "Assets/GameRes/UI/Phone/Pages/Page_orders.prefab";
-    public const string Page_orders_summary_Prefab = "Assets/GameRes/UI/Phone/Pages/Page_orders-summary.prefab";
-    public const string Page_sun_Prefab = "Assets/GameRes/UI/Phone/Pages/Page_sun.prefab";
-    public const string Page_zhang_Prefab = "Assets/GameRes/UI/Phone/Pages/Page_zhang.prefab";
 }

@@ -11,9 +11,6 @@ public class RunTestBootstrap : MonoBehaviour
     [SerializeField, Min(0f)] private float _startDistance = 19.5f;
     [SerializeField, Min(0)] private int _startLane = 2;
     [SerializeField, InspectorName("递手机同学")] private NormalStudentSpawner _students;
-    [SerializeField, Range(1, 4)] private int _maxPhones = 4;
-    [SerializeField, Min(1)] private int _minTargetMeters = 100;
-    [SerializeField, Min(1)] private int _maxTargetMeters = 250;
     private EnemySpawner _enemies;
 
     private void Awake() => _gameUI.gameObject.SetActive(false);
@@ -36,7 +33,7 @@ public class RunTestBootstrap : MonoBehaviour
         controller.enabled = enabled;
         var canvas = UIMgr.GetCanvas(gameObject.scene);
         if(!canvas.TryGetComponent<UIMgr>(out _)) canvas.gameObject.AddComponent<UIMgr>();
-        GameMgr.StartRun(_player, _track, _camera, _gameUI, _maxPhones, _minTargetMeters, _maxTargetMeters);
+        GameMgr.StartRun(_player, _track, _camera, _gameUI);
         if(_trackSettings.EnemyTestEnabled)
         {
             _enemies = new EnemySpawner(_track, _player, _camera.GetComponent<Camera>(), _trackSettings.MaxEnemies, OnPlayerCaught);

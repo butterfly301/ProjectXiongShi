@@ -27,11 +27,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 099d28a033acadf458730445c923e8f6
-    m_Address: Assets/GameRes/UI/Phone/Pages/Page_sun.prefab
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 09cadf86895683a4b969138f41ac3ecd
     m_Address: Assets/GameRes/Prefabs/SportsField/Scoreboard.prefab
     m_ReadOnly: 0
@@ -97,11 +92,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 2028ac7173d1daf4baccafb23a0c7f02
-    m_Address: Assets/GameRes/UI/Phone/MainMenuChatCardBubble.prefab
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2055523122eff5041b83602214945892
     m_Address: Assets/GameRes/RunTestTrack/TrackEdges.asset
     m_ReadOnly: 0
@@ -124,11 +114,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2990f6cd153565d42bc28202f0e0f576
     m_Address: Assets/GameRes/Prefabs/Characters/npc_couple_female_c.prefab
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 2d087903945b88440be3ec34d106ac4f
-    m_Address: Assets/GameRes/UI/Phone/MainMenuChatTextBubble.prefab
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -192,16 +177,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 4efe8d836336ed3498a58866590915f5
-    m_Address: Assets/GameRes/UI/Phone/Pages/Page_orders-summary.prefab
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 4f137e507d2ae044d9cfcf3cfd8c0bc3
-    m_Address: Assets/GameRes/UI/Phone/Pages/Page_fei.prefab
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4f46e91c4047ed64793142dbcff0682a
     m_Address: Assets/GameRes/Materials/ObstaclePlaceholders/FootballWhite.mat
     m_ReadOnly: 0
@@ -252,28 +227,13 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 5d54e8408ff038f478b1611cda9286b7
-    m_Address: Assets/GameRes/Materials/PhoneBody.mat
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6164dc86494aa7048bdb72cac8aa3207
     m_Address: Assets/GameRes/Prefabs/Created/FallenLeavesObstacle.prefab
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 6200b65d02d30c04396ff7c6d7bd129e
-    m_Address: Assets/GameRes/Prefabs/Characters/npc_phone_student_b.prefab
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 626c60a6157609b46ab9fa847c9c98af
     m_Address: Assets/GameRes/Prefabs/SportsField/Goal.prefab
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 63234550a98a0a94a920276fe18268db
-    m_Address: Assets/GameRes/Materials/PhoneScreen.mat
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -332,11 +292,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 776acea3c9e0ad44980cab8d7fc1213e
-    m_Address: Assets/GameRes/Prefabs/Characters/npc_phone_student_c.prefab
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7829e4e9c33c64d41807718ccd0a0ec4
     m_Address: Assets/GameRes/Materials/GuardNavy.mat
     m_ReadOnly: 0
@@ -344,11 +299,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7a359c2f58e5ed446a51ae70e8cdca5a
     m_Address: Assets/GameRes/RunTestTrack/EdgeGray.mat
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 7c8476f974a70754c801c666061d09af
-    m_Address: Assets/GameRes/UI/Phone/Pages/Page_market.prefab
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -392,23 +342,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 9a3e5be83d63a7c46a92fc3b816a1399
-    m_Address: Assets/GameRes/UI/Phone/Pages/Page_zhang.prefab
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9c70e94671296c749b19b91016484795
     m_Address: Assets/GameRes/Models/CampusBuildings/building-large-02.glb
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 9f7f4567bf0100041b6354735ada15d2
-    m_Address: Assets/GameRes/UI/Phone/MainMenuChatRow.prefab
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: a06d67b66d29abd42968ef2b8cfc4260
-    m_Address: Assets/GameRes/UI/Phone/Pages/Page_orders.prefab
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -442,11 +377,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: b0781fe10ac0e5744b7926ac2aec2b65
-    m_Address: Assets/GameRes/Animations/PhoneStudent_Idle_b.controller
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b5ef6477aea672d41be7eede7b499eda
     m_Address: Assets/GameRes/UI/Game UI.prefab
     m_ReadOnly: 0
@@ -469,11 +399,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: bb1e2856911ffbe40bc74f09db7f7dc2
     m_Address: Assets/GameRes/Models/Signage/bulletin-board.glb
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: bcb7b838668f56945b1c2a49112258f2
-    m_Address: Assets/GameRes/Models/Characters/PhoneStudent.fbx
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -522,11 +447,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: d3497edfb911dae4399d49781aa372d9
-    m_Address: Assets/GameRes/UI/Phone/Pages/Page_home.prefab
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d3993dbb1f63a1149a9e9a3f01f215ed
     m_Address: Assets/GameRes/Prefabs/Created/StrayFootballObstacle.prefab
     m_ReadOnly: 0
@@ -547,11 +467,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: dc7b9e6d0f14a374ca2554db7a5ca3f6
-    m_Address: Assets/GameRes/Animations/PhoneStudent_Idle.controller
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: dd07078fa598ac447aacdf89c8df90d3
     m_Address: Assets/GameRes/Prefabs/Models/campus_male_student.prefab
     m_ReadOnly: 0
@@ -559,11 +474,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: deeb0f84edbc98c4ebda226a0d1afe9a
     m_Address: Assets/GameRes/Models/SportsField/pedestrian-gate.glb
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: df3ccb2e096d0814ebf3da7d01d1bcfe
-    m_Address: Assets/GameRes/Animations/PhoneStudent_Idle_c.controller
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -582,23 +492,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: e42bd8c7887df424db65e3bb001acc22
-    m_Address: Assets/GameRes/UI/Phone/Pages/Page_chats.prefab
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ea2bb2043066c004086a3abe9e4deb62
     m_Address: Assets/GameRes/Prefabs/SportsField/FenceRail.prefab
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: eb97722a99bd4074f8df782e75cadfa3
-    m_Address: Assets/GameRes/Prefabs/Characters/npc_phone_student.prefab
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: f4828ba29abceab4a99361d28f0f2c8c
-    m_Address: Assets/GameRes/Models/Characters/PhoneStudent_B.fbx
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -619,11 +514,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: fcc2977ff5daa5741afc7a8e2acf310e
     m_Address: Assets/GameRes/Materials/Palette_0419.mat
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: ff769abe50720974599db9e966e98386
-    m_Address: Assets/GameRes/Models/Characters/PhoneStudent_C.fbx
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
