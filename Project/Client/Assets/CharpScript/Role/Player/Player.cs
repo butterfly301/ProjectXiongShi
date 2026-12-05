@@ -21,6 +21,8 @@ public class Player : MonoBehaviour, IHurt
     [SerializeField] private string _moveRightActionName = "Player/MoveRight";
     [SerializeField] private string _jumpForwardActionName = "Player/JumpForward";
     [SerializeField] private float _hurtDuration = 1.3f;
+    [SerializeField] private AudioSource _sfxSource;
+    [SerializeField] private AudioClip _whooshClip;
 
     private PlayerMove _move;
     private StateMechine _mechine;
@@ -38,7 +40,9 @@ public class Player : MonoBehaviour, IHurt
     public float SpeedMultiplier => _effects.SpeedMultiplier;
     public IPlayerMovementPath MovementPath => _move != null ? _move.MovementPath : null;
     public float ForwardSpeedLimit => Mathf.Abs(_moveConfig.Speed);
+    public float SpeedCeiling => Mathf.Abs(_moveConfig.Speed) * PlayerMove.MaxSpeedScale;
     internal float ForwardSpeed => IsPaused ? 0f : Mathf.Max(0f, Vector3.Dot(_controller.velocity, transform.forward));
+    public bool IsGrounded => _controller.isGrounded;
     public float LaneChangeSpeed => Mathf.Abs(_moveConfig.Speed);
     public float CollisionRadius => _controller.radius * Mathf.Max(Mathf.Abs(transform.lossyScale.x), Mathf.Abs(transform.lossyScale.z));
     public Vector3 HeadPosition => _head.TransformPoint(_headOffset);
@@ -117,6 +121,7 @@ public class Player : MonoBehaviour, IHurt
         float previousDistance = _move.DistanceMeters;
         _move.SpeedMultiplier = SpeedMultiplier;
         _input.PollPointer();
+        if(_input.LaneChange != 0 || _input.JumpRequested) _sfxSource.PlayOneShot(_whooshClip);
         if(IsPaused)
             _move.Hold();
         else

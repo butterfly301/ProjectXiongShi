@@ -1,0 +1,10 @@
+sfx_footstep.ogg - one runner's footsteps, even cadence
+
+Source file: "Footsteps running on the floor.mp3"
+Source page: https://freesound.org/people/Caitlin_100/sounds/365617/
+Author: Caitlin_100
+License: CC0 1.0 Universal (Public Domain Dedication)
+License URL: https://creativecommons.org/publicdomain/zero/1.0/
+Edit: the original upload needs a freesound account, so the public HQ preview mp3 was used. Window 0.14 s to 1.79 s taken, which holds three evenly spaced steps.
+Re-encoded to pure Ogg Vorbis with ffmpeg libvorbis q5, 44.1 kHz mono, peak -3 dB,
+5 ms edge fades so it loops without a click.

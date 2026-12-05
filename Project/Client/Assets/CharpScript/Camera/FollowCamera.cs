@@ -1,3 +1,4 @@
+using DG.Tweening;
 using UnityEngine;
 
 public class FollowCamera : MonoBehaviour
@@ -8,8 +9,13 @@ public class FollowCamera : MonoBehaviour
     [SerializeField, Tooltip("俯仰角，正值向下看。")] private float _pitch = 20f;
     [SerializeField, Min(0.01f)] private float _positionSmoothTime = 0.12f;
     [SerializeField, Min(0f)] private float _rotationSharpness = 12f;
+    [SerializeField, Min(0f), Tooltip("震屏幅度（米）。")] private float _shakeStrength = 0.16f;
+    [SerializeField, Min(0f), Tooltip("震屏时长（秒）。")] private float _shakeDuration = 0.22f;
 
     private Vector3 _positionVelocity;
+    private Transform _shakeOrigin;
+    private Vector3 _basePosition;
+    private Quaternion _baseRotation;
 
     public void Init(Transform target)
     {
@@ -18,9 +24,23 @@ public class FollowCamera : MonoBehaviour
 
         if(_target != null)
         {
-            GetPose(out Vector3 position, out Quaternion rotation);
-            transform.SetPositionAndRotation(position, rotation);
+            GetPose(out _basePosition, out _baseRotation);
+            transform.SetPositionAndRotation(_basePosition, _baseRotation);
         }
+    }
+
+    // 抖动由独立空物体承载，跟随后再叠加偏移，避免与跟随写位置互相覆盖。
+    public void Shake()
+    {
+        if(_shakeOrigin == null)
+        {
+            _shakeOrigin = new GameObject("CameraShake").transform;
+            _shakeOrigin.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
+        }
+
+        _shakeOrigin.DOKill();
+        _shakeOrigin.position = Vector3.zero;
+        _shakeOrigin.DOShakePosition(_shakeDuration, _shakeStrength, 14, 90f, false, true);
     }
 
     private void LateUpdate()
@@ -29,9 +49,11 @@ public class FollowCamera : MonoBehaviour
             return;
 
         GetPose(out Vector3 position, out Quaternion rotation);
-        position = Vector3.SmoothDamp(transform.position, position, ref _positionVelocity, _positionSmoothTime);
-        rotation = Quaternion.Slerp(transform.rotation, rotation, 1f - Mathf.Exp(-_rotationSharpness * Time.deltaTime));
-        transform.SetPositionAndRotation(position, rotation);
+        _basePosition = Vector3.SmoothDamp(_basePosition, position, ref _positionVelocity, _positionSmoothTime);
+        _baseRotation = Quaternion.Slerp(_baseRotation, rotation, 1f - Mathf.Exp(-_rotationSharpness * Time.deltaTime));
+
+        Vector3 shake = _shakeOrigin != null ? _shakeOrigin.position : Vector3.zero;
+        transform.SetPositionAndRotation(_basePosition + shake, _baseRotation);
     }
 
     private void GetPose(out Vector3 position, out Quaternion rotation)

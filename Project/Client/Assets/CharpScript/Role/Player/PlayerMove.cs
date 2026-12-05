@@ -20,10 +20,14 @@ public struct PlayerMoveConfig
 
 public class PlayerMove
 {
+    // 难度曲线：跑满这些米数达到上限，之后维持。
+    public const float MaxSpeedScale = 1.35f;
+
     private readonly CharacterController _controller;
     private readonly PlayerMoveConfig _config;
     private readonly IPlayerMovementPath _movementPath;
     private const float StraightLaneWidth = 1.22f;
+    private const float SpeedRampMeters = 600f;
 
     private Vector3 _velocity;
     private int _targetLane;
@@ -36,6 +40,7 @@ public class PlayerMove
     public IPlayerMovementPath MovementPath => _movementPath;
     public float SpeedMultiplier { get; set; } = 1f;
     public float DistanceMeters { get; private set; }
+    private float SpeedScale => Mathf.Lerp(1f, MaxSpeedScale, Mathf.Clamp01(DistanceMeters / SpeedRampMeters));
 
     public PlayerMove(CharacterController controller, PlayerMoveConfig config, IPlayerMovementPath movementPath = null)
     {
@@ -135,13 +140,13 @@ public class PlayerMove
 
     public void Jump()
     {
-        _velocity.z = _config.Speed;
+        _velocity.z = _config.Speed * SpeedScale;
         Move(_config.JumpForce);
     }
 
     private float NextForwardSpeed(float speed, bool stopping, float deltaTime)
     {
-        return Mathf.MoveTowards(speed, stopping ? 0f : _config.Speed, (stopping ? _config.Deceleration : _config.Acceleration) * deltaTime);
+        return Mathf.MoveTowards(speed, stopping ? 0f : _config.Speed * SpeedScale, (stopping ? _config.Deceleration : _config.Acceleration) * deltaTime);
     }
 
     public bool TryPredict(float seconds, RunnerEffects effects, bool jumping, float hurtRemaining, out MovementPathPosition position, out Vector3 ground, out Vector3 forward)

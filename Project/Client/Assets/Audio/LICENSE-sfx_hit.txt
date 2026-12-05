@@ -1,0 +1,9 @@
+sfx_hit.ogg - muffled body impact
+
+Source file: "body_hit.wav"
+Source page: https://freesound.org/people/insanity54/sounds/276600/
+Author: insanity54
+License: CC0 1.0 Universal (Public Domain Dedication)
+License URL: https://creativecommons.org/publicdomain/zero/1.0/
+Edit: the original upload needs a freesound account, so the public HQ preview mp3 was used. Window 0.18 s to 0.70 s used so the hit keeps its natural decay.
+Re-encoded to pure Ogg Vorbis with ffmpeg libvorbis q5, 44.1 kHz mono, peak -3 dB.

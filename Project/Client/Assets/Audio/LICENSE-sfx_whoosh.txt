@@ -1,0 +1,9 @@
+sfx_whoosh.ogg - short wind gust for lane change and jump
+
+Source file: "Whoosh Short"
+Source page: https://freesound.org/people/FartCTO/sounds/789840/
+Author: FartCTO
+License: CC0 1.0 Universal (Public Domain Dedication)
+License URL: https://creativecommons.org/publicdomain/zero/1.0/
+Edit: the original upload needs a freesound account, so the public HQ preview mp3 was used. First 10 ms of lead-in silence dropped. Re-encoded to pure Ogg Vorbis
+with ffmpeg libvorbis q5, 44.1 kHz mono, peak -3 dB.

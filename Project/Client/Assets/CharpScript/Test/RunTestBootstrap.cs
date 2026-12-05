@@ -11,6 +11,7 @@ public class RunTestBootstrap : MonoBehaviour
     [SerializeField, Min(0f)] private float _startDistance = 19.5f;
     [SerializeField, Min(0)] private int _startLane = 2;
     private EnemySpawner _enemies;
+    private ThrowController _throws;
 
     private void Awake() => _gameUI.gameObject.SetActive(false);
 
@@ -35,6 +36,7 @@ public class RunTestBootstrap : MonoBehaviour
         _gameUI.StartRequested += OnStartRequested;
         _gameUI.RestartRequested += OnRestartRequested;
         GameMgr.StartRun(_player, _track, _camera, _gameUI);
+        _throws = new ThrowController(_player, _track, _gameUI, _camera);
         if(_trackSettings.EnemyTestEnabled)
         {
             _enemies = new EnemySpawner(_track, _player, _camera.GetComponent<Camera>(), _trackSettings.MaxEnemies, OnPlayerCaught);
@@ -45,9 +47,15 @@ public class RunTestBootstrap : MonoBehaviour
     private void LateUpdate()
     {
         _enemies?.Tick();
+        _throws?.Tick();
     }
 
-    private void OnDisable() => _enemies?.ReleaseAll();
+    private void OnDisable()
+    {
+        _enemies?.ReleaseAll();
+        _throws?.Release();
+        _throws = null;
+    }
 
     private void OnStartRequested() => GameMgr.StartRunning(_player);
 

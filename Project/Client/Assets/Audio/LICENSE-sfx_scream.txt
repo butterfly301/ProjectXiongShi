@@ -1,0 +1,9 @@
+sfx_scream.ogg - comedic male scream
+
+Source file: "Man screaming being murdered.wav"
+Source page: https://freesound.org/people/EricSueiro/sounds/220819/
+Author: EricSueiro
+License: CC0 1.0 Universal (Public Domain Dedication)
+License URL: https://creativecommons.org/publicdomain/zero/1.0/
+Edit: the original upload needs a freesound account, so the public HQ preview mp3 was used. Re-encoded to pure Ogg Vorbis with ffmpeg libvorbis q5, 44.1 kHz mono,
+peak set to -3 dB, 5 ms edge fades, 30 ms of silence appended so the clip is 1.02 s.

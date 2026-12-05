@@ -65,6 +65,7 @@ public static class AddressableKeys
     public const string stand_stair_aisle_Glb = "Assets/GameRes/Models/SportsField/stand-stair-aisle.glb";
     public const string terrace_tier_Glb = "Assets/GameRes/Models/SportsField/terrace-tier.glb";
     public const string ChasingEnemy_Prefab = "Assets/GameRes/Prefabs/Characters/ChasingEnemy.prefab";
+    public const string CyclistObstacle_Prefab = "Assets/GameRes/Prefabs/Characters/CyclistObstacle.prefab";
     public const string npc_couple_female_Prefab = "Assets/GameRes/Prefabs/Characters/npc_couple_female.prefab";
     public const string npc_couple_female_b_Prefab = "Assets/GameRes/Prefabs/Characters/npc_couple_female_b.prefab";
     public const string npc_couple_female_c_Prefab = "Assets/GameRes/Prefabs/Characters/npc_couple_female_c.prefab";

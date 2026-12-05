@@ -8,12 +8,12 @@ public class GameUI : MonoBehaviour
 {
     private static readonly Color HeartFull = new Color(1f, 0.29f, 0.24f);
     private static readonly Color HeartLost = new Color(1f, 1f, 1f, 0.18f);
+    private static readonly Color ThrowDimmed = new Color(0.42f, 0.42f, 0.42f, 1f);
 
     [SerializeField] private Image[] _hearts;
     [SerializeField] private TMP_Text _metersText;
     [SerializeField] private TMP_Text _throwCountText;
     [SerializeField] private Button _throwButton;
-    [SerializeField] private CanvasGroup _throwButtonGroup;
     [SerializeField] private GameObject _throwShadow;
     [SerializeField] private GameObject _topBar;
     [SerializeField] private GameObject _startOverlay;
@@ -25,9 +25,19 @@ public class GameUI : MonoBehaviour
     [SerializeField] private TMP_Text _resultBody;
     [SerializeField] private Button _retryButton;
     [SerializeField] private AudioSource _cheerSource;
+    [SerializeField] private AudioSource _bgmSource;
+    [SerializeField] private AudioSource _footstepSource;
+    [SerializeField] private AudioSource _sfxSource;
+    [SerializeField] private AudioClip _screamClip;
+    [SerializeField] private AudioClip _crashClip;
+    [SerializeField] private AudioClip _hitClip;
 
     private GameState _state;
     private Tween _startBreath;
+    private Image[] _throwGraphics;
+    private Color[] _throwColors;
+    private float _bgmVolume;
+    private int _shownHealth;
 
     internal event Action ThrowRequested;
     internal event Action StartRequested;
@@ -35,6 +45,11 @@ public class GameUI : MonoBehaviour
 
     private void Awake()
     {
+        _throwGraphics = _throwButton.GetComponentsInChildren<Image>(true);
+        _throwColors = new Color[_throwGraphics.Length];
+        for(int i = 0; i < _throwGraphics.Length; i++)
+            _throwColors[i] = _throwGraphics[i].color;
+        _bgmVolume = _bgmSource.volume;
         _throwButton.onClick.AddListener(OnThrowButtonClicked);
         _startButton.onClick.AddListener(OnStartButtonClicked);
         _page2Button.onClick.AddListener(OnPage2Clicked);
@@ -83,7 +98,19 @@ public class GameUI : MonoBehaviour
     internal void SetThrowAvailable(bool available)
     {
         _throwButton.interactable = available;
-        _throwButtonGroup.alpha = available ? 1f : 0.45f;
+        for(int i = 0; i < _throwGraphics.Length; i++)
+        {
+            Color color = _throwColors[i];
+            _throwGraphics[i].color = available
+                ? color
+                : new Color(color.r * ThrowDimmed.r, color.g * ThrowDimmed.g, color.b * ThrowDimmed.b, color.a);
+        }
+    }
+
+    internal void PlayThrowFeedback()
+    {
+        _sfxSource.PlayOneShot(_screamClip);
+        _sfxSource.PlayOneShot(_crashClip);
     }
 
     private void OnStartButtonClicked()
@@ -100,6 +127,8 @@ public class GameUI : MonoBehaviour
         _startOverlay.SetActive(false);
         _topBar.SetActive(true);
         SetThrowVisible(true);
+        _bgmSource.Play();
+        _footstepSource.Play();
         StartRequested?.Invoke();
     }
 
@@ -108,12 +137,18 @@ public class GameUI : MonoBehaviour
         _resultBody.text = "兹授予 <b>雄狮哥</b> 同学：" + System.Environment.NewLine
             + "在福建师范大学操场校园跑整治行动中，累计奔跑 <color=#C81E1E><b>" + Mathf.FloorToInt(_state.Meters)
             + "</b></color> 米，果断清理违规自行车 <color=#C81E1E><b>" + _state.ThrowCount + "</b></color> 辆，特发此状，以资鼓励！";
+        SetThrowVisible(false);
+        _footstepSource.Stop();
+        _bgmSource.DOFade(0f, 0.35f);
+        _cheerSource.Play();
         _resultPanel.SetActive(true);
     }
 
     private void OnRetryButtonClicked()
     {
         _resultPanel.SetActive(false);
+        _bgmSource.DOFade(_bgmVolume, 0.35f);
+        _footstepSource.Play();
         RestartRequested?.Invoke();
     }
 
@@ -127,5 +162,8 @@ public class GameUI : MonoBehaviour
     {
         for(int i = 0; i < _hearts.Length; i++)
             _hearts[i].color = i < health ? HeartFull : HeartLost;
+
+        if(health < _shownHealth) _sfxSource.PlayOneShot(_hitClip);
+        _shownHealth = health;
     }
 }

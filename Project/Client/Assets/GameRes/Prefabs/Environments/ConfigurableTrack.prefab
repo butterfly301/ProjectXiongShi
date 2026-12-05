@@ -2770,6 +2770,13 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     Weight: 15
     MaxAlive: 4
+  - Prefab:
+      m_AssetGUID: c625126b770994347b886904306d695f
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    Weight: 25
+    MaxAlive: 3
   _sparse:
     Enabled: 1
     BaseChance: 20

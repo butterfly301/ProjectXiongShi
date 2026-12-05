@@ -1,0 +1,10 @@
+bgm_run.ogg - in-run looping background music
+
+Source file: "Neon Blue 132.wav"
+Source page: https://freesound.org/people/BaDoink/sounds/565921/
+Author: BaDoink
+License: CC0 1.0 Universal (Public Domain Dedication)
+License URL: https://creativecommons.org/publicdomain/zero/1.0/
+Edit: the original upload needs a freesound account, so the public HQ preview mp3 was used. Re-encoded to pure Ogg Vorbis with ffmpeg libvorbis q5, 44.1 kHz stereo,
+0.2 s fade-in and 0.6 s fade-out, level trimmed 1.2 dB. Author describes it as an EDM loop,
+instrumental, no vocals.

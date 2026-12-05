@@ -5,6 +5,11 @@ using UnityEngine;
 [DisallowMultipleComponent, RequireComponent(typeof(TrackPath)), DefaultExecutionOrder(200)]
 public sealed class TrackObstacleSpawner : MonoBehaviour
 {
+    // 难度曲线：跑满这些米数达到生成密度上限，骑车同学的权重同步涨到满值。
+    private const float DensityRampMeters = 600f;
+    private const float MaxDensityScale = 1.7f;
+    private const float CyclistWeightStart = 0.4f;
+
     [SerializeField, InspectorName("目标玩家")] private Player _player;
     [SerializeField, InspectorName("玩家相机")] private Camera _viewCamera;
     [SerializeField, InspectorName("障碍物种类与权重")] private ObstacleSpawnEntry[] _obstacles = Array.Empty<ObstacleSpawnEntry>();
@@ -77,7 +82,7 @@ public sealed class TrackObstacleSpawner : MonoBehaviour
             for(int j = 0; j < i; j++) if(_poolKeys[j] == key) throw new InvalidOperationException("同一个障碍物资源不能重复配置。");
             var root = PoolMgr.Instance.Prewarm(key, entry.MaxAlive);
             var prefab = root.GetComponent<Obstacle>();
-            if(prefab == null || !(prefab is RunningStudentObstacle || prefab is WalkingCoupleObstacle || prefab is FallenLeavesObstacle || prefab is StrayFootballObstacle) || prefab.transform.localScale != Vector3.one || !prefab.gameObject.activeSelf || !prefab.enabled) throw new InvalidOperationException("请使用启用且根节点缩放为1的四类障碍物预制体。");
+            if(prefab == null || !(prefab is RunningStudentObstacle || prefab is WalkingCoupleObstacle || prefab is FallenLeavesObstacle || prefab is StrayFootballObstacle || prefab is CyclistObstacle) || prefab.transform.localScale != Vector3.one || !prefab.gameObject.activeSelf || !prefab.enabled) throw new InvalidOperationException("请使用启用且根节点缩放为1的五类障碍物预制体。");
             for(int j = 0; j < i; j++) if(_templates[j] != null && _templates[j].GetType() == prefab.GetType()) throw new InvalidOperationException("每一种障碍物只能配置一项上限。");
             var shape = prefab.GetSpawnShape(_track);
             if(!(shape.HalfWidth > 0f && shape.HalfWidth < float.PositiveInfinity) || !(shape.HalfLength > 0f && shape.HalfLength < float.PositiveInfinity) || !(shape.Speed >= 0f && shape.Speed < float.PositiveInfinity)) throw new InvalidOperationException("障碍物占用尺寸或速度无效。");
@@ -109,7 +114,7 @@ public sealed class TrackObstacleSpawner : MonoBehaviour
         if(player == null || !player.IsInitialized || !ReferenceEquals(player.MovementPath, _track)) throw new InvalidOperationException("生成器需要已初始化且使用此跑道的玩家。");
         if(_track.NeedsBake || _track.LaneCount < 2) throw new InvalidOperationException("请先生成至少两道的跑道，留出无需跳跃的躲避空间。");
         if(!(_spawnAhead.x > 0f && _spawnAhead.y >= _spawnAhead.x && _spawnAhead.y < float.PositiveInfinity) || (_track.Closed && _spawnAhead.y >= _track.Length * 0.45f) || !(_reactionTime >= 0f && _reactionTime < float.PositiveInfinity) || !(_maxLifetime > 0f && _maxLifetime < float.PositiveInfinity) || _maxAlive < 1 || _maxAlive > 64 || _placementAttempts < 1 || _placementAttempts > 32) throw new InvalidOperationException("生成距离、反应时间、生命周期或数量限制无效；闭环前方距离须小于周长45%。");
-        if(!(player.ForwardSpeedLimit > 0f) || !(player.LaneChangeSpeed > 0f)) throw new InvalidOperationException("生成器需要玩家具备前进和换道速度。");
+        if(!(player.SpeedCeiling > 0f) || !(player.LaneChangeSpeed > 0f)) throw new InvalidOperationException("生成器需要玩家具备前进和换道速度。");
         Cleanup();
         PreparePools();
         _player = player; _viewCamera = viewCamera != null ? viewCamera : Camera.main;
@@ -134,7 +139,7 @@ public sealed class TrackObstacleSpawner : MonoBehaviour
             if(_scheduler.ActiveMode != _lastMode) { _lastMode = _scheduler.ActiveMode; _nextSpawn = _scheduler.Clock; }
             var mode = _scheduler.Current;
             if(mode == null || _scheduler.Clock < _nextSpawn) return;
-            _nextSpawn = _scheduler.Clock + mode.SpawnInterval;
+            _nextSpawn = _scheduler.Clock + mode.SpawnInterval / Mathf.Lerp(1f, MaxDensityScale, Mathf.Clamp01(_player.DistanceMeters / DensityRampMeters));
             int count = _random.Next(mode.Count.x, mode.Count.y + 1);
             for(int i = 0; i < count && _spawned.Count < _maxAlive; i++) TrySpawn();
         }
@@ -150,16 +155,23 @@ public sealed class TrackObstacleSpawner : MonoBehaviour
     private int ChooseType()
     {
         double total = 0d;
-        for(int i = 0; i < _obstacles.Length; i++) if(TypeAvailable(i)) total += _obstacles[i].Weight;
+        for(int i = 0; i < _obstacles.Length; i++) if(TypeAvailable(i)) total += WeightOf(i);
         if(total <= 0d) return -1;
         double value = _random.NextDouble() * total;
         for(int i = 0; i < _obstacles.Length; i++)
         {
-            if(!TypeAvailable(i) || _obstacles[i].Weight <= 0f) continue;
-            value -= _obstacles[i].Weight;
+            if(!TypeAvailable(i) || WeightOf(i) <= 0f) continue;
+            value -= WeightOf(i);
             if(value < 0d) return i;
         }
         return -1;
+    }
+
+    private float WeightOf(int index)
+    {
+        float weight = _obstacles[index].Weight;
+        if(_templates[index] is not CyclistObstacle) return weight;
+        return weight * Mathf.Lerp(CyclistWeightStart, 1f, Mathf.Clamp01(_player.DistanceMeters / DensityRampMeters));
     }
 
     private void TrySpawn()
@@ -187,7 +199,7 @@ public sealed class TrackObstacleSpawner : MonoBehaviour
                 placement = new MovementPathPosition(distance, _track.GetLaneOffset(lane));
             }
 
-            if(!_safety.CanSpawn(prefab, placement, playerPosition, _reactionTime, _player.LaneChangeSpeed, _player.ForwardSpeedLimit))
+            if(!_safety.CanSpawn(prefab, placement, playerPosition, _reactionTime, _player.LaneChangeSpeed, _player.SpeedCeiling))
             {
                 if(prefab is StrayFootballObstacle) break;
                 continue;

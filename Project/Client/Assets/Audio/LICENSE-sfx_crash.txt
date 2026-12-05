@@ -1,0 +1,11 @@
+sfx_crash.ogg - metal impact with a swoosh
+
+Source file: "metal crash 2.wav"
+Source page: https://freesound.org/people/AuDRoger/sounds/471192/
+Author: AuDRoger
+License: CC0 1.0 Universal (Public Domain Dedication)
+License URL: https://creativecommons.org/publicdomain/zero/1.0/
+Edit: the original upload needs a freesound account, so the public HQ preview mp3 was used. First 1.20 s of the recording used. A whoosh layer was synthesised with
+ffmpeg: anoisesrc pink noise, highpass 700 Hz, lowpass 5.2 kHz, exponential fades, +9 dB,
+delayed 230 ms ahead of the impact. Layers mixed with amix. Re-encoded to pure Ogg Vorbis
+with ffmpeg libvorbis q5, 44.1 kHz mono, peak -3 dB.
