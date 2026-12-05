@@ -138,6 +138,7 @@ public class Player : MonoBehaviour, IHurt
         _animation.SetFloat("Vert", Mathf.Clamp(forward, -1f, 1f));
         _animation.SetFloat("Hor", Mathf.Clamp(lateral, -1f, 1f));
         _animation.SetBool("IsJump", !_controller.isGrounded);
+        _animation.SetBool("Running", !_waitingToStart);
     }
 
     private void OnDisable()

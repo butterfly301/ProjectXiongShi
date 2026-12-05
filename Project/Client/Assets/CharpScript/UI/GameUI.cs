@@ -1,4 +1,5 @@
 using System;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -18,6 +19,7 @@ public class GameUI : MonoBehaviour
     [SerializeField] private Button _startButton;
 
     private GameState _state;
+    private Tween _startBreath;
 
     internal event Action ThrowRequested;
     internal event Action StartRequested;
@@ -41,10 +43,16 @@ public class GameUI : MonoBehaviour
         _topBar.SetActive(false);
         _throwButton.gameObject.SetActive(false);
         SetThrowAvailable(false);
+        _startButton.transform.localScale = Vector3.one;
+        _startBreath?.Kill();
+        _startBreath = _startButton.transform.DOScale(1.07f, 0.85f).SetEase(Ease.InOutSine).SetLoops(-1, LoopType.Yoyo);
     }
 
     private void OnDisable()
     {
+        _startBreath?.Kill();
+        _startBreath = null;
+        _startButton.transform.localScale = Vector3.one;
         _state.MetersChanged -= OnMetersChanged;
         _state.ThrowCountChanged -= OnThrowCountChanged;
         _state.HealthChanged -= OnHealthChanged;
@@ -58,6 +66,9 @@ public class GameUI : MonoBehaviour
 
     private void OnStartButtonClicked()
     {
+        _startBreath?.Kill();
+        _startBreath = null;
+        _startButton.transform.localScale = Vector3.one;
         _startOverlay.SetActive(false);
         _topBar.SetActive(true);
         _throwButton.gameObject.SetActive(true);
