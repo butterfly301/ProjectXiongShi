@@ -1,0 +1,7 @@
+Award stinger for the certificate screen.
+
+Layers:
+- Pop: "Confetti Pop" from creatorassets.com/audio/confetti-pop, CC0 1.0 public domain
+- Chord: synthesised here with ffmpeg, C major chord C5-E5-G5-C6 with exponential decay
+
+Result is 2.7 seconds, pop at 0 s and chord fading in at 0.1 s.
