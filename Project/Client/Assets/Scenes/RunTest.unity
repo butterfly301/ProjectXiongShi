@@ -13477,11 +13477,6 @@ PrefabInstance:
       propertyPath: m_sharedMaterial
       value: 
       objectReference: {fileID: 243452206}
-    - target: {fileID: 2440468093429887575, guid: b5ef6477aea672d41be7eede7b499eda,
-        type: 3}
-      propertyPath: m_sharedMaterial
-      value: 
-      objectReference: {fileID: 243452206}
     - target: {fileID: 3036694235583020438, guid: b5ef6477aea672d41be7eede7b499eda,
         type: 3}
       propertyPath: m_sharedMaterial
@@ -13597,11 +13592,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5627587096309280537, guid: b5ef6477aea672d41be7eede7b499eda,
-        type: 3}
-      propertyPath: m_sharedMaterial
-      value: 
-      objectReference: {fileID: 243452206}
     - target: {fileID: 7126744728519445098, guid: b5ef6477aea672d41be7eede7b499eda,
         type: 3}
       propertyPath: m_sharedMaterial

@@ -106,10 +106,8 @@ public class GameUI : MonoBehaviour
     private void OnRunEnded()
     {
         _resultBody.text = "兹授予 <b>雄狮哥</b> 同学：" + System.Environment.NewLine
-            + "在福建师范大学操场校园跑整治行动中，累计奔跑 <b>" + Mathf.FloorToInt(_state.Meters)
-            + "</b> 米，果断清理违规自行车 <b>" + _state.ThrowCount + "</b> 辆，特发此状，以资鼓励！";
-        SetThrowVisible(false);
-        _cheerSource.Play();
+            + "在福建师范大学操场校园跑整治行动中，累计奔跑 <color=#C81E1E><b>" + Mathf.FloorToInt(_state.Meters)
+            + "</b></color> 米，果断清理违规自行车 <color=#C81E1E><b>" + _state.ThrowCount + "</b></color> 辆，特发此状，以资鼓励！";
         _resultPanel.SetActive(true);
     }
 
