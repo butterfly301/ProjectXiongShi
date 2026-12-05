@@ -4,6 +4,7 @@
 public static class AddressableKeys
 {
     public const string Environment_Poster_1_Png = "Assets/GameRes/2D/Poster/Environment_Poster_1.png";
+    public const string Cyclist_Controller = "Assets/GameRes/Animations/Cyclist.controller";
     public const string NpcMotion_Controller = "Assets/GameRes/Animations/NpcMotion.controller";
     public const string Player_Inputactions = "Assets/GameRes/Input/Player.inputactions";
     public const string GuardBoot_Mat = "Assets/GameRes/Materials/GuardBoot.mat";
@@ -32,6 +33,12 @@ public static class AddressableKeys
     public const string building_big_01_Glb = "Assets/GameRes/Models/CampusBuildings/building-big-01.glb";
     public const string building_large_01_Glb = "Assets/GameRes/Models/CampusBuildings/building-large-01.glb";
     public const string building_large_02_Glb = "Assets/GameRes/Models/CampusBuildings/building-large-02.glb";
+    public const string Cyclist_Fbx = "Assets/GameRes/Models/Characters/Cyclist.fbx";
+    public const string Cyclist_LICENSE_Txt = "Assets/GameRes/Models/Characters/Cyclist_LICENSE.txt";
+    public const string bicycle_body_basecolor_Jpg = "Assets/GameRes/Models/Characters/CyclistTextures/bicycle_body_basecolor.jpg";
+    public const string bicycle_body_metallic_Jpg = "Assets/GameRes/Models/Characters/CyclistTextures/bicycle_body_metallic.jpg";
+    public const string bicycle_body_normal_Jpg = "Assets/GameRes/Models/Characters/CyclistTextures/bicycle_body_normal.jpg";
+    public const string bicycle_body_roughness_Jpg = "Assets/GameRes/Models/Characters/CyclistTextures/bicycle_body_roughness.jpg";
     public const string Hairstyle_Long_001_Fbx = "Assets/GameRes/Models/Hairstyle_Long_001.fbx";
     public const string banana_peel_Glb = "Assets/GameRes/Models/Obstacles/banana-peel.glb";
     public const string football_Glb = "Assets/GameRes/Models/Obstacles/football.glb";
@@ -64,6 +71,7 @@ public static class AddressableKeys
     public const string npc_couple_male_Prefab = "Assets/GameRes/Prefabs/Characters/npc_couple_male.prefab";
     public const string npc_couple_male_b_Prefab = "Assets/GameRes/Prefabs/Characters/npc_couple_male_b.prefab";
     public const string npc_couple_male_c_Prefab = "Assets/GameRes/Prefabs/Characters/npc_couple_male_c.prefab";
+    public const string npc_cyclist_Prefab = "Assets/GameRes/Prefabs/Characters/npc_cyclist.prefab";
     public const string npc_running_student_Prefab = "Assets/GameRes/Prefabs/Characters/npc_running_student.prefab";
     public const string npc_running_student_b_Prefab = "Assets/GameRes/Prefabs/Characters/npc_running_student_b.prefab";
     public const string npc_running_student_c_Prefab = "Assets/GameRes/Prefabs/Characters/npc_running_student_c.prefab";
