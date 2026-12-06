@@ -83,7 +83,6 @@ public sealed class TrackObstacleSpawner : MonoBehaviour
             var root = PoolMgr.Instance.Prewarm(key, entry.MaxAlive);
             var prefab = root.GetComponent<Obstacle>();
             if(prefab == null || !(prefab is RunningStudentObstacle || prefab is WalkingCoupleObstacle || prefab is FallenLeavesObstacle || prefab is StrayFootballObstacle || prefab is CyclistObstacle) || prefab.transform.localScale != Vector3.one || !prefab.gameObject.activeSelf || !prefab.enabled) throw new InvalidOperationException("请使用启用且根节点缩放为1的五类障碍物预制体。");
-            for(int j = 0; j < i; j++) if(_templates[j] != null && _templates[j].GetType() == prefab.GetType()) throw new InvalidOperationException("每一种障碍物只能配置一项上限。");
             var shape = prefab.GetSpawnShape(_track);
             if(!(shape.HalfWidth > 0f && shape.HalfWidth < float.PositiveInfinity) || !(shape.HalfLength > 0f && shape.HalfLength < float.PositiveInfinity) || !(shape.Speed >= 0f && shape.Speed < float.PositiveInfinity)) throw new InvalidOperationException("障碍物占用尺寸或速度无效。");
             _poolKeys[i] = key; _templates[i] = prefab;
@@ -150,7 +149,7 @@ public sealed class TrackObstacleSpawner : MonoBehaviour
         }
     }
 
-    private bool TypeAvailable(int index) => _templates[index] != null && _alivePerType[index] < _obstacles[index].MaxAlive && TypeAliveCount(index) < _obstacles[index].MaxAlive;
+    private bool TypeAvailable(int index) => _templates[index] != null && _alivePerType[index] < _obstacles[index].MaxAlive;
 
     private int ChooseType()
     {

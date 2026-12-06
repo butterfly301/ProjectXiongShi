@@ -38,6 +38,10 @@ public static class AddressableKeys
     public const string building_large_02_Glb = "Assets/GameRes/Models/CampusBuildings/building-large-02.glb";
     public const string Cyclist_Fbx = "Assets/GameRes/Models/Characters/Cyclist.fbx";
     public const string Cyclist_LICENSE_Txt = "Assets/GameRes/Models/Characters/Cyclist_LICENSE.txt";
+    public const string CyclistPantsCharcoal_Mat = "Assets/GameRes/Models/Characters/CyclistMats/CyclistPantsCharcoal.mat";
+    public const string CyclistPantsNavy_Mat = "Assets/GameRes/Models/Characters/CyclistMats/CyclistPantsNavy.mat";
+    public const string CyclistShirtRed_Mat = "Assets/GameRes/Models/Characters/CyclistMats/CyclistShirtRed.mat";
+    public const string CyclistShirtYellow_Mat = "Assets/GameRes/Models/Characters/CyclistMats/CyclistShirtYellow.mat";
     public const string CyclistSkin_Mat = "Assets/GameRes/Models/Characters/CyclistSkin.mat";
     public const string bicycle_body_basecolor_Jpg = "Assets/GameRes/Models/Characters/CyclistTextures/bicycle_body_basecolor.jpg";
     public const string bicycle_body_metallic_Jpg = "Assets/GameRes/Models/Characters/CyclistTextures/bicycle_body_metallic.jpg";
@@ -70,6 +74,8 @@ public static class AddressableKeys
     public const string terrace_tier_Glb = "Assets/GameRes/Models/SportsField/terrace-tier.glb";
     public const string ChasingEnemy_Prefab = "Assets/GameRes/Prefabs/Characters/ChasingEnemy.prefab";
     public const string CyclistObstacle_Prefab = "Assets/GameRes/Prefabs/Characters/CyclistObstacle.prefab";
+    public const string CyclistObstacle_b_Prefab = "Assets/GameRes/Prefabs/Characters/CyclistObstacle_b.prefab";
+    public const string CyclistObstacle_c_Prefab = "Assets/GameRes/Prefabs/Characters/CyclistObstacle_c.prefab";
     public const string npc_couple_female_Prefab = "Assets/GameRes/Prefabs/Characters/npc_couple_female.prefab";
     public const string npc_couple_female_b_Prefab = "Assets/GameRes/Prefabs/Characters/npc_couple_female_b.prefab";
     public const string npc_couple_female_c_Prefab = "Assets/GameRes/Prefabs/Characters/npc_couple_female_c.prefab";

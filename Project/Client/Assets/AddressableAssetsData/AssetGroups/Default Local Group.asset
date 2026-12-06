@@ -27,6 +27,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 067097dcffe8ad643bd98be78629ebc2
+    m_Address: Assets/GameRes/Prefabs/Characters/CyclistObstacle_b.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 08fb41ce8efcd6e428a1cefaf23ae0a8
     m_Address: Assets/GameRes/Models/Characters/CyclistTextures/bicycle_body_normal.jpg
     m_ReadOnly: 0
@@ -39,6 +44,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 0a21285577ada5f429274b5c7d757b60
     m_Address: Assets/GameRes/Models/CampusBuildings/building-large-01.glb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0a2b5a084b2d2104f99763f0b539b6d8
+    m_Address: Assets/GameRes/Prefabs/Characters/CyclistObstacle_c.prefab
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -142,6 +152,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3631191eb84e9274cb9fe2e3c4e78abd
+    m_Address: Assets/GameRes/Models/Characters/CyclistMats/CyclistPantsNavy.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 39766f29bb980d24e8602891ad03d302
     m_Address: Assets/GameRes/Prefabs/SportsField/Dugout.prefab
     m_ReadOnly: 0
@@ -162,8 +177,18 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4078c8fb41ff15e44b72a90d4634a52d
+    m_Address: Assets/GameRes/Models/Characters/CyclistMats/CyclistShirtYellow.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 449f2fc36ab81eb4693dca132c701295
     m_Address: Assets/GameRes/Materials/Palette_-0278.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 46b5069678c2dc647ac5e48aae79647b
+    m_Address: Assets/GameRes/Models/Characters/CyclistMats/CyclistPantsCharcoal.mat
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -534,6 +559,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: df538fb83dd276c4d9b3cdb988effcaa
     m_Address: Assets/GameRes/Materials/PosterBoardPoster.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e0a99907c650af340acb768bc239bb76
+    m_Address: Assets/GameRes/Models/Characters/CyclistMats/CyclistShirtRed.mat
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
