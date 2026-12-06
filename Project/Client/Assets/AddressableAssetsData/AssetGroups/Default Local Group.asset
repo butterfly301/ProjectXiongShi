@@ -102,6 +102,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1de657f0303628149b318d8d50b6dc8f
+    m_Address: Assets/GameRes/Prefabs/Characters/CyclistObstacle_f.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1e257df3dca4bb847a1f1ad4321337e8
     m_Address: Assets/GameRes/Prefabs/Characters/WalkingCoupleObstacle.prefab
     m_ReadOnly: 0
@@ -174,6 +179,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3f202192c090cff42a6168743ee309ea
     m_Address: Assets/GameRes/RunTestTrack/LaneWhite.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3fcca422830a12f49b7738261d40aa1a
+    m_Address: Assets/GameRes/Prefabs/Characters/CyclistObstacle_f2.prefab
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -297,6 +307,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6a42bdc259e6a87429795c33ba00e7a9
+    m_Address: Assets/GameRes/Models/Characters/CyclistMats/CyclistSkinWarm.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6d679031a39f7ef4b8b7faca8f0841af
     m_Address: Assets/GameRes/Prefabs/Characters/npc_security_guard.prefab
     m_ReadOnly: 0
@@ -354,6 +369,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7829e4e9c33c64d41807718ccd0a0ec4
     m_Address: Assets/GameRes/Materials/GuardNavy.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 795e2b5296e800e4b8e25065bcf9e746
+    m_Address: Assets/GameRes/Models/Characters/CyclistMats/CyclistTopMint.mat
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -437,6 +457,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b026bbfc04c78d74fa55603d7d6bf52d
+    m_Address: Assets/GameRes/Models/Characters/CyclistMats/CyclistPantsKhaki.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b04e55a13ee4c234b81328cfbb751d62
     m_Address: Assets/GameRes/Materials/GuardPants.mat
     m_ReadOnly: 0
@@ -479,6 +504,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: bf502df7db77ca24d88d2122bdc6dc2e
     m_Address: Assets/GameRes/Materials/Obstacles/LeafPile_Amber.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c18bfe5759c3c42458481236b6838acb
+    m_Address: Assets/GameRes/Models/Characters/CyclistMats/CyclistTopLavender.mat
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -582,8 +612,28 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f0a9d2e1b1cd54442acf7ffa6372b5ad
+    m_Address: Assets/GameRes/Models/Characters/CyclistMats/CyclistSkinLight.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f181772c90b667f459e37ba063d93704
+    m_Address: Assets/GameRes/Prefabs/Characters/CyclistObstacle_f3.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f3ca125aa4528954eb5f1e8812b104eb
+    m_Address: Assets/GameRes/Models/Characters/CyclistMats/CyclistPantsDark.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f47ad6b06ba2d1e409984e98b4845b33
     m_Address: Assets/GameRes/Models/Characters/Cyclist.fbx
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f49e2716ff953f2439dc3278ff5690cf
+    m_Address: Assets/GameRes/Models/Characters/CyclistMats/CyclistTopPink.mat
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -599,6 +649,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f8d48759beb72ed4a89e4a72c7d3e578
     m_Address: Assets/GameRes/Input/Player.inputactions
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f9e6ccdfb5f4b3546939c3631aabf7b4
+    m_Address: Assets/GameRes/Models/Characters/CyclistMats/CyclistPantsDenim.mat
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

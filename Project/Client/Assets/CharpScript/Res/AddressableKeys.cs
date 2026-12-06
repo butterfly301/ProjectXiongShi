@@ -39,9 +39,17 @@ public static class AddressableKeys
     public const string Cyclist_Fbx = "Assets/GameRes/Models/Characters/Cyclist.fbx";
     public const string Cyclist_LICENSE_Txt = "Assets/GameRes/Models/Characters/Cyclist_LICENSE.txt";
     public const string CyclistPantsCharcoal_Mat = "Assets/GameRes/Models/Characters/CyclistMats/CyclistPantsCharcoal.mat";
+    public const string CyclistPantsDark_Mat = "Assets/GameRes/Models/Characters/CyclistMats/CyclistPantsDark.mat";
+    public const string CyclistPantsDenim_Mat = "Assets/GameRes/Models/Characters/CyclistMats/CyclistPantsDenim.mat";
+    public const string CyclistPantsKhaki_Mat = "Assets/GameRes/Models/Characters/CyclistMats/CyclistPantsKhaki.mat";
     public const string CyclistPantsNavy_Mat = "Assets/GameRes/Models/Characters/CyclistMats/CyclistPantsNavy.mat";
     public const string CyclistShirtRed_Mat = "Assets/GameRes/Models/Characters/CyclistMats/CyclistShirtRed.mat";
     public const string CyclistShirtYellow_Mat = "Assets/GameRes/Models/Characters/CyclistMats/CyclistShirtYellow.mat";
+    public const string CyclistSkinLight_Mat = "Assets/GameRes/Models/Characters/CyclistMats/CyclistSkinLight.mat";
+    public const string CyclistSkinWarm_Mat = "Assets/GameRes/Models/Characters/CyclistMats/CyclistSkinWarm.mat";
+    public const string CyclistTopLavender_Mat = "Assets/GameRes/Models/Characters/CyclistMats/CyclistTopLavender.mat";
+    public const string CyclistTopMint_Mat = "Assets/GameRes/Models/Characters/CyclistMats/CyclistTopMint.mat";
+    public const string CyclistTopPink_Mat = "Assets/GameRes/Models/Characters/CyclistMats/CyclistTopPink.mat";
     public const string CyclistSkin_Mat = "Assets/GameRes/Models/Characters/CyclistSkin.mat";
     public const string bicycle_body_basecolor_Jpg = "Assets/GameRes/Models/Characters/CyclistTextures/bicycle_body_basecolor.jpg";
     public const string bicycle_body_metallic_Jpg = "Assets/GameRes/Models/Characters/CyclistTextures/bicycle_body_metallic.jpg";
@@ -76,6 +84,9 @@ public static class AddressableKeys
     public const string CyclistObstacle_Prefab = "Assets/GameRes/Prefabs/Characters/CyclistObstacle.prefab";
     public const string CyclistObstacle_b_Prefab = "Assets/GameRes/Prefabs/Characters/CyclistObstacle_b.prefab";
     public const string CyclistObstacle_c_Prefab = "Assets/GameRes/Prefabs/Characters/CyclistObstacle_c.prefab";
+    public const string CyclistObstacle_f_Prefab = "Assets/GameRes/Prefabs/Characters/CyclistObstacle_f.prefab";
+    public const string CyclistObstacle_f2_Prefab = "Assets/GameRes/Prefabs/Characters/CyclistObstacle_f2.prefab";
+    public const string CyclistObstacle_f3_Prefab = "Assets/GameRes/Prefabs/Characters/CyclistObstacle_f3.prefab";
     public const string npc_couple_female_Prefab = "Assets/GameRes/Prefabs/Characters/npc_couple_female.prefab";
     public const string npc_couple_female_b_Prefab = "Assets/GameRes/Prefabs/Characters/npc_couple_female_b.prefab";
     public const string npc_couple_female_c_Prefab = "Assets/GameRes/Prefabs/Characters/npc_couple_female_c.prefab";

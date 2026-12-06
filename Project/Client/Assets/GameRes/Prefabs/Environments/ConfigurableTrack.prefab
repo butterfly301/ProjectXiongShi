@@ -2791,6 +2791,27 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     Weight: 15
     MaxAlive: 2
+  - Prefab:
+      m_AssetGUID: 1de657f0303628149b318d8d50b6dc8f
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    Weight: 15
+    MaxAlive: 2
+  - Prefab:
+      m_AssetGUID: 3fcca422830a12f49b7738261d40aa1a
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    Weight: 15
+    MaxAlive: 2
+  - Prefab:
+      m_AssetGUID: f181772c90b667f459e37ba063d93704
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    Weight: 15
+    MaxAlive: 2
   _sparse:
     Enabled: 1
     BaseChance: 20
