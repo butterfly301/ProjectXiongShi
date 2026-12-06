@@ -14,12 +14,10 @@ public class Player : MonoBehaviour, IHurt
         Speed = 5f,
         Acceleration = 10f,
         Deceleration = 15f,
-        JumpForce = 5f,
         Gravity = 9.81f
     };
     [SerializeField] private string _moveLeftActionName = "Player/MoveLeft";
     [SerializeField] private string _moveRightActionName = "Player/MoveRight";
-    [SerializeField] private string _jumpForwardActionName = "Player/JumpForward";
     [SerializeField] private float _hurtDuration = 1.3f;
     [SerializeField] private AudioSource _sfxSource;
     [SerializeField] private AudioClip _whooshClip;
@@ -42,7 +40,6 @@ public class Player : MonoBehaviour, IHurt
     public float ForwardSpeedLimit => Mathf.Abs(_moveConfig.Speed);
     public float SpeedCeiling => Mathf.Abs(_moveConfig.Speed) * PlayerMove.MaxSpeedScale;
     internal float ForwardSpeed => IsPaused ? 0f : Mathf.Max(0f, Vector3.Dot(_controller.velocity, transform.forward));
-    public bool IsGrounded => _controller.isGrounded;
     public float LaneChangeSpeed => Mathf.Abs(_moveConfig.Speed);
     public float CollisionRadius => _controller.radius * Mathf.Max(Mathf.Abs(transform.lossyScale.x), Mathf.Abs(transform.lossyScale.z));
     public Vector3 HeadPosition => _head.TransformPoint(_headOffset);
@@ -53,13 +50,12 @@ public class Player : MonoBehaviour, IHurt
         if(_initialized)
             throw new InvalidOperationException("Player 已启动。");
 
-        _input = new PlayerInput(InputMgr.Instance, _moveLeftActionName, _moveRightActionName, _jumpForwardActionName);
+        _input = new PlayerInput(InputMgr.Instance, _moveLeftActionName, _moveRightActionName);
         _move = new PlayerMove(_controller, _moveConfig, movementPath);
         _animation.Anim.applyRootMotion = false;
         _animation.Anim.keepAnimatorStateOnDisable = true;
         _mechine = new StateMechine();
-        _mechine.AddState(new PlayerMoveState(_mechine, _move, _input, _controller, _moveConfig));
-        _mechine.AddState(new PlayerJumpState(_mechine, _move, _input, _controller, _moveConfig));
+        _mechine.AddState(new PlayerMoveState(_move, _input, _controller, _moveConfig));
         _mechine.AddState(new PlayerHurtState(_mechine, _move, _controller, _hurtDuration));
         _mechine.Init<PlayerMoveState>();
 
@@ -85,7 +81,7 @@ public class Player : MonoBehaviour, IHurt
         position = default; ground = default; forward = default;
         if(!_initialized || !isActiveAndEnabled) return false;
         var hurt = _mechine.CurrentState as PlayerHurtState;
-        return _move.TryPredict(seconds, _effects, _mechine.CurrentState is PlayerJumpState, hurt != null ? hurt.RemainingTime : -1f, out position, out ground, out forward);
+        return _move.TryPredict(seconds, _effects, hurt != null ? hurt.RemainingTime : -1f, out position, out ground, out forward);
     }
 
     // InputMgr 首次访问时完成初始化，外部需在 Player 停用后销毁输入管理器。
@@ -121,7 +117,7 @@ public class Player : MonoBehaviour, IHurt
         float previousDistance = _move.DistanceMeters;
         _move.SpeedMultiplier = SpeedMultiplier;
         _input.PollPointer();
-        if(_input.LaneChange != 0 || _input.JumpRequested) _sfxSource.PlayOneShot(_whooshClip);
+        if(_input.LaneChange != 0) _sfxSource.PlayOneShot(_whooshClip);
         if(IsPaused)
             _move.Hold();
         else
@@ -136,14 +132,13 @@ public class Player : MonoBehaviour, IHurt
     private void UpdateAnimation()
     {
         // TODO: 动画模块提供道歉动作和眩晕表现后，在这里接入。
-        // State 走跑混合，Vert 与 Hor 决定方向，IsJump 起跳与落地。
+        // State 走跑混合，Vert 与 Hor 决定方向。
         Vector3 velocity = _controller.velocity;
         float forward = Vector3.Dot(velocity, transform.forward) / _moveConfig.Speed;
         float lateral = Vector3.Dot(velocity, transform.right) / _moveConfig.Speed;
         _animation.SetFloat("State", Mathf.Clamp01(forward));
         _animation.SetFloat("Vert", Mathf.Clamp(forward, -1f, 1f));
         _animation.SetFloat("Hor", Mathf.Clamp(lateral, -1f, 1f));
-        _animation.SetBool("IsJump", !_controller.isGrounded);
         _animation.SetBool("Running", !_held);
     }
 

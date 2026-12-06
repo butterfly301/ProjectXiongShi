@@ -11,9 +11,6 @@ public struct PlayerMoveConfig
     public float Acceleration;
     public float Deceleration;
 
-    // 起跳时的垂直速度。
-    public float JumpForce;
-
     // 重力加速度，使用正值。
     public float Gravity;
 }
@@ -138,18 +135,12 @@ public class PlayerMove
         Move(verticalVelocity);
     }
 
-    public void Jump()
-    {
-        _velocity.z = _config.Speed * SpeedScale;
-        Move(_config.JumpForce);
-    }
-
     private float NextForwardSpeed(float speed, bool stopping, float deltaTime)
     {
         return Mathf.MoveTowards(speed, stopping ? 0f : _config.Speed * SpeedScale, (stopping ? _config.Deceleration : _config.Acceleration) * deltaTime);
     }
 
-    public bool TryPredict(float seconds, RunnerEffects effects, bool jumping, float hurtRemaining, out MovementPathPosition position, out Vector3 ground, out Vector3 forward)
+    public bool TryPredict(float seconds, RunnerEffects effects, float hurtRemaining, out MovementPathPosition position, out Vector3 ground, out Vector3 forward)
     {
         position = _pathPosition; ground = default; forward = default;
         if(_movementPath == null || !(seconds >= 0f && seconds <= 10f)) return false;
@@ -173,11 +164,8 @@ public class PlayerMove
                 speed = NextForwardSpeed(speed, !recover, step);
                 vertical = grounded ? PlayerMoveConfig.GroundedVelocity : vertical - _config.Gravity * step;
             }
-            else if(jumping && !(grounded && vertical <= 0f))
-                vertical -= _config.Gravity * step;
             else
             {
-                jumping = false;
                 speed = NextForwardSpeed(speed, false, step);
                 vertical = grounded ? PlayerMoveConfig.GroundedVelocity : vertical - _config.Gravity * step;
             }

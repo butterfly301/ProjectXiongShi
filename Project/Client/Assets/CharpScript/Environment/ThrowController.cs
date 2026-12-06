@@ -25,7 +25,7 @@ internal sealed class ThrowController
 
     public void Tick()
     {
-        _target = GameState.Instance.IsRunning && _player.IsGrounded ? FindTarget() : null;
+        _target = GameState.Instance.IsRunning ? FindTarget() : null;
 
         bool available = _target != null;
         if(_available == available) return;

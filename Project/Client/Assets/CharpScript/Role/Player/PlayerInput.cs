@@ -9,40 +9,34 @@ public class PlayerInput
     private readonly InputMgr _input;
     private readonly string _moveLeftActionName;
     private readonly string _moveRightActionName;
-    private readonly string _jumpForwardActionName;
     private bool _dragging;
     private float _dragStartX;
 
     public int LaneChange { get; private set; }
-    public bool JumpRequested { get; private set; }
 
-    public PlayerInput(InputMgr input, string moveLeftActionName, string moveRightActionName, string jumpForwardActionName)
+    public PlayerInput(InputMgr input, string moveLeftActionName, string moveRightActionName)
     {
         _input = input;
         _moveLeftActionName = moveLeftActionName;
         _moveRightActionName = moveRightActionName;
-        _jumpForwardActionName = jumpForwardActionName;
     }
 
     public void Enable()
     {
         _input.Register(_moveLeftActionName, OnMoveLeft);
         _input.Register(_moveRightActionName, OnMoveRight);
-        _input.Register(_jumpForwardActionName, OnJumpForward);
     }
 
     public void Disable()
     {
         _input.Unregister(_moveLeftActionName, OnMoveLeft);
         _input.Unregister(_moveRightActionName, OnMoveRight);
-        _input.Unregister(_jumpForwardActionName, OnJumpForward);
         ClearFrameInput();
     }
 
     public void ClearFrameInput()
     {
         LaneChange = 0;
-        JumpRequested = false;
     }
 
     // 按下到抬起之间横向位移超过阈值，按方向换一道。鼠标与触屏都走 Pointer。
@@ -78,10 +72,5 @@ public class PlayerInput
     private void OnMoveRight(InputAction.CallbackContext context)
     {
         LaneChange++;
-    }
-
-    private void OnJumpForward(InputAction.CallbackContext context)
-    {
-        JumpRequested = true;
     }
 }

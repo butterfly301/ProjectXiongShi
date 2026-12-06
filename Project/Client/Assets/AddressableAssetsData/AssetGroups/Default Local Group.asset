@@ -442,6 +442,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c625126b770994347b886904306d695f
+    m_Address: Assets/GameRes/Prefabs/Characters/CyclistObstacle.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c8e3315ce28b1af4f8bee2ac22328c62
     m_Address: Assets/GameRes/RunTestTrack/SurroundGreen.mat
     m_ReadOnly: 0
