@@ -187,6 +187,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 503a4d44ea3c4894786c68e8cd8683a5
+    m_Address: Assets/GameRes/Models/Characters/CyclistSkin.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5205790d219d74a48ac1e362ab81a9e0
     m_Address: Assets/GameRes/Materials/ObstaclePlaceholders/FootballWarningRed.mat
     m_ReadOnly: 0

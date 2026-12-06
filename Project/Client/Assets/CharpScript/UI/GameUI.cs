@@ -73,6 +73,8 @@ public class GameUI : MonoBehaviour
         _topBar.SetActive(false);
         SetThrowVisible(false);
         SetThrowAvailable(false);
+        _bgmSource.volume = _bgmVolume;
+        _bgmSource.Play();
         _startButton.transform.localScale = Vector3.one;
         _startBreath?.Kill();
         _startBreath = _startButton.transform.DOScale(1.07f, 0.85f).SetEase(Ease.InOutSine).SetLoops(-1, LoopType.Yoyo);
@@ -127,7 +129,6 @@ public class GameUI : MonoBehaviour
         _startOverlay.SetActive(false);
         _topBar.SetActive(true);
         SetThrowVisible(true);
-        _bgmSource.Play();
         _footstepSource.Play();
         StartRequested?.Invoke();
     }

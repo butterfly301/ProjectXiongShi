@@ -35,6 +35,7 @@ public static class AddressableKeys
     public const string building_large_02_Glb = "Assets/GameRes/Models/CampusBuildings/building-large-02.glb";
     public const string Cyclist_Fbx = "Assets/GameRes/Models/Characters/Cyclist.fbx";
     public const string Cyclist_LICENSE_Txt = "Assets/GameRes/Models/Characters/Cyclist_LICENSE.txt";
+    public const string CyclistSkin_Mat = "Assets/GameRes/Models/Characters/CyclistSkin.mat";
     public const string bicycle_body_basecolor_Jpg = "Assets/GameRes/Models/Characters/CyclistTextures/bicycle_body_basecolor.jpg";
     public const string bicycle_body_metallic_Jpg = "Assets/GameRes/Models/Characters/CyclistTextures/bicycle_body_metallic.jpg";
     public const string bicycle_body_normal_Jpg = "Assets/GameRes/Models/Characters/CyclistTextures/bicycle_body_normal.jpg";
