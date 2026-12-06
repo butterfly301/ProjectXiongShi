@@ -28,6 +28,14 @@ public sealed class RunnerEffects : MonoBehaviour
     public bool PauseFor(float duration) => ExtendLock(ref _pauseUntil, duration);
     public bool StunFor(float duration) => ExtendLock(ref _stunUntil, duration);
 
+    // 再来一局时清空上一局遗留的眩晕与减速。
+    internal void ResetEffects()
+    {
+        _pauseUntil = 0f;
+        _stunUntil = 0f;
+        _slows.Clear();
+    }
+
     private bool ExtendLock(ref float until, float duration)
     {
         if(!isActiveAndEnabled || !ValidDuration(duration)) return false;

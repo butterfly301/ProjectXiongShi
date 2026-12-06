@@ -12,7 +12,7 @@ public sealed class RunningStudentObstacle : NpcObstacle
     private float _pauseUntil;
     private bool _playerHit;
     public bool IsPaused => Initialized && _states.CurrentState is RunningStudentPausedState;
-    public override float CurrentSpeed => IsPaused ? 0f : _speed;
+    public override float CurrentSpeed => Thrown || IsPaused ? 0f : _speed;
     protected override bool ConsumeTriggerOnHit => false;
     internal bool HasPauseElapsed => Time.time >= _pauseUntil;
     internal float PushLaneSpeed => _pushLaneSpeed;
@@ -46,6 +46,7 @@ public sealed class RunningStudentObstacle : NpcObstacle
 
     protected override void Step(float deltaTime)
     {
+        if(Thrown) return;
         _states.Update();
         if(!IsPaused || IsChangingLane) MoveAlongTrack(CurrentSpeed, deltaTime, _pushLaneSpeed);
     }
@@ -54,16 +55,10 @@ public sealed class RunningStudentObstacle : NpcObstacle
 
     public override bool IsThreatTo(RunnerEffects runner) => base.IsThreatTo(runner) && CanHit(runner);
 
-    protected override bool CanHit(RunnerEffects runner) => !_playerHit || runner.TryGetComponent<ChasingEnemy>(out _);
+    protected override bool CanHit(RunnerEffects runner) => !_playerHit;
 
     protected override void OnRunnerContact(RunnerEffects runner)
     {
-        if(runner.TryGetComponent<ChasingEnemy>(out var enemy))
-        {
-            enemy.OnStudentContact(this);
-            return;
-        }
-
         _playerHit = true;
         if(!runner.PauseFor(_collisionPauseDuration)) return;
 

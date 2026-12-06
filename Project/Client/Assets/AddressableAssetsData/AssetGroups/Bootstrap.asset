@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Bootstrap
+  m_EditorClassIdentifier: 
+  m_GroupName: Bootstrap
+  m_Data:
+    m_SerializedData: []
+  m_GUID: 74db715e13ec71a4db110e3947deda3d
+  m_SerializeEntries:
+  - m_GUID: f8d48759beb72ed4a89e4a72c7d3e578
+    m_Address: Assets/GameRes/Input/Player.inputactions
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: f28dbc1bd90d11e4f8efc6c7492e6c7d, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: f2e102fe46cd3d441b90c96de12082e4, type: 2}

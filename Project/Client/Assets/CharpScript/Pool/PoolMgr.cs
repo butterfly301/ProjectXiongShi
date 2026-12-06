@@ -6,6 +6,7 @@ using UnityEngine;
 public class PoolMgr : BaseInstance<PoolMgr>
 {
     private readonly Dictionary<string, Pool> _pools = new();
+    private readonly Dictionary<string, Task<Pool>> _pendingPools = new();
     private bool _clearing;
 
     public GameObject Get(string keyName, Transform parent = null)
@@ -20,6 +21,17 @@ public class PoolMgr : BaseInstance<PoolMgr>
         if(count < 0) throw new ArgumentOutOfRangeException(nameof(count));
         var pool = GetPool(keyName);
         pool.Prewarm(count);
+        return pool.Template;
+    }
+
+    /// <summary>异步加载模板，并按帧分批实例化；同一资源的并发预热共享一次加载。</summary>
+    public async Task<GameObject> PrewarmAsync(string keyName, int count, int instancesPerFrame = 2)
+    {
+        if(count < 0) throw new ArgumentOutOfRangeException(nameof(count));
+        if(instancesPerFrame < 1) throw new ArgumentOutOfRangeException(nameof(instancesPerFrame));
+
+        var pool = await GetPoolAsync(keyName);
+        await pool.PrewarmAsync(count, instancesPerFrame);
         return pool.Template;
     }
 
@@ -66,10 +78,42 @@ public class PoolMgr : BaseInstance<PoolMgr>
     {
         if (_clearing) throw new InvalidOperationException("对象池管理器正在清理。");
         if (_pools.TryGetValue(keyName, out var pool)) return pool;
+        if (_pendingPools.ContainsKey(keyName)) throw new InvalidOperationException("对象池正在异步创建，请等待预热完成后再同步取用。");
 
         pool = new Pool(keyName);
         _pools.Add(keyName, pool);
         return pool;
+    }
+
+    private async Task<Pool> GetPoolAsync(string keyName)
+    {
+        if(_clearing) throw new InvalidOperationException("对象池管理器正在清理。");
+        if(_pools.TryGetValue(keyName, out var pool)) return pool;
+        if(_pendingPools.TryGetValue(keyName, out var pending))
+        {
+            pool = await pending;
+            if(_clearing) throw new InvalidOperationException("对象池管理器正在清理。");
+            return pool;
+        }
+
+        var creation = Pool.CreateAsync(keyName);
+        _pendingPools.Add(keyName, creation);
+        try
+        {
+            pool = await creation;
+            if(_clearing)
+            {
+                await pool.DestroyAsync();
+                throw new InvalidOperationException("对象池管理器正在清理。");
+            }
+
+            _pools.Add(keyName, pool);
+            return pool;
+        }
+        finally
+        {
+            _pendingPools.Remove(keyName);
+        }
     }
 
     public Task RemovePoolAsync(string keyName)
@@ -99,8 +143,14 @@ public class PoolMgr : BaseInstance<PoolMgr>
         _clearing = true;
         try
         {
-            var pools = new List<Pool>(_pools.Values);
             var errors = new List<Exception>();
+            foreach(var pending in new List<Task<Pool>>(_pendingPools.Values))
+            {
+                try { await pending; }
+                catch(Exception error) { errors.Add(error); }
+            }
+
+            var pools = new List<Pool>(_pools.Values);
             foreach (var pool in pools)
             {
                 try
@@ -123,7 +173,7 @@ public class PoolMgr : BaseInstance<PoolMgr>
 
     public override void Destroy()
     {
-        if (_pools.Count != 0) throw new InvalidOperationException("销毁管理器前须先等待 ClearAsync 完成。");
+        if (_pools.Count != 0 || _pendingPools.Count != 0) throw new InvalidOperationException("销毁管理器前须先等待 ClearAsync 完成。");
 
         base.Destroy();
     }

@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEditor;
 using UnityEditor.AddressableAssets;
 using UnityEditor.AddressableAssets.Settings;
+using UnityEditor.AddressableAssets.Settings.GroupSchemas;
 using System.IO;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,6 +20,11 @@ namespace HotUpdate.Utility.Editor
         private static readonly string OutputPath = "Assets/CharpScript/Res/AddressableKeys.cs";
         private static readonly string AutoGenHeader = "// 此文件由 GameResAssetProcessor 自动生成\n// 请勿手动修改此文件\n";
         private static readonly string DefaultGroupName = "Default Local Group";
+        private static readonly string[] GroupNames =
+        {
+            DefaultGroupName, "Obstacles", "Environment", "UI", "Bootstrap", "Player", "Shared"
+        };
+        private const string BuiltInDataGroupName = "Built In Data";
         private static readonly string CachePath = "Library/GameResAssetProcessorCache.txt";
         private const int SequenceFrameMinCount = 10;
         private const string IgnoreMarkerFileName = ".ignore_addressable_keys";
@@ -97,6 +103,76 @@ namespace HotUpdate.Utility.Editor
             GenerateAddressableKeys();
         }
 
+        /// <summary>按资源用途整理 Addressables 本地分组，保持所有地址不变。</summary>
+        [MenuItem("Tools/规范 Addressable 分组")]
+        public static void RebalanceGroupsMenu()
+        {
+            var settings = AddressableAssetSettingsDefaultObject.Settings;
+            if(settings == null)
+            {
+                Debug.LogError("Addressable Asset Settings 未找到，无法整理分组");
+                return;
+            }
+
+            EnsureGroups(settings);
+            var groups = settings.groups.Where(g => g.Name != BuiltInDataGroupName).ToList();
+            int moved = 0;
+            foreach(var group in groups)
+            {
+                foreach(var entry in group.entries.ToList())
+                {
+                    string assetPath = AssetDatabase.GUIDToAssetPath(entry.guid);
+                    if(string.IsNullOrEmpty(assetPath) || !assetPath.StartsWith(GameResPath)) continue;
+
+                    string groupName = ResolveGroupName(assetPath);
+                    var target = settings.groups.FirstOrDefault(g => g.Name == groupName);
+                    if(target == null) continue;
+                    string address = entry.address;
+                    if(!ReferenceEquals(entry.parentGroup, target))
+                    {
+                        var movedEntry = settings.CreateOrMoveEntry(entry.guid, target);
+                        if(movedEntry != null && !string.IsNullOrEmpty(address)) movedEntry.SetAddress(address);
+                        moved++;
+                    }
+                }
+            }
+
+            AssetDatabase.SaveAssets();
+            Debug.Log($"Addressable 分组整理完成：移动 {moved} 个条目，地址保持不变");
+        }
+
+        private static void EnsureGroups(AddressableAssetSettings settings)
+        {
+            foreach(string name in GroupNames) GetOrCreateGroup(settings, name);
+        }
+
+        private static AddressableAssetGroup GetOrCreateGroup(AddressableAssetSettings settings, string name)
+        {
+            var group = settings.groups.FirstOrDefault(g => g.Name == name);
+            if(group == null) group = settings.CreateGroup(name, false, false, false, null);
+            var schema = group.GetSchema<BundledAssetGroupSchema>();
+            if(schema == null) schema = group.AddSchema<BundledAssetGroupSchema>();
+            schema.BundleMode = BundledAssetGroupSchema.BundlePackingMode.PackTogether;
+            schema.Compression = BundledAssetGroupSchema.BundleCompressionMode.LZ4;
+            schema.IncludeInBuild = true;
+            EditorUtility.SetDirty(schema);
+            EditorUtility.SetDirty(group);
+            return group;
+        }
+
+        private static string ResolveGroupName(string assetPath)
+        {
+            string path = (assetPath ?? string.Empty).Replace('\\', '/');
+            string lower = path.ToLowerInvariant();
+
+            if(lower.Contains("/ui/")) return "UI";
+            if(lower.StartsWith(GameResPath.ToLowerInvariant() + "/input/") || lower.EndsWith(".json") || lower.EndsWith(".bytes") || lower.EndsWith(".csv")) return "Bootstrap";
+            if(lower.Contains("/prefabs/characters/player.") || lower.Contains("/prefabs/models/") || lower.Contains("/animations/player.") || lower.Contains("/animations/throwarms.") || lower.Contains("/animations/upperbody.")) return "Player";
+            if(lower.Contains("obstacle") || lower.Contains("/prefabs/characters/npc_") || lower.Contains("/prefabs/created/fallenleaves") || lower.Contains("/prefabs/created/strayfootball")) return "Obstacles";
+            if(lower.Contains("/prefabs/sportsfield/") || lower.Contains("/prefabs/environments/") || lower.Contains("/prefabs/created/posterboard") || lower.Contains("/runtesttrack/") || lower.Contains("/2d/poster/")) return "Environment";
+            return "Shared";
+        }
+
         [MenuItem("Tools/清理 Addressable 中不存在的 GameRes 文件")]
         public static void CleanupMissingAddressableEntries()
         {
@@ -113,50 +189,44 @@ namespace HotUpdate.Utility.Editor
             }
 
             int removedCount = 0;
-            var group = settings.groups.FirstOrDefault(g => g.Name == DefaultGroupName);
-
-            if (group != null)
+            var groups = settings.groups.Where(g => g.Name != BuiltInDataGroupName).ToList();
+            if(groups.Count == 0)
             {
-                EditorUtility.DisplayProgressBar("清理 Addressable", "正在检查文件...", 0);
-
-                try
-                {
-                    var entriesToRemove = new List<AddressableAssetEntry>();
-
-                    foreach (var entry in group.entries)
-                    {
-                        var assetPath = AssetDatabase.GUIDToAssetPath(entry.guid);
-                        if (string.IsNullOrEmpty(assetPath) || !File.Exists(assetPath))
-                        {
-                            entriesToRemove.Add(entry);
-                        }
-                    }
-
-                    for (int i = 0; i < entriesToRemove.Count; i++)
-                    {
-                        float progress = (float)i / entriesToRemove.Count;
-                        EditorUtility.DisplayProgressBar("清理 Addressable", $"正在删除: {i + 1}/{entriesToRemove.Count}", progress);
-
-                        settings.RemoveAssetEntry(entriesToRemove[i].guid);
-                        removedCount++;
-                    }
-
-                    AssetDatabase.SaveAssets();
-
-                    EditorUtility.ClearProgressBar();
-                    Debug.Log($"清理完成：已删除 {removedCount} 个不存在的 Addressable 条目");
-                    EditorUtility.DisplayDialog("完成", $"已删除 {removedCount} 个不存在的 Addressable 条目", "确定");
-                }
-                catch (System.Exception e)
-                {
-                    EditorUtility.ClearProgressBar();
-                    Debug.LogError($"清理时出错: {e.Message}");
-                }
+                EditorUtility.DisplayDialog("完成", "未找到可清理的 Addressable 组", "确定");
+                return;
             }
-            else
+
+            EditorUtility.DisplayProgressBar("清理 Addressable", "正在检查文件...", 0);
+
+            try
+            {
+                var entriesToRemove = new List<AddressableAssetEntry>();
+
+                foreach(var group in groups)
+                foreach(var entry in group.entries.ToList())
+                {
+                    var assetPath = AssetDatabase.GUIDToAssetPath(entry.guid);
+                    if(string.IsNullOrEmpty(assetPath) || !assetPath.StartsWith(GameResPath) || !File.Exists(assetPath))
+                        entriesToRemove.Add(entry);
+                }
+
+                for(int i = 0; i < entriesToRemove.Count; i++)
+                {
+                    float progress = (float)i / entriesToRemove.Count;
+                    EditorUtility.DisplayProgressBar("清理 Addressable", $"正在删除: {i + 1}/{entriesToRemove.Count}", progress);
+                    settings.RemoveAssetEntry(entriesToRemove[i].guid);
+                    removedCount++;
+                }
+
+                AssetDatabase.SaveAssets();
+                EditorUtility.ClearProgressBar();
+                Debug.Log($"清理完成：已删除 {removedCount} 个不存在的 Addressable 条目");
+                EditorUtility.DisplayDialog("完成", $"已删除 {removedCount} 个不存在的 Addressable 条目", "确定");
+            }
+            catch(System.Exception e)
             {
                 EditorUtility.ClearProgressBar();
-                Debug.LogWarning("未找到默认 Addressable 组");
+                Debug.LogError($"清理时出错: {e.Message}");
             }
         }
 
@@ -207,18 +277,12 @@ namespace HotUpdate.Utility.Editor
                     float progress = (float)i / totalCount;
                     EditorUtility.DisplayProgressBar("添加到 Addressable", $"正在处理: {Path.GetFileName(assetPath)} ({i + 1}/{totalCount})", progress);
 
-                    // 检查是否已经存在
-                    var entry = settings.FindAssetEntry(assetPath);
-                    if (entry != null)
+                    // 已存在时也重新核对分组，避免后续导入把条目留在旧默认组。
+                    bool existed = settings.FindAssetEntry(assetPath) != null;
+                    if(AddToAddressable(assetPath))
                     {
-                        skippedCount++;
-                        continue;
-                    }
-
-                    // 添加到 Addressable
-                    if (AddToAddressable(assetPath))
-                    {
-                        processedCount++;
+                        if(existed) skippedCount++;
+                        else processedCount++;
                     }
                     else
                     {
@@ -449,7 +513,7 @@ namespace HotUpdate.Utility.Editor
         /// <summary>
         /// 将资产添加到 Addressable 系统
         /// </summary>
-        /// <returns>是否成功添加</returns>
+        /// <returns>是否确保资产已登记且位于目标分组</returns>
         private static bool AddToAddressable(string assetPath, bool showLog = false)
         {
             try
@@ -461,30 +525,28 @@ namespace HotUpdate.Utility.Editor
                     return false;
                 }
 
-                // 检查是否已经在 Addressable 中
-                var entry = settings.FindAssetEntry(assetPath);
-                if (entry != null)
-                {
-                    return false; // 已经存在，不需要添加
-                }
-
-                // 获取或创建默认组
-                var group = settings.groups.FirstOrDefault(g => g.Name == DefaultGroupName);
-                if (group == null)
-                {
-                    group = settings.CreateGroup(DefaultGroupName, false, false, false, null);
-                }
-
-                // 添加到 Addressable
                 var guid = AssetDatabase.AssetPathToGUID(assetPath);
-                if (!string.IsNullOrEmpty(guid))
+                if(string.IsNullOrEmpty(guid)) return false;
+
+                var group = GetOrCreateGroup(settings, ResolveGroupName(assetPath));
+                var entry = settings.FindAssetEntry(assetPath);
+                if(entry == null)
                 {
                     entry = settings.CreateOrMoveEntry(guid, group);
+                    if(entry == null) return false;
                     entry.SetAddress(assetPath);
-
-                    if (showLog) Debug.Log($"已添加到 Addressable: {assetPath}");
+                    if(showLog) Debug.Log($"已添加到 Addressable: {assetPath} -> {group.Name}");
                     return true;
                 }
+
+                if(!ReferenceEquals(entry.parentGroup, group))
+                {
+                    string address = entry.address;
+                    entry = settings.CreateOrMoveEntry(entry.guid, group);
+                    if(entry == null) return false;
+                    if(!string.IsNullOrEmpty(address)) entry.SetAddress(address);
+                }
+                return true;
             }
             catch (System.Exception e)
             {

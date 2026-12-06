@@ -69,6 +69,16 @@ public sealed class GameState : BaseInstance<GameState>
         ThrowCountChanged?.Invoke(ThrowCount);
     }
 
+    // 主动消耗生命值，不给无敌帧，也不允许把自己扣死。
+    internal bool TrySpendHealth(int amount)
+    {
+        if(!_running || Health <= amount) return false;
+
+        Health -= amount;
+        HealthChanged?.Invoke(Health);
+        return true;
+    }
+
     private void OnDistanceChanged(float distance)
     {
         Meters = distance;

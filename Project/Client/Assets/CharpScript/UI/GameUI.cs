@@ -46,6 +46,7 @@ public class GameUI : MonoBehaviour
     private float _bgmVolume;
     private int _shownHealth;
     private int _shownThrowCount;
+    private int _shownMeters = -1;
 
     internal event Action ThrowRequested;
     internal event Action StartRequested;
@@ -161,12 +162,19 @@ public class GameUI : MonoBehaviour
         _certificate.localScale = Vector3.one;
         _bgmSource.DOFade(_bgmVolume, 0.35f);
         _footstepSource.Play();
+        SetThrowVisible(true);
         RestartRequested?.Invoke();
     }
 
     private void OnThrowButtonClicked() => ThrowRequested?.Invoke();
 
-    private void OnMetersChanged(float meters) => _metersText.text = $"{Mathf.FloorToInt(meters)} m";
+    private void OnMetersChanged(float meters)
+    {
+        int value = Mathf.FloorToInt(meters);
+        if(value == _shownMeters) return;
+        _shownMeters = value;
+        _metersText.text = value + " m";
+    }
 
     private void OnThrowCountChanged(int count)
     {

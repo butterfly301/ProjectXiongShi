@@ -45,6 +45,21 @@ PrefabInstance:
       propertyPath: m_Name
       value: dugout-shelter
       objectReference: {fileID: 0}
+    - target: {fileID: 804720454128308380, guid: af511ee9b633b4e48bacd63d81333690,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2489237414138273988, guid: af511ee9b633b4e48bacd63d81333690,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2592772170680577826, guid: af511ee9b633b4e48bacd63d81333690,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 8285702657029743838, guid: af511ee9b633b4e48bacd63d81333690,
         type: 3}
       propertyPath: m_LocalPosition.x

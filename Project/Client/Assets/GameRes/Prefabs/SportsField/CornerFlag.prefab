@@ -40,6 +40,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5339627011525074298}
     m_Modifications:
+    - target: {fileID: -8222963852917041272, guid: 17d8e1b258bde984b98beb5f5949d3a9,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: -5536248308461431534, guid: 17d8e1b258bde984b98beb5f5949d3a9,
         type: 3}
       propertyPath: m_Name
@@ -94,6 +99,16 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1976145510539867916, guid: 17d8e1b258bde984b98beb5f5949d3a9,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7751190194031307287, guid: 17d8e1b258bde984b98beb5f5949d3a9,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

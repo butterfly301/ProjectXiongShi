@@ -2748,70 +2748,70 @@ MonoBehaviour:
       m_SubObjectType: 
       m_EditorAssetChanged: 0
     Weight: 28
-    MaxAlive: 8
+    MaxAlive: 5
   - Prefab:
       m_AssetGUID: 1e257df3dca4bb847a1f1ad4321337e8
       m_SubObjectName: 
       m_SubObjectType: 
       m_EditorAssetChanged: 0
     Weight: 8
-    MaxAlive: 4
+    MaxAlive: 2
   - Prefab:
       m_AssetGUID: 6164dc86494aa7048bdb72cac8aa3207
       m_SubObjectName: 
       m_SubObjectType: 
       m_EditorAssetChanged: 0
     Weight: 25
-    MaxAlive: 8
+    MaxAlive: 6
   - Prefab:
       m_AssetGUID: d3993dbb1f63a1149a9e9a3f01f215ed
       m_SubObjectName: 
       m_SubObjectType: 
       m_EditorAssetChanged: 0
     Weight: 12
-    MaxAlive: 4
+    MaxAlive: 2
   - Prefab:
       m_AssetGUID: c625126b770994347b886904306d695f
       m_SubObjectName: 
       m_SubObjectType: 
       m_EditorAssetChanged: 0
     Weight: 15
-    MaxAlive: 2
+    MaxAlive: 1
   - Prefab:
       m_AssetGUID: 067097dcffe8ad643bd98be78629ebc2
       m_SubObjectName: 
       m_SubObjectType: 
       m_EditorAssetChanged: 0
     Weight: 15
-    MaxAlive: 2
+    MaxAlive: 1
   - Prefab:
       m_AssetGUID: 0a2b5a084b2d2104f99763f0b539b6d8
       m_SubObjectName: 
       m_SubObjectType: 
       m_EditorAssetChanged: 0
     Weight: 15
-    MaxAlive: 2
+    MaxAlive: 1
   - Prefab:
       m_AssetGUID: 1de657f0303628149b318d8d50b6dc8f
       m_SubObjectName: 
       m_SubObjectType: 
       m_EditorAssetChanged: 0
     Weight: 15
-    MaxAlive: 2
+    MaxAlive: 1
   - Prefab:
       m_AssetGUID: 3fcca422830a12f49b7738261d40aa1a
       m_SubObjectName: 
       m_SubObjectType: 
       m_EditorAssetChanged: 0
     Weight: 15
-    MaxAlive: 2
+    MaxAlive: 1
   - Prefab:
       m_AssetGUID: f181772c90b667f459e37ba063d93704
       m_SubObjectName: 
       m_SubObjectType: 
       m_EditorAssetChanged: 0
     Weight: 15
-    MaxAlive: 2
+    MaxAlive: 1
   _sparse:
     Enabled: 1
     BaseChance: 20
@@ -2840,7 +2840,7 @@ MonoBehaviour:
   _spawnAhead: {x: 18, y: 32}
   _reactionTime: 0.6
   _safetyMargin: 0.1
-  _maxAlive: 24
+  _maxAlive: 12
   _maxLifetime: 30
   _placementAttempts: 12
   _useFixedSeed: 0

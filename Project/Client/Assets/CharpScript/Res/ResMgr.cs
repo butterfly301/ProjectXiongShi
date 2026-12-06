@@ -364,10 +364,8 @@ public class ResMgr : BaseInstance<ResMgr>
     {
         foreach (var item in resDic.Values) Addressables.Release(item.handle);
         resDic.Clear();
-        AssetBundle.UnloadAllAssetBundles(true);
-        Resources.UnloadUnusedAssets();
-        GC.Collect();
-        Debug.Log("ResMgr cleared all cached resources");
+        // 只释放本管理器持有的句柄；全局强卸 Bundle、同步清资源和强制 GC 会造成帧尖峰，并可能卸载仍在使用的资产。
+        Debug.Log("ResMgr released all cached resource handles");
     }
 
     #endregion

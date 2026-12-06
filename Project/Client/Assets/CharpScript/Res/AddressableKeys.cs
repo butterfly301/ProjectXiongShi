@@ -10,9 +10,6 @@ public static class AddressableKeys
     public const string ThrowArms_Fbx = "Assets/GameRes/Animations/ThrowArms.fbx";
     public const string UpperBody_Mask = "Assets/GameRes/Animations/UpperBody.mask";
     public const string Player_Inputactions = "Assets/GameRes/Input/Player.inputactions";
-    public const string GuardBoot_Mat = "Assets/GameRes/Materials/GuardBoot.mat";
-    public const string GuardNavy_Mat = "Assets/GameRes/Materials/GuardNavy.mat";
-    public const string GuardPants_Mat = "Assets/GameRes/Materials/GuardPants.mat";
     public const string FootballBlack_Mat = "Assets/GameRes/Materials/ObstaclePlaceholders/FootballBlack.mat";
     public const string FootballWarningRed_Mat = "Assets/GameRes/Materials/ObstaclePlaceholders/FootballWarningRed.mat";
     public const string FootballWarningRing_Asset = "Assets/GameRes/Materials/ObstaclePlaceholders/FootballWarningRing.asset";
@@ -80,7 +77,6 @@ public static class AddressableKeys
     public const string stand_roof_bay_Glb = "Assets/GameRes/Models/SportsField/stand-roof-bay.glb";
     public const string stand_stair_aisle_Glb = "Assets/GameRes/Models/SportsField/stand-stair-aisle.glb";
     public const string terrace_tier_Glb = "Assets/GameRes/Models/SportsField/terrace-tier.glb";
-    public const string ChasingEnemy_Prefab = "Assets/GameRes/Prefabs/Characters/ChasingEnemy.prefab";
     public const string CyclistObstacle_Prefab = "Assets/GameRes/Prefabs/Characters/CyclistObstacle.prefab";
     public const string CyclistObstacle_b_Prefab = "Assets/GameRes/Prefabs/Characters/CyclistObstacle_b.prefab";
     public const string CyclistObstacle_c_Prefab = "Assets/GameRes/Prefabs/Characters/CyclistObstacle_c.prefab";
@@ -97,7 +93,6 @@ public static class AddressableKeys
     public const string npc_running_student_Prefab = "Assets/GameRes/Prefabs/Characters/npc_running_student.prefab";
     public const string npc_running_student_b_Prefab = "Assets/GameRes/Prefabs/Characters/npc_running_student_b.prefab";
     public const string npc_running_student_c_Prefab = "Assets/GameRes/Prefabs/Characters/npc_running_student_c.prefab";
-    public const string npc_security_guard_Prefab = "Assets/GameRes/Prefabs/Characters/npc_security_guard.prefab";
     public const string Player_Prefab = "Assets/GameRes/Prefabs/Characters/Player.prefab";
     public const string RunningStudentObstacle_Prefab = "Assets/GameRes/Prefabs/Characters/RunningStudentObstacle.prefab";
     public const string WalkingCoupleObstacle_Prefab = "Assets/GameRes/Prefabs/Characters/WalkingCoupleObstacle.prefab";

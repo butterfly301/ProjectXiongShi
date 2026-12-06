@@ -40,10 +40,20 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6911977212258103922}
     m_Modifications:
+    - target: {fileID: -8007423782869470485, guid: 907501287f04ab340a65a0c80bff9baa,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: -6428968701967643835, guid: 907501287f04ab340a65a0c80bff9baa,
         type: 3}
       propertyPath: m_Name
       value: seated-stand-bay
+      objectReference: {fileID: 0}
+    - target: {fileID: -1479453223597135277, guid: 907501287f04ab340a65a0c80bff9baa,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 3368231895022157585, guid: 907501287f04ab340a65a0c80bff9baa,
         type: 3}
@@ -94,6 +104,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8587671508293643429, guid: 907501287f04ab340a65a0c80bff9baa,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -90,10 +90,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -5389903282349307900, guid: d643aab57e26ac446bb8aa0374939c90,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 496997744479703723, guid: d643aab57e26ac446bb8aa0374939c90,
         type: 3}
       propertyPath: m_Name
       value: floodlight-mast
+      objectReference: {fileID: 0}
+    - target: {fileID: 2336534663116613611, guid: d643aab57e26ac446bb8aa0374939c90,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4790397816114998288, guid: d643aab57e26ac446bb8aa0374939c90,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

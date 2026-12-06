@@ -45,6 +45,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: stand-rear-railing
       objectReference: {fileID: 0}
+    - target: {fileID: -7035143309538909911, guid: 80c5eefde2c34334db4e05994f04a270,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 6274961680143389775, guid: 80c5eefde2c34334db4e05994f04a270,
         type: 3}
       propertyPath: m_LocalPosition.x

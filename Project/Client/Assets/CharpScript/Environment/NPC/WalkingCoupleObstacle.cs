@@ -11,7 +11,7 @@ public sealed class WalkingCoupleObstacle : NpcObstacle
     private readonly StateMechine _states = new StateMechine();
 
     public bool IsEscaping => Initialized && _states.CurrentState is WalkingCoupleEscapeState;
-    public override float CurrentSpeed => IsEscaping ? _escapeSpeed : _speed;
+    public override float CurrentSpeed => Thrown ? 0f : IsEscaping ? _escapeSpeed : _speed;
     public int FirstLane => _lane;
     public override ObstacleSpawnShape GetSpawnShape(TrackPath track) => new ObstacleSpawnShape(2, track.LaneWidth * 0.5f, track.LaneWidth * 0.5f + 0.45f, 0.45f, _speed);
 
@@ -36,7 +36,11 @@ public sealed class WalkingCoupleObstacle : NpcObstacle
         _states.Init<WalkingCoupleWalkState>();
     }
 
-    protected override void Step(float deltaTime) => MoveAlongTrack(CurrentSpeed, deltaTime);
+    protected override void Step(float deltaTime)
+    {
+        if(Thrown) return;
+        MoveAlongTrack(CurrentSpeed, deltaTime);
+    }
 
     protected override void OnRunnerContact(RunnerEffects runner)
     {

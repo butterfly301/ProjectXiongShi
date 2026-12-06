@@ -9,7 +9,9 @@ public class Obstacle : MonoBehaviour, IPool
     [SerializeField] protected TrackPath _track;
     [SerializeField, Tooltip("留空时使用 MainCamera，不受 Scene 视图影响。")] protected Camera _viewCamera;
     [SerializeField, Min(0f), Tooltip("首次可见后，连续离开视锥达到延时才回收；未入池实例销毁。")] protected float _outOfViewDelay = 3f;
-    private readonly Plane[] _frustumPlanes = new Plane[6];
+    private static readonly Plane[] ActivePlanes = new Plane[6];
+    private static Camera ActivePlaneCamera;
+    private static int ActivePlaneFrame = -1;
     private Renderer[] _renderers;
     protected Rigidbody _body;
     protected Collider _trigger;
@@ -19,6 +21,9 @@ public class Obstacle : MonoBehaviour, IPool
     private bool _initializePending;
     private bool _hasBeenSeen;
     private float _invisibleTime;
+    private const float VisibilityCheckInterval = 0.25f;
+    private float _lastVisibilityCheck;
+    private float _nextVisibilityCheck;
     private bool _pooledInstance;
     private TrackObstacleSpawner _spawnOwner;
     private bool _recycling;
@@ -84,6 +89,7 @@ public class Obstacle : MonoBehaviour, IPool
     {
         Initialized = false; _initializePending = false;
         _hasBeenSeen = false; _invisibleTime = 0f;
+        ResetVisibilityCheckSchedule();
         _track = null; _viewCamera = null; _pathPosition = default; _lane = 0; _heightOffset = 0f;
         if(_trigger != null) _trigger.enabled = false;
         ActiveInstances.Remove(this);
@@ -124,6 +130,7 @@ public class Obstacle : MonoBehaviour, IPool
         _heightOffset = transform.position.y - ground.y;
         PlaceOnTrack(_pathPosition.Offset);
         _hasBeenSeen = false; _invisibleTime = 0f;
+        ResetVisibilityCheckSchedule();
         OnInitialized();
         Initialized = true; _initializePending = false;
     }
@@ -168,23 +175,46 @@ public class Obstacle : MonoBehaviour, IPool
     protected void LateUpdate()
     {
         if(!Initialized || !VisibilityCleanupEnabled || _viewCamera == null || !_viewCamera.isActiveAndEnabled) return;
+        float now = Time.time;
+        if(now < _nextVisibilityCheck) return;
+        float elapsed = now - _lastVisibilityCheck;
+        _lastVisibilityCheck = now;
+        _nextVisibilityCheck = now + VisibilityCheckInterval;
         if(IsInPlayerView()) { _hasBeenSeen = true; _invisibleTime = 0f; return; }
         if(!_hasBeenSeen) return;
-        _invisibleTime += Time.deltaTime;
+        _invisibleTime += elapsed;
         if(_invisibleTime >= _outOfViewDelay) Recycle();
+    }
+
+    private void ResetVisibilityCheckSchedule()
+    {
+        _lastVisibilityCheck = Time.time;
+        float phase = ((uint)GetInstanceID() & 7u) * (VisibilityCheckInterval / 8f);
+        _nextVisibilityCheck = Time.time + phase;
     }
 
     protected bool IsInPlayerView()
     {
-        GeometryUtility.CalculateFrustumPlanes(_viewCamera, _frustumPlanes);
+        Plane[] planes = GetFrustumPlanes(_viewCamera);
         if(_renderers.Length == 0)
         {
             var bounds = _trigger.enabled ? _trigger.bounds : new Bounds(transform.position, Vector3.zero);
-            return GeometryUtility.TestPlanesAABB(_frustumPlanes, bounds);
+            return GeometryUtility.TestPlanesAABB(planes, bounds);
         }
         foreach(var renderer in _renderers)
-            if(renderer != null && renderer.enabled && renderer.gameObject.activeInHierarchy && (_viewCamera.cullingMask & (1 << renderer.gameObject.layer)) != 0 && GeometryUtility.TestPlanesAABB(_frustumPlanes, renderer.bounds)) return true;
+            if(renderer != null && renderer.enabled && renderer.gameObject.activeInHierarchy && (_viewCamera.cullingMask & (1 << renderer.gameObject.layer)) != 0 && GeometryUtility.TestPlanesAABB(planes, renderer.bounds)) return true;
         return false;
+    }
+
+    private static Plane[] GetFrustumPlanes(Camera camera)
+    {
+        if(ActivePlaneFrame != Time.frameCount || !ReferenceEquals(ActivePlaneCamera, camera))
+        {
+            GeometryUtility.CalculateFrustumPlanes(camera, ActivePlanes);
+            ActivePlaneCamera = camera;
+            ActivePlaneFrame = Time.frameCount;
+        }
+        return ActivePlanes;
     }
 
     protected void OnTriggerEnter(Collider other)

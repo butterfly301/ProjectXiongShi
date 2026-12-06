@@ -2,7 +2,7 @@ using DG.Tweening;
 using UnityEngine;
 
 [RequireComponent(typeof(BoxCollider), typeof(Rigidbody))]
-public sealed class CyclistObstacle : Obstacle
+public sealed class CyclistObstacle : Obstacle, IThrowable
 {
     // 抛飞参数写在声明处，不读配置表。
     private const float FlyOutDistance = 6f;
@@ -17,6 +17,7 @@ public sealed class CyclistObstacle : Obstacle
     private Sequence _flight;
 
     public bool Thrown => _thrown;
+    public bool ThrowCostsHealth => false;
     public override float CurrentSpeed => _thrown ? 0f : _speed;
     protected override bool ConsumeTriggerOnHit => false;
 
@@ -66,6 +67,7 @@ public sealed class CyclistObstacle : Obstacle
         _flight?.Kill();
         _flight = null;
         transform.DOKill();
+        _body.detectCollisions = true;
         _body.interpolation = RigidbodyInterpolation.Interpolate;
         base.OnPoolReset();
     }

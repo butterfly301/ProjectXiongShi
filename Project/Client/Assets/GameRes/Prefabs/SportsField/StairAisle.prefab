@@ -40,10 +40,20 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1785198435277736946}
     m_Modifications:
+    - target: {fileID: -8562552670710350596, guid: 5233dfc2fba359f4e9f3a782ba3ac8e4,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 14738957536231085, guid: 5233dfc2fba359f4e9f3a782ba3ac8e4,
         type: 3}
       propertyPath: m_Name
       value: stand-stair-aisle
+      objectReference: {fileID: 0}
+    - target: {fileID: 4068467618251109411, guid: 5233dfc2fba359f4e9f3a782ba3ac8e4,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 7852721946355291981, guid: 5233dfc2fba359f4e9f3a782ba3ac8e4,
         type: 3}

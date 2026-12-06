@@ -1,0 +1,159 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Environment
+  m_EditorClassIdentifier: 
+  m_GroupName: Environment
+  m_Data:
+    m_SerializedData: []
+  m_GUID: 4f8feb9a28200894abd38d9c6baef56b
+  m_SerializeEntries:
+  - m_GUID: 00b0bc47b11b07e4480f04fb521bc4a0
+    m_Address: Assets/GameRes/RunTestTrack/ApronGray.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 09cadf86895683a4b969138f41ac3ecd
+    m_Address: Assets/GameRes/Prefabs/SportsField/Scoreboard.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 171844fae961eda40aefe122e2d4e1d1
+    m_Address: Assets/GameRes/Prefabs/SportsField/StairAisle.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 17a4ce9bbf5c77b4895403bf35a4cefa
+    m_Address: Assets/GameRes/Prefabs/SportsField/StandBay.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1a89cab6a7912fa46aaaa0275bbb44a5
+    m_Address: Assets/GameRes/RunTestTrack/Infield.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1c0d2a682279b8b4f9538320fcb8e9b2
+    m_Address: Assets/GameRes/Prefabs/SportsField/FenceCorner.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2055523122eff5041b83602214945892
+    m_Address: Assets/GameRes/RunTestTrack/TrackEdges.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 23d3d55ccc0d57144ab1aaeaa1dfb0ba
+    m_Address: Assets/GameRes/Prefabs/SportsField/CornerFlag.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2d5f2c7dea61a4a4eacac5a86d95f45f
+    m_Address: Assets/GameRes/Prefabs/SportsField/BackRailing.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 39766f29bb980d24e8602891ad03d302
+    m_Address: Assets/GameRes/Prefabs/SportsField/Dugout.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3d4c66286f96ae845a15fc6698d9d437
+    m_Address: Assets/GameRes/2D/Poster/Environment_Poster_1.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3f202192c090cff42a6168743ee309ea
+    m_Address: Assets/GameRes/RunTestTrack/LaneWhite.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4d288920ee5b15a4bb983ef2020950f8
+    m_Address: Assets/GameRes/RunTestTrack/LaneMarkings.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 56a164c1dc7af404f9c2044b2bb20876
+    m_Address: Assets/GameRes/Prefabs/Created/PosterBoard.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 626c60a6157609b46ab9fa847c9c98af
+    m_Address: Assets/GameRes/Prefabs/SportsField/Goal.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6a20036f89eb3d544a5b60b57c2b449b
+    m_Address: Assets/GameRes/Prefabs/SportsField/FloodlightMast.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7347a9b9616b4b64da8f78d4a9b8787b
+    m_Address: Assets/GameRes/RunTestTrack/TrackRed.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7a359c2f58e5ed446a51ae70e8cdca5a
+    m_Address: Assets/GameRes/RunTestTrack/EdgeGray.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: abf998e19eb79304db14439295b6bfe8
+    m_Address: Assets/GameRes/RunTestTrack/RunningSurface.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b9759fbec5a61e94ba51c47622ce4849
+    m_Address: Assets/GameRes/RunTestTrack/PlayerCapsule.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c8e3315ce28b1af4f8bee2ac22328c62
+    m_Address: Assets/GameRes/RunTestTrack/SurroundGreen.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ced6268e1611ddd428aa3e25db971c5a
+    m_Address: Assets/GameRes/RunTestTrack/TrackRedAlternate.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d123fdce3d569734bbf706aad12c07c4
+    m_Address: Assets/GameRes/RunTestTrack/InfieldGreen.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d29e2fbb11a76fe4595058f6f2f4dfa5
+    m_Address: Assets/GameRes/Prefabs/Environments/ConfigurableTrack.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d9856e022ce545242bf5943fcc0f2682
+    m_Address: Assets/GameRes/RunTestTrack/OuterApron.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ea2bb2043066c004086a3abe9e4deb62
+    m_Address: Assets/GameRes/Prefabs/SportsField/FenceRail.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f68a628adb6b3924d81986be0e395ef0
+    m_Address: Assets/GameRes/Prefabs/SportsField/PedestrianGate.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: f28dbc1bd90d11e4f8efc6c7492e6c7d, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 847865c93b0ecc240b8824f2076c3843, type: 2}

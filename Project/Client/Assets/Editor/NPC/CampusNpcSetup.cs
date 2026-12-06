@@ -12,11 +12,10 @@ namespace HotUpdate.Utility.Editor
     /// 把各槽位 SkinnedMeshRenderer 的 mesh 换成所选部件，材质用资产自带的 Color.mat，
     /// 挂 NPC 动作控制器和 AnimExpand，由障碍物状态机选择动作。
     ///
-    /// 生成四个预制体（Assets/GameRes/Prefabs/Characters/）：
+    /// 生成三个预制体（Assets/GameRes/Prefabs/Characters/）：
     ///   npc_running_student   橙连帽衫 + 绿工装裤 + 白球鞋 + 蓬松短发          跑步
     ///   npc_couple_female     自建长发 + 微笑脸 + 蓝V领T + 灰短裤 + 白鞋        走路
     ///   npc_couple_male       侧分短发 + 蓝墨镜 + 同款蓝V领T + 浅蓝长裤 + 白鞋  走路
-    ///   npc_security_guard    深藏青制服 + 护目镜头盔 + 深色鞋                 巡逻走/追逐跑
     ///
     /// 菜单：Jianghu/NPC/初始化 NPC 角色
     /// 可重复执行，每次重建预制体。日志写到 Library/CampusNpcSetup.log。
@@ -36,8 +35,6 @@ namespace HotUpdate.Utility.Editor
         private const string LongHairPath =
             "Assets/GameRes/Models/Hairstyle_Long_001.fbx";
 
-        private const string MatDir = "Assets/GameRes/Materials";
-
         private const string PrefabDir = "Assets/GameRes/Prefabs/Characters";
 
         private const string StudentObstaclePath = PrefabDir + "/RunningStudentObstacle.prefab";
@@ -54,7 +51,6 @@ namespace HotUpdate.Utility.Editor
             public string Name;
             public string PrefabName;
             public bool LongHair;
-            public bool Uniform;
             public Tuple<string, string>[] Parts;
         }
 
@@ -103,21 +99,6 @@ namespace HotUpdate.Utility.Editor
                     Part("Shoes", "Shoes/Shoe_Sneakers_009"),
                 },
             },
-            new Profile
-            {
-                Name = "保安",
-                PrefabName = "npc_security_guard",
-                Uniform = true,
-                Parts = new[]
-                {
-                    Part("Body", "Body/Body_010"),
-                    Part("Faces", "Faces/Male_emotion_angry_003"),
-                    Part("Hat", "Hat Single/Hat_Single_013"),
-                    Part("Outerwear", "Outwear/Outwear_043"),
-                    Part("Pants", "Pants/Pants_009"),
-                    Part("Shoes", "Shoes/Shoe_Sneakers_009"),
-                },
-            },
         };
 
         private static Tuple<string, string> Part(string slot, string rel)
@@ -142,13 +123,9 @@ namespace HotUpdate.Utility.Editor
                 if (colorMat == null) throw new InvalidOperationException("找不到材质 " + ColorMatPath);
                 if (controller == null) throw new InvalidOperationException("找不到控制器 " + ControllerPath);
 
-                var guardMat = EnsureMaterial("GuardNavy", new Color(0.090f, 0.125f, 0.215f), 0.55f);
-                var pantsMat = EnsureMaterial("GuardPants", new Color(0.045f, 0.060f, 0.110f), 0.50f);
-                var bootMat = EnsureMaterial("GuardBoot", new Color(0.030f, 0.032f, 0.038f), 0.45f);
-
                 foreach (var profile in Profiles)
                 {
-                    Build(profile, baseMesh, colorMat, controller, guardMat, pantsMat, bootMat);
+                    Build(profile, baseMesh, colorMat, controller);
                 }
 
                 WireObstacles();
@@ -173,10 +150,7 @@ namespace HotUpdate.Utility.Editor
             Profile profile,
             GameObject baseMesh,
             Material colorMat,
-            RuntimeAnimatorController controller,
-            Material guardMat,
-            Material pantsMat,
-            Material bootMat)
+            RuntimeAnimatorController controller)
         {
             var character = UnityEngine.Object.Instantiate(baseMesh);
             character.name = profile.PrefabName;
@@ -186,17 +160,7 @@ namespace HotUpdate.Utility.Editor
 
             foreach (var part in profile.Parts)
             {
-                var material = colorMat;
-                if (profile.Uniform)
-                {
-                    // 制服部位：上衣与长裤换深藏青，鞋换近黑；
-                    // 头盔保留调色板材质，护目镜和束带的细节才看得见
-                    if (part.Item1 == "Shoes") material = bootMat;
-                    else if (part.Item1 == "Pants") material = pantsMat;
-                    else if (part.Item1 == "Outerwear") material = guardMat;
-                }
-
-                ApplyPart(character, part.Item1, part.Item2, material);
+                ApplyPart(character, part.Item1, part.Item2, colorMat);
             }
 
             if (profile.LongHair) AttachLongHair(character, colorMat);
@@ -440,32 +404,6 @@ namespace HotUpdate.Utility.Editor
             }
 
             return null;
-        }
-
-        private static Material EnsureMaterial(string name, Color color, float smoothness)
-        {
-            var path = MatDir + "/" + name + ".mat";
-            var existing = AssetDatabase.LoadAssetAtPath<Material>(path);
-            if (existing != null) return existing;
-
-            var shader = Shader.Find("Universal Render Pipeline/Lit");
-            if (shader == null)
-            {
-                Line("警告：找不到 URP Lit 着色器，退回默认材质");
-                return AssetDatabase.LoadAssetAtPath<Material>(ColorMatPath);
-            }
-
-            var mat = new Material(shader);
-            mat.SetColor("_BaseColor", color);
-            mat.SetFloat("_Smoothness", smoothness);
-            if (!AssetDatabase.IsValidFolder(MatDir))
-            {
-                AssetDatabase.CreateFolder("Assets/GameRes", "Materials");
-            }
-
-            AssetDatabase.CreateAsset(mat, path);
-            Line("材质已创建: " + path);
-            return mat;
         }
 
         private static void Line(string s)

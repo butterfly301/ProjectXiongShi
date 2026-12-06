@@ -76,6 +76,18 @@ public class Player : MonoBehaviour, IHurt
 
     internal void Release() => _held = false;
 
+    // 再来一局：把主角放回起点，米数、速度、受击与减速一并清零。
+    public void Restart(Vector3 position, Vector3 forward, int lane)
+    {
+        _controller.enabled = false;
+        transform.SetPositionAndRotation(position, Quaternion.LookRotation(forward, Vector3.up));
+        _controller.enabled = true;
+
+        _move.Restart(lane);
+        _effects.ResetEffects();
+        _mechine.Init<PlayerMoveState>();
+    }
+
     // 掀车抬臂交给 Animator 的 Throw 层，播完自动淡回跑步动画。
     public void PlayThrowAnimation() => _animation.Anim.SetTrigger("Throw");
 

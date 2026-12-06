@@ -26,10 +26,11 @@ internal sealed class Pool
     internal bool OwnsActive(IPool item) => _active.Contains(item);
     internal bool IsCleared { get; private set; }
 
-    internal Pool(string keyName)
+    internal Pool(string keyName) : this(keyName, ResMgr.Instance.LoadAssetSynchronously(keyName)) { }
+
+    private Pool(string keyName, object asset)
     {
         Key = keyName;
-        object asset = ResMgr.Instance.LoadAssetSynchronously(keyName);
         try
         {
             var prefab = (GameObject)asset;
@@ -48,6 +49,12 @@ internal sealed class Pool
         }
     }
 
+    internal static async Task<Pool> CreateAsync(string keyName)
+    {
+        object asset = await ResMgr.Instance.LoadAssetTaskAsync(keyName);
+        return new Pool(keyName, asset);
+    }
+
     internal void Prewarm(int count)
     {
         if(count < 0) throw new ArgumentOutOfRangeException(nameof(count));
@@ -57,6 +64,25 @@ internal sealed class Pool
             while(_idle.Count + _active.Count < count) _idle.Push(CreateInstance());
         }
         finally { _operating = false; }
+    }
+
+    internal async Task PrewarmAsync(int count, int instancesPerFrame)
+    {
+        if(count < 0) throw new ArgumentOutOfRangeException(nameof(count));
+        if(instancesPerFrame < 1) throw new ArgumentOutOfRangeException(nameof(instancesPerFrame));
+
+        while(_idle.Count + _active.Count < count)
+        {
+            Enter();
+            try
+            {
+                for(int i = 0; i < instancesPerFrame && _idle.Count + _active.Count < count; i++)
+                    _idle.Push(CreateInstance());
+            }
+            finally { _operating = false; }
+
+            if(_idle.Count + _active.Count < count) await Task.Yield();
+        }
     }
 
     internal GameObject Get(Transform parent = null, bool activate = true) => GetCore(parent, true, activate);

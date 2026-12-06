@@ -64,6 +64,17 @@ public class PlayerMove
         }
     }
 
+    // 重置回起点状态，当前位置由调用方先摆好。
+    public void Restart(int lane)
+    {
+        _velocity = Vector3.zero;
+        _targetLane = lane;
+        DistanceMeters = 0f;
+        SpeedMultiplier = 1f;
+        if(_movementPath != null)
+            _pathPosition = _movementPath.Project(_controller.transform.position);
+    }
+
     public void Move(float verticalVelocity)
     {
         Move(verticalVelocity, _velocity.z * SpeedMultiplier, Mathf.Abs(_config.Speed) * Time.deltaTime);
@@ -151,7 +162,7 @@ public class PlayerMove
 
         while(elapsed < seconds)
         {
-            float step = Mathf.Min(1f / 120f, seconds - elapsed);
+            float step = Mathf.Min(1f / 60f, seconds - elapsed);
             float time = now + elapsed + step;
             bool locked = time < lockUntil;
             if(locked)

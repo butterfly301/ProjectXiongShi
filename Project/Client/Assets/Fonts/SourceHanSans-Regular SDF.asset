@@ -78,15 +78,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71c1514a6bd24e1e882cebbe1904ce04, type: 3}
   m_Name: SourceHanSans-Regular SDF
   m_EditorClassIdentifier: 
-  hashCode: 0
+  hashCode: 207850131
   material: {fileID: -5287440737702208183}
-  materialHashCode: -2006316128
+  materialHashCode: 675318867
   m_Version: 1.1.0
   m_SourceFontFileGUID: 24b29ba0e3e83f04fb6d6bb33ce27174
   m_SourceFontFile_EditorRef: {fileID: 12800000, guid: 24b29ba0e3e83f04fb6d6bb33ce27174,
     type: 3}
-  m_SourceFontFile: {fileID: 12800000, guid: 24b29ba0e3e83f04fb6d6bb33ce27174, type: 3}
-  m_AtlasPopulationMode: 1
+  m_SourceFontFile: {fileID: 0}
+  m_AtlasPopulationMode: 0
   m_FaceInfo:
     m_FaceIndex: 0
     m_FamilyName: Source Han Sans

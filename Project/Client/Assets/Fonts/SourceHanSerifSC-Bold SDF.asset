@@ -78,15 +78,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71c1514a6bd24e1e882cebbe1904ce04, type: 3}
   m_Name: SourceHanSerifSC-Bold SDF
   m_EditorClassIdentifier: 
-  hashCode: 0
+  hashCode: -866717000
   material: {fileID: -8253977545787639413}
-  materialHashCode: -2006316128
+  materialHashCode: 1311911320
   m_Version: 1.1.0
   m_SourceFontFileGUID: 9ac1715df20fe1f4a89f9aa6e3ddcc10
   m_SourceFontFile_EditorRef: {fileID: 12800000, guid: 9ac1715df20fe1f4a89f9aa6e3ddcc10,
     type: 3}
-  m_SourceFontFile: {fileID: 12800000, guid: 9ac1715df20fe1f4a89f9aa6e3ddcc10, type: 3}
-  m_AtlasPopulationMode: 1
+  m_SourceFontFile: {fileID: 0}
+  m_AtlasPopulationMode: 0
   m_FaceInfo:
     m_FaceIndex: 0
     m_FamilyName: Source Han Serif SC
