@@ -4,8 +4,6 @@ using UnityEngine.InputSystem;
 
 public class InputMgr : BaseInstance<InputMgr>
 {
-    private const string AssetKey = "Assets/GameRes/Input/Player.inputactions";
-
     private readonly Dictionary<string, InputAction> _actions = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<(InputAction Action, InputActionPhase Phase), Action<InputAction.CallbackContext>> _listeners = new();
     private InputActionAsset _asset;
@@ -14,25 +12,19 @@ public class InputMgr : BaseInstance<InputMgr>
     public bool IsLoaded { get; private set; }
     public bool IsEnabled => IsLoaded && _asset.enabled;
 
-    protected override void Init()
+    public void Initialize(InputActionAsset asset)
     {
-        try
-        {
-            _asset = ResMgr.Instance.LoadAssetSynchronously<InputActionAsset>(AssetKey);
-            IsLoaded = true;
+        if(IsLoaded) return;
 
-            foreach(var map in _asset.actionMaps)
-            {
-                map.actionTriggered += OnActionTriggered;
-            }
+        _asset = asset;
+        IsLoaded = true;
 
-            Enable();
-        }
-        catch
+        foreach(var map in _asset.actionMaps)
         {
-            Destroy();
-            throw;
+            map.actionTriggered += OnActionTriggered;
         }
+
+        Enable();
     }
 
     public void Enable()
@@ -123,7 +115,6 @@ public class InputMgr : BaseInstance<InputMgr>
                         map.actionTriggered -= OnActionTriggered;
                     }
 
-                    ResMgr.Instance.Release<InputActionAsset>(AssetKey);
                     _asset = null;
                     IsLoaded = false;
                 }

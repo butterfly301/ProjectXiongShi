@@ -789,7 +789,7 @@ PlayerSettings:
   spritePackerPolicy: 
   webGLMemorySize: 32
   webGLExceptionSupport: 1
-  webGLNameFilesAsHashes: 0
+  webGLNameFilesAsHashes: 1
   webGLShowDiagnostics: 0
   webGLDataCaching: 1
   webGLDebugSymbols: 0
@@ -824,7 +824,7 @@ PlayerSettings:
     Stadia: DOTWEEN;UNITY_MCP_READY;UNITY_MCP_DEPS_47
     Standalone: DOTWEEN;UNITY_MCP_READY;UNITY_MCP_DEPS_47
     VisionOS: DOTWEEN;UNITY_MCP_READY;UNITY_MCP_DEPS_47
-    WebGL: DOTWEEN;UNITY_MCP_READY;UNITY_MCP_DEPS_47
+    WebGL: DOTWEEN;UNITY_MCP_READY;UNITY_MCP_DEPS_47;UNITY_MCP_EXCLUDE_FROM_COMPILATION
     Windows Store Apps: DOTWEEN;UNITY_MCP_READY;UNITY_MCP_DEPS_47
     XboxOne: DOTWEEN;UNITY_MCP_READY;UNITY_MCP_DEPS_47
     iPhone: DOTWEEN;UNITY_MCP_READY;UNITY_MCP_DEPS_47
@@ -833,7 +833,8 @@ PlayerSettings:
   platformArchitecture: {}
   scriptingBackend: {}
   il2cppCompilerConfiguration: {}
-  il2cppCodeGeneration: {}
+  il2cppCodeGeneration:
+    WebGL: 1
   managedStrippingLevel:
     EmbeddedLinux: 1
     GameCoreScarlett: 1
@@ -844,7 +845,7 @@ PlayerSettings:
     QNX: 1
     Stadia: 1
     VisionOS: 1
-    WebGL: 1
+    WebGL: 3
     Windows Store Apps: 1
     XboxOne: 1
     iPhone: 1

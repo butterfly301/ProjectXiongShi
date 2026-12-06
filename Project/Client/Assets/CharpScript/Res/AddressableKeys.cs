@@ -9,7 +9,6 @@ public static class AddressableKeys
     public const string Player_Controller = "Assets/GameRes/Animations/Player.controller";
     public const string ThrowArms_Fbx = "Assets/GameRes/Animations/ThrowArms.fbx";
     public const string UpperBody_Mask = "Assets/GameRes/Animations/UpperBody.mask";
-    public const string Player_Inputactions = "Assets/GameRes/Input/Player.inputactions";
     public const string FootballBlack_Mat = "Assets/GameRes/Materials/ObstaclePlaceholders/FootballBlack.mat";
     public const string FootballWarningRed_Mat = "Assets/GameRes/Materials/ObstaclePlaceholders/FootballWarningRed.mat";
     public const string FootballWarningRing_Asset = "Assets/GameRes/Materials/ObstaclePlaceholders/FootballWarningRing.asset";
@@ -125,6 +124,4 @@ public static class AddressableKeys
     public const string TrackEdges_Asset = "Assets/GameRes/RunTestTrack/TrackEdges.asset";
     public const string TrackRed_Mat = "Assets/GameRes/RunTestTrack/TrackRed.mat";
     public const string TrackRedAlternate_Mat = "Assets/GameRes/RunTestTrack/TrackRedAlternate.mat";
-    public const string Game_UI_Prefab = "Assets/GameRes/UI/Game UI.prefab";
-    public const string img_placeholder_Png = "Assets/GameRes/UI/img_placeholder.png";
 }

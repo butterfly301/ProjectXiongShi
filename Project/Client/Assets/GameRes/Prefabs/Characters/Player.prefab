@@ -83,11 +83,11 @@ MonoBehaviour:
     Speed: 5
     Acceleration: 10
     Deceleration: 15
-    JumpForce: 5
     Gravity: 9.81
   _moveLeftActionName: Player/MoveLeft
   _moveRightActionName: Player/MoveRight
-  _jumpForwardActionName: Player/JumpForward
+  _inputActions: {fileID: -944628639613478452, guid: f8d48759beb72ed4a89e4a72c7d3e578,
+    type: 3}
   _hurtDuration: 1.3
   _sfxSource: {fileID: 6202987988122482384}
   _whooshClip: {fileID: 8300000, guid: ea6d0a7c9093d7a46b5f7f9d7412f29d, type: 3}

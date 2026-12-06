@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour, IHurt
 {
@@ -18,6 +19,7 @@ public class Player : MonoBehaviour, IHurt
     };
     [SerializeField] private string _moveLeftActionName = "Player/MoveLeft";
     [SerializeField] private string _moveRightActionName = "Player/MoveRight";
+    [SerializeField] private InputActionAsset _inputActions;
     [SerializeField] private float _hurtDuration = 1.3f;
     [SerializeField] private AudioSource _sfxSource;
     [SerializeField] private AudioClip _whooshClip;
@@ -50,6 +52,7 @@ public class Player : MonoBehaviour, IHurt
         if(_initialized)
             throw new InvalidOperationException("Player 已启动。");
 
+        InputMgr.Instance.Initialize(_inputActions);
         _input = new PlayerInput(InputMgr.Instance, _moveLeftActionName, _moveRightActionName);
         _move = new PlayerMove(_controller, _moveConfig, movementPath);
         _animation.Anim.applyRootMotion = false;

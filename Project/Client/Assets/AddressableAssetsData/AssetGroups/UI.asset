@@ -16,17 +16,7 @@ MonoBehaviour:
   m_Data:
     m_SerializedData: []
   m_GUID: 44f2cdefd4e9a2247bd23ef43d68f1a2
-  m_SerializeEntries:
-  - m_GUID: 6a2975236ae1ff94792436796976bc65
-    m_Address: Assets/GameRes/UI/img_placeholder.png
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: b5ef6477aea672d41be7eede7b499eda
-    m_Address: Assets/GameRes/UI/Game UI.prefab
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
+  m_SerializeEntries: []
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: f28dbc1bd90d11e4f8efc6c7492e6c7d, type: 2}
   m_SchemaSet:

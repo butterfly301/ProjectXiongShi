@@ -16,12 +16,7 @@ MonoBehaviour:
   m_Data:
     m_SerializedData: []
   m_GUID: 74db715e13ec71a4db110e3947deda3d
-  m_SerializeEntries:
-  - m_GUID: f8d48759beb72ed4a89e4a72c7d3e578
-    m_Address: Assets/GameRes/Input/Player.inputactions
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
+  m_SerializeEntries: []
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: f28dbc1bd90d11e4f8efc6c7492e6c7d, type: 2}
   m_SchemaSet:
