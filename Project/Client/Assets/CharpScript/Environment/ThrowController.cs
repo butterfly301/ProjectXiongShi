@@ -66,7 +66,7 @@ internal sealed class ThrowController
         _ui.SetThrowAvailable(false);
         _ui.PlayThrowFeedback();
         _camera.Shake();
-        _player.PlayThrowSwing();
+        _player.PlayThrowAnimation();
         target.Throw(_track);
         GameState.Instance.CountThrow();
     }

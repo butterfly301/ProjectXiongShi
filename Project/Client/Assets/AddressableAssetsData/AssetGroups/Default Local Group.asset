@@ -317,6 +317,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 75e1bbbb2a46c54428cc69187e73efcc
+    m_Address: Assets/GameRes/Animations/UpperBody.mask
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7649da520c1b02c4182fe87feccfa9b2
     m_Address: Assets/GameRes/Materials/ObstaclePlaceholders/FootballBlack.mat
     m_ReadOnly: 0
@@ -354,6 +359,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8d7c2fd5596c23147be9b5fff19b2270
     m_Address: Assets/GameRes/Materials/Palette_-0072.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8e0e4ebdb7cc9e24c9295576295f4287
+    m_Address: Assets/GameRes/Animations/Player.controller
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -494,6 +504,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d643aab57e26ac446bb8aa0374939c90
     m_Address: Assets/GameRes/Models/SportsField/floodlight-mast.glb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d7428fa0152d81741a09a26a99b318fc
+    m_Address: Assets/GameRes/Animations/ThrowArms.fbx
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

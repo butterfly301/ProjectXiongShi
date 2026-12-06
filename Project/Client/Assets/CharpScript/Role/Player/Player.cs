@@ -1,13 +1,8 @@
 using System;
-using DG.Tweening;
 using UnityEngine;
 
 public class Player : MonoBehaviour, IHurt
 {
-    // 掀车抬臂的起落时长，抬得比落得快。
-    private const float ThrowRiseSeconds = 0.16f;
-    private const float ThrowFallSeconds = 0.26f;
-
     [SerializeField] private CharacterController _controller;
     [SerializeField] private RunnerEffects _effects;
 
@@ -33,10 +28,6 @@ public class Player : MonoBehaviour, IHurt
     private bool _initialized;
     private bool _inputRegistered;
     private bool _held;
-    private Transform _throwUpperArm;
-    private Transform _throwLowerArm;
-    private Sequence _throwSwing;
-    private float _throwPhase;
 
     internal event Action<float> DistanceChanged;
 
@@ -85,30 +76,8 @@ public class Player : MonoBehaviour, IHurt
 
     internal void Release() => _held = false;
 
-    // 掀车时把右臂抬到前上方再落回，跑步动画照常跑，落回后不再覆盖骨骼。
-    public void PlayThrowSwing()
-    {
-        if(_throwUpperArm == null)
-        {
-            _throwUpperArm = _animation.Anim.GetBoneTransform(HumanBodyBones.RightUpperArm);
-            _throwLowerArm = _animation.Anim.GetBoneTransform(HumanBodyBones.RightLowerArm);
-        }
-
-        _throwSwing?.Kill();
-        _throwSwing = DOTween.Sequence()
-            .Append(DOTween.To(() => _throwPhase, value => _throwPhase = value, 1f, ThrowRiseSeconds).SetEase(Ease.OutQuad))
-            .Append(DOTween.To(() => _throwPhase, value => _throwPhase = value, 0f, ThrowFallSeconds).SetEase(Ease.InQuad));
-    }
-
-    private void LateUpdate()
-    {
-        if(_throwPhase <= 0f) return;
-
-        Vector3 direction = _throwLowerArm.position - _throwUpperArm.position;
-        Vector3 goal = (transform.forward * 0.7f + Vector3.up * 0.9f).normalized;
-        Quaternion delta = Quaternion.FromToRotation(direction, goal);
-        _throwUpperArm.rotation = Quaternion.Slerp(_throwUpperArm.rotation, delta * _throwUpperArm.rotation, _throwPhase);
-    }
+    // 掀车抬臂交给 Animator 的 Throw 层，播完自动淡回跑步动画。
+    public void PlayThrowAnimation() => _animation.Anim.SetTrigger("Throw");
 
     public bool TryPredictMovement(float seconds, out MovementPathPosition position, out Vector3 ground, out Vector3 forward)
     {

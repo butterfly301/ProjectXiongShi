@@ -6,6 +6,9 @@ public static class AddressableKeys
     public const string Environment_Poster_1_Png = "Assets/GameRes/2D/Poster/Environment_Poster_1.png";
     public const string Cyclist_Controller = "Assets/GameRes/Animations/Cyclist.controller";
     public const string NpcMotion_Controller = "Assets/GameRes/Animations/NpcMotion.controller";
+    public const string Player_Controller = "Assets/GameRes/Animations/Player.controller";
+    public const string ThrowArms_Fbx = "Assets/GameRes/Animations/ThrowArms.fbx";
+    public const string UpperBody_Mask = "Assets/GameRes/Animations/UpperBody.mask";
     public const string Player_Inputactions = "Assets/GameRes/Input/Player.inputactions";
     public const string GuardBoot_Mat = "Assets/GameRes/Materials/GuardBoot.mat";
     public const string GuardNavy_Mat = "Assets/GameRes/Materials/GuardNavy.mat";
