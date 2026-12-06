@@ -9,10 +9,16 @@ public class GameUI : MonoBehaviour
     private static readonly Color HeartFull = new Color(1f, 0.29f, 0.24f);
     private static readonly Color HeartLost = new Color(1f, 1f, 1f, 0.18f);
     private static readonly Color ThrowDimmed = new Color(0.42f, 0.42f, 0.42f, 1f);
+    private const float ThrowPopupSeconds = 0.9f;
+    private const float ThrowPopupDrop = 80f;
+    private const float CertificateStartScale = 0.55f;
+    private const float CertificatePopSeconds = 0.5f;
 
     [SerializeField] private Image[] _hearts;
     [SerializeField] private TMP_Text _metersText;
     [SerializeField] private TMP_Text _throwCountText;
+    [SerializeField] private TMP_Text _throwPopupTemplate;
+    [SerializeField] private Vector2 _throwPopupStart = new Vector2(-48f, 46f);
     [SerializeField] private Button _throwButton;
     [SerializeField] private GameObject _throwShadow;
     [SerializeField] private GameObject _topBar;
@@ -23,6 +29,7 @@ public class GameUI : MonoBehaviour
     [SerializeField] private Button _page2Button;
     [SerializeField] private GameObject _resultPanel;
     [SerializeField] private TMP_Text _resultBody;
+    [SerializeField] private RectTransform _certificate;
     [SerializeField] private Button _retryButton;
     [SerializeField] private AudioSource _cheerSource;
     [SerializeField] private AudioSource _bgmSource;
@@ -38,6 +45,7 @@ public class GameUI : MonoBehaviour
     private Color[] _throwColors;
     private float _bgmVolume;
     private int _shownHealth;
+    private int _shownThrowCount;
 
     internal event Action ThrowRequested;
     internal event Action StartRequested;
@@ -143,11 +151,14 @@ public class GameUI : MonoBehaviour
         _bgmSource.DOFade(0f, 0.35f);
         _cheerSource.Play();
         _resultPanel.SetActive(true);
+        _certificate.localScale = Vector3.one * CertificateStartScale;
+        _certificate.DOScale(Vector3.one, CertificatePopSeconds).SetEase(Ease.OutBack);
     }
 
     private void OnRetryButtonClicked()
     {
         _resultPanel.SetActive(false);
+        _certificate.localScale = Vector3.one;
         _bgmSource.DOFade(_bgmVolume, 0.35f);
         _footstepSource.Play();
         RestartRequested?.Invoke();
@@ -157,7 +168,27 @@ public class GameUI : MonoBehaviour
 
     private void OnMetersChanged(float meters) => _metersText.text = $"{Mathf.FloorToInt(meters)} m";
 
-    private void OnThrowCountChanged(int count) => _throwCountText.text = count.ToString();
+    private void OnThrowCountChanged(int count)
+    {
+        _throwCountText.text = count.ToString();
+        if(count > _shownThrowCount) ShowThrowPopup();
+        _shownThrowCount = count;
+    }
+
+    // 每多掀一辆，从计数上方冒出一个 +1 往下飘走再消失。
+    private void ShowThrowPopup()
+    {
+        TMP_Text popup = Instantiate(_throwPopupTemplate, _throwPopupTemplate.transform.parent);
+        popup.gameObject.SetActive(true);
+        popup.rectTransform.anchoredPosition = _throwPopupStart;
+        CanvasGroup group = popup.GetComponent<CanvasGroup>();
+        group.alpha = 1f;
+
+        DOTween.Sequence()
+            .Join(popup.rectTransform.DOAnchorPosY(_throwPopupStart.y - ThrowPopupDrop, ThrowPopupSeconds).SetEase(Ease.OutQuad))
+            .Join(group.DOFade(0f, ThrowPopupSeconds).SetEase(Ease.InQuad))
+            .OnComplete(() => Destroy(popup.gameObject));
+    }
 
     private void OnHealthChanged(int health)
     {
