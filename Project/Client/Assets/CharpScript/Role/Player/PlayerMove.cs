@@ -18,13 +18,13 @@ public struct PlayerMoveConfig
 public class PlayerMove
 {
     // 难度曲线：跑满这些米数达到上限，之后维持。
-    public const float MaxSpeedScale = 1.35f;
+    public const float MaxSpeedScale = 1.5f;
 
     private readonly CharacterController _controller;
     private readonly PlayerMoveConfig _config;
     private readonly IPlayerMovementPath _movementPath;
     private const float StraightLaneWidth = 1.22f;
-    private const float SpeedRampMeters = 600f;
+    private const float SpeedRampMeters = 240f;
 
     private Vector3 _velocity;
     private int _targetLane;
