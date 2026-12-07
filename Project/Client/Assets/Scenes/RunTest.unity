@@ -13413,6 +13413,11 @@ PrefabInstance:
       propertyPath: m_sharedMaterial
       value: 
       objectReference: {fileID: 243452206}
+    - target: {fileID: 3609192437432611528, guid: b5ef6477aea672d41be7eede7b499eda,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -750
+      objectReference: {fileID: 0}
     - target: {fileID: 4333288221289349669, guid: b5ef6477aea672d41be7eede7b499eda,
         type: 3}
       propertyPath: m_Name
@@ -13517,6 +13522,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6313792960219169180, guid: b5ef6477aea672d41be7eede7b499eda,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
